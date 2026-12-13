@@ -2318,15 +2318,21 @@ function renderProjects(){
   box.innerHTML=html;box.setAttribute('aria-busy','false');observeMotion(box);
 }
 function injectItemList(repos){if(!repos||!repos.length)return;var old=document.getElementById('repoSchema');if(old)old.remove();var items=repos.map(function(repo,index){return {'@type':'ListItem',position:index+1,name:repo.name,url:repo.html_url};});var script=document.createElement('script');script.type='application/ld+json';script.id='repoSchema';script.textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList',itemListElement:items});document.head.appendChild(script);}
-function showGitHubError(){
+function showGitHubError(error){
+  if(window.console&&window.console.error)window.console.error('GitHub projects failed to load',error||'');
   var box=document.getElementById('ghProjects');if(!box)return;box.setAttribute('aria-busy','false');
   box.innerHTML='<div class="error-state"><i class="fas fa-cloud-arrow-down"></i><p>'+esc(msg('gh_error'))+'</p><button class="btn btn-primary" id="repoRetry" type="button"><i class="fas fa-rotate-right"></i>'+esc(msg('retry'))+'</button> <a class="btn btn-ghost" href="https://github.com/'+esc(GH_USER)+'" target="_blank" rel="noopener noreferrer">'+esc(msg('view_github'))+'</a></div>';
   on('repoRetry','click',loadGitHub);
 }
 function fetchJson(url){
-  /* Timeout wrapper: GitHub can hang; prevent infinite "Fetching..." */
-  var ctrl; var signal; try{ ctrl=new AbortController(); signal=ctrl.signal; setTimeout(function(){try{ctrl.abort();}catch(e){}},12000); }catch(e){ signal=undefined; }
-  return fetch(url, signal?{signal:signal}:{}).then(function(response){if(!response.ok)throw new Error('HTTP '+response.status);return response.json();});
+  /* Race the request against a hard timeout; AbortController alone may be unavailable or ignored. */
+  var ctrl=null,signal,timeoutId,request;
+  try{ctrl=new AbortController();signal=ctrl.signal;}catch(e){}
+  try{
+    request=fetch(url,signal?{signal:signal}:{}).then(function(response){if(!response.ok)throw new Error('HTTP '+response.status);return response.json();});
+  }catch(error){return Promise.reject(error);}
+  var timeout=new Promise(function(resolve,reject){timeoutId=setTimeout(function(){try{if(ctrl)ctrl.abort();}catch(e){}reject(new Error('GitHub API request timed out'));},12000);});
+  return Promise.race([request,timeout]).then(function(data){clearTimeout(timeoutId);return data;},function(error){clearTimeout(timeoutId);throw error;});
 }
 function fetchAllGitHubRepos(){
   var perPage=100;
@@ -2376,13 +2382,14 @@ function loadGitHub(){
       return;
     }
     legacyBox.innerHTML='<div class="loader-container" aria-busy="true"><div class="spinner"></div><p>'+esc(msg('loading_projects'))+'</p></div>';
-    fetchAllGitHubRepos().then(function(repos){
+    Promise.resolve().then(fetchAllGitHubRepos).then(function(repos){
       if(!repos||!repos.length) throw new Error('No repos');
       allRepos=repos; ghCacheSet(repoKey,repos); renderPortfolio(repos); populateLegacyLang(); applyLegacyFilters(legacySearch?legacySearch.value:'');
       /* Update stats after repo success: try user fetch, fallback to repos-only */
       _applyStatsFromReposAndUser(repos,null);
       fetchJson('https://api.github.com/users/'+encodeURIComponent(GH_USER)).then(function(user){_applyStatsFromReposAndUser(repos,user);}).catch(function(){/* keep repos-only stats */});
-    }).catch(function(){
+    }).catch(function(error){
+      if(window.console&&window.console.error)window.console.error('Legacy GitHub projects failed to load',error);
       var stale=ghCacheGet(repoKey,true); if(stale){allRepos=stale;renderPortfolio(stale);populateLegacyLang();applyLegacyFilters('');_applyStatsFromReposAndUser(stale,null);}
       else legacyBox.innerHTML='<div class="empty-state" role="alert"><i class="fas fa-cloud-arrow-down"></i><p>'+esc(msg('gh_error'))+'</p><p style="margin-top:10px"><a class="btn btn-primary" href="https://github.com/'+esc(GH_USER)+'" target="_blank" rel="noopener noreferrer">'+esc(msg('view_github'))+'</a> <button class="btn btn-ghost" type="button" onclick="location.reload()">'+esc(msg('retry'))+'</button></p></div>';
     });
@@ -2397,7 +2404,7 @@ function loadGitHub(){
   if(cachedRepos&&cachedStats){GH_REPOS=cachedRepos;GH_STATS=cachedStats;GH_LOADED=true;populateLanguages();renderStats();renderProjects();injectItemList(cachedRepos);return;}
   var box=document.getElementById('ghProjects');box.setAttribute('aria-busy','true');box.innerHTML=repoSkeletons(4);
   /* Repos first -> show projects fast, fetch user for followers/following in background */
-  fetchAllGitHubRepos().then(function(repos){
+  Promise.resolve().then(fetchAllGitHubRepos).then(function(repos){
     GH_REPOS=repos;
     GH_STATS={repos:repos.length, stars:repos.reduce(function(t,r){return t+(r.stargazers_count||0);},0), followers:0, following:0};
     GH_LOADED=true; populateLanguages(); renderStats(); renderProjects(); injectItemList(GH_REPOS);
@@ -2406,9 +2413,9 @@ function loadGitHub(){
       GH_STATS={repos:repos.length, stars:repos.reduce(function(t,r){return t+(r.stargazers_count||0);},0), followers:user.followers||0, following:user.following||0};
       populateLanguages(); renderStats(); ghCacheSet(statsKey,GH_STATS);
     }).catch(function(){/* keep repos-only stats */});
-  }).catch(function(){
+  }).catch(function(error){
     var staleRepos=ghCacheGet(repoKey2,true), staleStats=ghCacheGet(statsKey,true);
-    if(staleRepos&&staleStats){GH_REPOS=staleRepos; GH_STATS=staleStats; GH_LOADED=true; populateLanguages(); renderStats(); renderProjects();} else showGitHubError();
+    if(staleRepos&&staleStats){GH_REPOS=staleRepos; GH_STATS=staleStats; GH_LOADED=true; populateLanguages(); renderStats(); renderProjects();} else showGitHubError(error);
   });
 }
 function renderLinks(){var box=document.getElementById('linkGrid');if(!box)return;box.setAttribute('aria-busy','true');var html='';CURATED_LINKS.forEach(function(link){var icon=/^[a-z0-9\- ]+$/i.test(link.icon||'')?link.icon:'fas fa-star';html+='<a class="link-card" href="'+esc(safeUrl(link.url))+'" target="_blank" rel="noopener noreferrer"><span class="lc-icon" style="background:'+esc(link.color)+'"><i class="'+esc(icon)+'"></i></span><span><h4>'+esc(link.name)+'</h4><p>'+esc(link[CURRENT_LANG])+'</p></span></a>';});box.innerHTML=html;box.setAttribute('aria-busy','false');observeMotion(box);}
@@ -2635,11 +2642,11 @@ document.addEventListener('DOMContentLoaded',function(){
   var year=document.getElementById('currentYear');if(year)year.textContent=new Date().getFullYear();setActiveNav();setupSpecialPages();
   /* Device preview icon reflects current template (mobile vs desktop) */
   (function(){var icon=document.getElementById('deviceIcon'),btn=document.getElementById('deviceToggle');if(!icon||!btn)return;var mobile=/[?&]m=1/.test(location.search);icon.className=mobile?'fas fa-mobile-screen':'fas fa-desktop';btn.setAttribute('title',mobile?'Preview desktop layout':'Preview mobile layout');})();
-  /* Speed: defer non-critical (Home/Gh/Archive/Recent) to Idle, not DCL */
+  /* Start GitHub now so background-tab idle throttling cannot strand the Projects page. */
+  loadGitHub();
+  /* Defer secondary feed requests until the browser is idle. */
   var idle=window.requestIdleCallback||function(cb){return setTimeout(cb,200);};
-  idle(function(){
-    loadHomePosts();loadArchiveFallback();loadStaticPageFallback();loadGitHub();
-  },{timeout:2500});
+  idle(function(){loadHomePosts();loadArchiveFallback();loadStaticPageFallback();},{timeout:2500});
   initLoadMore();
   initReveal();initHeroTilt();initRipple();
   if(document.getElementById('postBody')){buildTOC();addCopyButtons();setReadTime();bindShare();}
