@@ -338,6 +338,11 @@ html[data-theme='light'] .code-content{color:#6d28d9}
 /* Main layout and section headings */
 .main-wrapper{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:30px;padding-top:42px;padding-bottom:30px;align-items:start}
 .content{min-width:0}.hub-section{margin-bottom:44px}
+.layout-ad-slot,.layout-editable-slot{min-width:0;width:100%;margin:14px 0}
+.layout-ad-slot:empty,.layout-editable-slot:empty{display:none!important}
+.layout-ad-slot .widget,.layout-editable-slot .widget{max-width:100%;margin:0 auto 14px;text-align:center}
+.layout-ad-slot .widget:last-child,.layout-editable-slot .widget:last-child{margin-bottom:0}
+.layout-ad-slot iframe,.layout-ad-slot img{max-width:100%}
 .section-title{display:flex;align-items:center;gap:11px;font-family:'Cairo',sans-serif;font-size:1.45rem;line-height:1.5;margin-bottom:9px;font-weight:800}
 .section-title>i{color:var(--primary)}
 .section-title .count-badge{margin-inline-start:auto;font:500 .76rem 'Tajawal',sans-serif;background:var(--surface);border:1px solid var(--line);padding:3px 11px;border-radius:999px;color:var(--muted)}
@@ -887,7 +892,7 @@ body.sidenav-open{overflow:hidden}
 <div aria-atomic='true' aria-live='polite' class='toast' id='toast' role='status'/>
 
 <!-- ===== main menu ===== -->
-<b:section id='senirHeader' name='main menu'>
+<b:section id='senirHeader' maxwidgets='12' name='Header / Pages and menus' showaddelement='yes'>
   <b:widget id='LinkList10' locked='false' title='Pages' type='LinkList' version='2' visible='true'>
     <b:includable id='main'><data:content/></b:includable>
     <b:includable id='content'>
@@ -961,6 +966,9 @@ body.sidenav-open{overflow:hidden}
     </div>
   </div>
 </nav>
+
+<!-- Add an AdSense or HTML/JavaScript gadget here from Blogger > Layout. -->
+<b:section class='layout-ad-slot layout-ad-header' id='adBelowHeader' maxwidgets='3' name='Ad below header' showaddelement='yes'/>
 
 <!-- ===== SEO Plus layout: slide-in side drawer (sidenav) ===== -->
 <input class='navC hidden' id='NavM' type='checkbox'/>
@@ -1079,7 +1087,7 @@ body.sidenav-open{overflow:hidden}
 <main class='main-wrapper container' id='main-content'>
   <div class='content'>
     <!-- last posts (from Seoplus) - Featured / Popular / Ad -->
-    <b:section id='senirHome' name='last posts'>
+    <b:section id='senirHome' maxwidgets='10' name='Featured and popular posts' showaddelement='yes'>
       <b:widget id='FeaturedPost1' locked='false' title='Featured Post' type='FeaturedPost' version='2' visible='true'>
         <b:includable id='main'><data:content/></b:includable>
       </b:widget>
@@ -1176,7 +1184,9 @@ body.sidenav-open{overflow:hidden}
       </div>
     </b:if>
 
-    <b:section class='main-section' id='main' maxwidgets='1' showaddelement='no'>
+    <b:section class='layout-ad-slot' id='adContentTop' maxwidgets='3' name='Ad - top of content' showaddelement='yes'/>
+
+    <b:section class='main-section' id='main' maxwidgets='1' name='Basic blogging area' showaddelement='no'>
       <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
         <b:widget-settings>
           <b:widget-setting name='showDateHeader'>false</b:widget-setting>
@@ -1745,6 +1755,9 @@ body.sidenav-open{overflow:hidden}
       </b:widget>
     </b:section>
 
+    <b:section class='layout-ad-slot' id='adContentBottom' maxwidgets='3' name='Ad - bottom of content' showaddelement='yes'/>
+    <b:section class='layout-editable-slot' id='additionalFeatures' maxwidgets='6' name='Additional features' showaddelement='yes'/>
+
     <b:if cond='data:view.isHomepage'>
       <section class='hub-section home-feed-fallback' hidden='hidden' id='homePostsFallbackSection'>
         <div class='section-heading'>
@@ -1803,13 +1816,18 @@ body.sidenav-open{overflow:hidden}
   </div>
 
   <aside aria-label='الشريط الجانبي' class='sidebar notranslate' data-i18n-aria='sidebar'>
-    <!-- Layout Sidebar - control from Blogger > Layout (no code edit) -->
-    <b:section id='senirSidebar' name='Asides'>
-      <b:widget id='HTML20' locked='true' title='About' type='HTML' version='2' visible='true'>
+    <b:section class='layout-ad-slot' id='adSidebarTop' maxwidgets='3' name='Sidebar ad - top' showaddelement='yes'/>
+    <!-- Blogger > Layout: manage the profile, links, popular posts, and categories here. -->
+    <b:section id='senirSidebar' maxwidgets='16' name='Sidebar / Profile and gadgets' showaddelement='yes'>
+      <b:widget id='HTML20' locked='false' title='About / Profile' type='HTML' version='2' visible='true'>
         <b:widget-settings>
-          <b:widget-setting name='content'/>
+          <b:widget-setting name='content'><![CDATA[<img alt='werlist99' class='about-avatar' decoding='async' height='90' loading='lazy' src='https://avatars.githubusercontent.com/u/245860205?v=4&amp;s=128' width='90'/>
+<h3>werlist99</h3>
+<div class='about-role' data-i18n='role'>مطوّر ومدوّن تقني</div>
+<p data-i18n='about_text'>أشارك شروحات عملية لنظام Windows والحاسوب، وأدوات للمطوّرين ومشاريع مفتوحة المصدر.</p>
+<a class='text-link' href='/p/about.html'><span data-i18n='more_about'>تعرف عليّ أكثر</span> <i class='fas fa-arrow-left'></i></a>]]></b:widget-setting>
         </b:widget-settings>
-        <b:includable id='main'><data:content/></b:includable>
+        <b:includable id='main'><div class='widget about-widget'><data:content/></div></b:includable>
       </b:widget>
       <b:widget id='LinkList20' locked='false' title='Social' type='LinkList' version='2' visible='true'>
         <b:includable id='main'><data:content/></b:includable>
@@ -1877,14 +1895,6 @@ body.sidenav-open{overflow:hidden}
 </b:includable>
       </b:widget>
     </b:section>
-    <div class='widget about-widget'>
-      <img alt='werlist99' class='about-avatar' decoding='async' height='90' loading='lazy' src='https://avatars.githubusercontent.com/u/245860205?v=4&amp;s=128' width='90'/>
-      <h3>werlist99</h3>
-      <div class='about-role' data-i18n='role'>مطو&#1617;ر ومدو&#1617;ن تقني</div>
-      <p data-i18n='about_text'>أشارك شروحات عملية لنظام Windows والحاسوب، وأدوات للمطوّرين ومشاريع مفتوحة المصدر.</p>
-      <a class='text-link' href='/p/about.html'><span data-i18n='more_about'>تعرف علي&#1617; أكثر</span> <i class='fas fa-arrow-left'/></a>
-    </div>
-
     <div class='widget'>
       <h2 class='widget-title'><i class='fas fa-share-alt'/> <span data-i18n='follow'>تابعني</span></h2>
       <div class='social-widget'>
@@ -1920,13 +1930,15 @@ body.sidenav-open{overflow:hidden}
       </ul>
     </div>
 
+    <b:section class='layout-ad-slot' id='adSidebarBottom' maxwidgets='3' name='Sidebar ad - bottom' showaddelement='yes'/>
   </aside>
 </main>
 
 <footer class='footer notranslate'>
   <div class='container'>
+    <b:section class='layout-ad-slot' id='adBeforeFooter' maxwidgets='3' name='Ad above footer' showaddelement='yes'/>
     <!-- Layout Footer - control from Blogger > Layout -->
-    <b:section id='senirFooter' name='footer'>
+    <b:section id='senirFooter' maxwidgets='12' name='Footer gadgets' showaddelement='yes'>
       <b:widget id='LinkList30' locked='false' title='Footer Links' type='LinkList' version='2' visible='true'>
         <b:includable id='main'><data:content/></b:includable>
         <b:includable id='content'>
