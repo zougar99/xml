@@ -438,11 +438,27 @@ html[data-theme='light'] .code-content{color:#6d28d9}
 .gh-foot{display:flex;align-items:center;gap:11px;font-size:.75rem;color:var(--muted);flex-wrap:wrap}.gh-foot .lang{display:flex;align-items:center;gap:5px}.lang-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
 .gh-topics{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}.gh-topic{background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:.67rem;color:var(--muted)}
 .gh-updated{font-size:.69rem;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.gh-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.gh-demo-link,.repo-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:0 11px;border:1px solid var(--primary);border-radius:9px;background:rgba(99,102,241,.08);color:var(--primary);font-size:.76rem;font-weight:800;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.gh-demo-link:hover,.repo-action:hover{background:var(--primary);color:#fff;transform:translateY(-1px)}
 .empty-state,.error-state{grid-column:1/-1;text-align:center;padding:35px 20px;background:var(--surface);border:1px dashed var(--line);border-radius:15px;color:var(--muted)}
 .empty-state i,.error-state i{display:block;font-size:1.7rem;color:var(--primary);margin-bottom:10px}.error-state .btn{margin-top:14px}
 .tech-stack{display:flex;flex-wrap:wrap;gap:9px}.badge{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:8px 13px;font-weight:600;font-size:.82rem;display:flex;align-items:center;gap:7px;transition:.2s}.badge:hover{border-color:var(--primary);transform:translateY(-2px)}.badge i{font-size:1rem}
 .links-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.link-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;gap:12px;align-items:center;transition:.2s}.link-card:hover{transform:translateY(-3px);border-color:var(--primary)}
 .link-card .lc-icon{width:42px;height:42px;flex-shrink:0;border-radius:11px;display:grid;place-items:center;font-size:1.05rem;color:#fff}.link-card h3{font-size:.9rem;margin-bottom:2px}.link-card p{font-size:.75rem;color:var(--muted);line-height:1.5}
+.learning-path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.learning-path-card{min-width:0;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.learning-path-card:hover{transform:translateY(-3px);border-color:var(--primary);box-shadow:var(--shadow)}
+.learning-path-heading{display:flex;align-items:flex-start;gap:12px}
+.learning-path-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:rgba(99,102,241,.1);color:var(--primary);font-size:1.05rem}
+.learning-path-heading h3{margin:0 0 5px;font-size:.98rem;color:var(--text)}
+.learning-path-heading p{margin:0;color:var(--muted);font-size:.8rem;line-height:1.65}
+.learning-path-steps{display:grid;gap:7px;margin:15px 0 0;padding:0;list-style:none}
+.learning-path-steps a{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;background:var(--bg-soft);border:1px solid var(--line);color:var(--text);font-size:.8rem;font-weight:700;transition:.2s}
+.learning-path-steps a:hover{border-color:var(--primary);color:var(--primary)}
+.path-step-number{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:grid;place-items:center;background:rgba(99,102,241,.1);color:var(--primary);font:700 .7rem 'JetBrains Mono',monospace;direction:ltr}
+.learning-path-steps a>i{margin-inline-start:auto;color:var(--muted);font-size:.7rem}
+@media(max-width:960px){.learning-path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Sidebar */
 .sidebar{position:sticky;top:calc(var(--nav-height) + 20px);height:fit-content;min-width:0}
@@ -489,7 +505,7 @@ html[dir='ltr'] body{direction:ltr}html[dir='ltr'] .links-list a::after{content:
   .container{width:calc(100% - 26px)}.brand-copy strong{font-size:1rem}.brand-mark{width:37px;height:37px}.nav-tools{gap:5px}.icon-btn{width:38px;height:38px}.lang-toggle{padding-inline:9px}
   .logo{font-size:2.2rem;letter-spacing:-.7px}.hero-bio{font-size:.96rem}.hero-actions .btn{flex:1;min-width:145px}.code-content{font-size:.72rem;padding:19px}.profile-float{right:-3px;bottom:-28px}
   .home-posts{grid-template-columns:1fr}.home-posts .article-card:first-child{grid-column:auto}.home-posts .article-card:first-child .post-content{padding:23px}.post-media,.home-posts .article-card:first-child .post-media{height:205px}
-  .section-title{font-size:1.25rem}.gh-grid,.links-grid,.related-grid{grid-template-columns:1fr}.gh-stats{grid-template-columns:repeat(2,1fr)}.project-controls{grid-template-columns:1fr 1fr}.search-field{grid-column:1/-1}.select-field{max-width:none;width:100%}
+  .section-title{font-size:1.25rem}.gh-grid,.links-grid,.related-grid,.learning-path-grid{grid-template-columns:1fr}.gh-stats{grid-template-columns:repeat(2,1fr)}.project-controls{grid-template-columns:1fr 1fr}.search-field{grid-column:1/-1}.select-field{max-width:none;width:100%}
   .single-header,.single-content{padding:22px 19px}.single-header .post-title{font-size:1.55rem}.single-cover{max-height:280px}.post-body{font-size:1rem}.share-buttons>span{width:100%;margin-bottom:4px}
   .sidebar{grid-template-columns:1fr}.about-widget{grid-row:auto}.footer-grid{grid-template-columns:1fr 1fr}.footer-section:first-child{grid-column:1/-1}.footer-bottom{flex-direction:column;text-align:center}
 }
@@ -635,11 +651,13 @@ button:active{transform:scale(.97)}
 .repo-card:hover,.repo-card:focus-visible{transform:translateY(-8px) scale(.995);border-color:var(--primary);box-shadow:0 24px 50px rgba(99,102,241,.22),0 10px 25px rgba(0,0,0,.18)}
 .repo-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));opacity:0;transition:.3s}
 .repo-card:hover::before,.repo-card:focus-visible::before{opacity:1}
-.repo-card:nth-child(1){grid-column:span 2}
-.repo-card:nth-child(1) .repo-desc{-webkit-line-clamp:4}
+.repo-card-wrap{min-width:0;display:flex;flex-direction:column;gap:9px}
+.repo-card-wrap .repo-card{height:auto;flex:1 1 auto}
+.repo-card-wrap:nth-child(1){grid-column:span 2}
+.repo-card-wrap:nth-child(1) .repo-desc{-webkit-line-clamp:4}
 @keyframes repoRise{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 .repo-card,.gh-card,.gh-stat{animation:repoRise .65s cubic-bezier(.2,.8,.3,1) both}
-.repo-card:nth-child(1){animation-delay:.02s}.repo-card:nth-child(2){animation-delay:.06s}.repo-card:nth-child(3){animation-delay:.1s}.repo-card:nth-child(4){animation-delay:.14s}.repo-card:nth-child(5){animation-delay:.18s}.repo-card:nth-child(6){animation-delay:.22s}.repo-card:nth-child(7){animation-delay:.26s}.repo-card:nth-child(8){animation-delay:.3s}.repo-card:nth-child(n+9){animation-delay:.34s}
+.repo-card-wrap:nth-child(1) .repo-card{animation-delay:.02s}.repo-card-wrap:nth-child(2) .repo-card{animation-delay:.06s}.repo-card-wrap:nth-child(3) .repo-card{animation-delay:.1s}.repo-card-wrap:nth-child(4) .repo-card{animation-delay:.14s}.repo-card-wrap:nth-child(5) .repo-card{animation-delay:.18s}.repo-card-wrap:nth-child(6) .repo-card{animation-delay:.22s}.repo-card-wrap:nth-child(7) .repo-card{animation-delay:.26s}.repo-card-wrap:nth-child(8) .repo-card{animation-delay:.3s}.repo-card-wrap:nth-child(n+9) .repo-card{animation-delay:.34s}
 .gh-card:nth-child(1){animation-delay:.02s}.gh-card:nth-child(2){animation-delay:.08s}.gh-card:nth-child(3){animation-delay:.14s}.gh-card:nth-child(4){animation-delay:.2s}.gh-card:nth-child(n+5){animation-delay:.26s}
 .gh-stat:nth-child(1){animation-delay:.05s}.gh-stat:nth-child(2){animation-delay:.1s}.gh-stat:nth-child(3){animation-delay:.15s}.gh-stat:nth-child(4){animation-delay:.2s}
 .gh-profile img{transition:transform .35s cubic-bezier(.2,.8,.3,1)}
@@ -653,6 +671,8 @@ button:active{transform:scale(.97)}
 .github-link-icon{color:var(--muted);font-size:1.25rem;opacity:.6;transition:.3s}
 .repo-card:hover .github-link-icon{opacity:1;color:var(--text)}
 .repo-name{font:700 1.2rem 'JetBrains Mono',monospace;direction:ltr;text-align:start;word-break:break-word;margin-bottom:10px;color:var(--text)}
+.repo-action-primary{background:var(--primary);color:#fff}
+.repo-action-primary:hover{background:var(--primary-strong);color:#fff}
 .repo-desc{font-size:.92rem;color:var(--muted);line-height:1.75;margin-bottom:16px;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .repo-footer{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);gap:8px;flex-wrap:wrap;margin-top:auto}
 .repo-left-footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -700,7 +720,7 @@ button:active{transform:scale(.97)}
 .empty-state{grid-column:1/-1;text-align:center;padding:60px 20px;background:var(--surface);border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
 .empty-state i{font-size:2rem;color:var(--primary);display:block;margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media(max-width:960px){.repo-card:nth-child(1){grid-column:auto}}
+@media(max-width:960px){.repo-card-wrap:nth-child(1){grid-column:auto}}
 @media(max-width:860px){.gh-stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.portfolio-header{flex-direction:column;align-items:stretch}.search-wrapper{min-width:0}.gh-stats{gap:10px}.repo-name{font-size:1.08rem}}
 /* Layout Sections Colors - each place has its color (same Hub palette) */
@@ -747,6 +767,9 @@ body.admin .quick-edit{display:grid}
 .post-like-button:hover{filter:brightness(1.08);transform:translateY(-1px);}
 .post-like-button:disabled{opacity:.65;cursor:default;transform:none;}
 .post-like-status{flex-basis:100%;margin:0;color:var(--muted);font-size:.78rem;}
+.post-feedback-link{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--primary);font-size:.82rem;font-weight:700;text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+.post-feedback-link:hover{border-color:var(--primary);background:rgba(99,102,241,.08);transform:translateY(-1px)}
+.post-feedback-link:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
 .comments-wrap{margin-top:16px;scroll-margin-top:calc(var(--nav-height) + 20px);}
 *[hidden]{display:none!important;}
 .post-quick-actions{position:fixed;z-index:901;inset-inline-start:16px;top:calc(var(--nav-height) + 12px);display:flex;flex-direction:column;align-items:flex-start;gap:8px;}
@@ -1070,6 +1093,41 @@ body.sidenav-open{overflow:hidden}
         <b:includable id='main'><data:content/></b:includable>
       </b:widget>
     </b:section>
+
+    <b:if cond='data:view.isHomepage'>
+      <section aria-labelledby='learningPathsTitle' class='hub-section learning-paths' id='learning-paths'>
+        <div class='section-heading'>
+          <div class='section-heading-text'>
+            <h2 class='section-title' id='learningPathsTitle'><i class='fas fa-route'/> <span data-i18n='learning_paths'>مسارات التعلّم</span></h2>
+            <p class='section-subtitle' data-i18n='learning_paths_text'>اختار المسار اللي يناسبك، وتصفّح المقالات حسب الموضوع.</p>
+          </div>
+        </div>
+        <div class='learning-path-grid'>
+          <article class='learning-path-card'>
+            <div class='learning-path-heading'><span aria-hidden='true' class='learning-path-icon'><i class='fab fa-windows'/></span><div><h3 data-i18n='path_windows'>Windows والحاسوب</h3><p data-i18n='path_windows_text'>ابدأ بالأدلة ثم انتقل لحلول المشاكل.</p></div></div>
+            <ol class='learning-path-steps'>
+              <li><a href='/search/label/Tech%20Guides'><span class='path-step-number'>01</span><span data-i18n='c_guides'>أدلة تقنية</span><i aria-hidden='true' class='fas fa-arrow-up-right-from-square'/></a></li>
+              <li><a href='/search/label/Troubleshooting'><span class='path-step-number'>02</span><span data-i18n='c_trouble'>الشروحات التقنية</span><i aria-hidden='true' class='fas fa-arrow-up-right-from-square'/></a></li>
+            </ol>
+          </article>
+          <article class='learning-path-card'>
+            <div class='learning-path-heading'><span aria-hidden='true' class='learning-path-icon'><i class='fas fa-laptop-code'/></span><div><h3 data-i18n='path_developer'>أدوات المطوّرين</h3><p data-i18n='path_developer_text'>تعرّف على الأدلة والأدوات، ثم استكشف المشاريع.</p></div></div>
+            <ol class='learning-path-steps'>
+              <li><a href='/search/label/Tech%20Guides'><span class='path-step-number'>01</span><span data-i18n='c_guides'>أدلة تقنية</span><i aria-hidden='true' class='fas fa-arrow-up-right-from-square'/></a></li>
+              <li><a href='/search/label/Software%20%26%20Tools'><span class='path-step-number'>02</span><span data-i18n='c_soft'>برامج وأدوات</span><i aria-hidden='true' class='fas fa-arrow-up-right-from-square'/></a></li>
+              <li><a href='/p/projects.html'><span class='path-step-number'>03</span><span data-i18n='nav_projects'>مشاريعي</span><i aria-hidden='true' class='fas fa-arrow-up-right-from-square'/></a></li>
+            </ol>
+          </article>
+          <article class='learning-path-card'>
+            <div class='learning-path-heading'><span aria-hidden='true' class='learning-path-icon'><i class='fas fa-list-check'/></span><div><h3 data-i18n='path_productivity'>الإنتاجية</h3><p data-i18n='path_productivity_text'>جرّب النصائح واكتشف الأدوات اللي تسهّل عملك.</p></div></div>
+            <ol class='learning-path-steps'>
+              <li><a href='/search/label/Productivity%20Tips'><span class='path-step-number'>01</span><span data-i18n='c_tips'>نصائح الإنتاجية</span><i aria-hidden='true' class='fas fa-arrow-up-right-from-square'/></a></li>
+              <li><a href='/search/label/Software%20%26%20Tools'><span class='path-step-number'>02</span><span data-i18n='c_soft'>برامج وأدوات</span><i aria-hidden='true' class='fas fa-arrow-up-right-from-square'/></a></li>
+            </ol>
+          </article>
+        </div>
+      </section>
+    </b:if>
 
     <b:if cond='data:view.isPage'>
       <div hidden='hidden' id='projectPageContent'>
@@ -1469,6 +1527,7 @@ body.sidenav-open{overflow:hidden}
             <section aria-label='تفاعلات المقال' class='post-reactions' data-i18n-aria='post_likes' id='postLikes'>
               <h3><i class='fas fa-thumbs-up'/> <span data-i18n='like'>أعجبني</span></h3>
               <button aria-describedby='postLikeStatus' class='post-like-button' id='postLikeButton' type='button'><i class='fas fa-thumbs-up'/><span data-i18n='like'>Like</span></button>
+              <a class='post-feedback-link' href='#comments-section'><i aria-hidden='true' class='fas fa-comment-dots'/><span data-i18n='feedback_link'>أرسل ملاحظة أو اقترح تصحيحاً</span></a>
               <p aria-live='polite' class='post-like-status' data-i18n='like_ready' id='postLikeStatus'>يمكنك حفظ اختيارك محلياً في هذا المتصفح؛ لا يوجد عدّاد إعجابات عام.</p>
             </section>
             <div class='share-buttons'>
@@ -2010,7 +2069,7 @@ var I18N = {
   ar:{
     scroll_progress:'مؤشر التقدم والعودة للأعلى',quick_edit:'تعديل سريع',main_navigation:'التنقل الرئيسي',home_aria:'الصفحة الرئيسية لـ werlist99',device_preview:'معاينة العرض على الحاسوب والهاتف',side_menu:'القائمة الجانبية',close_menu:'إغلاق القائمة',pagination:'ترقيم الصفحات',breadcrumb:'مسار التنقل',decrease_font:'تصغير الخط',increase_font:'تكبير الخط',copy_link:'نسخ الرابط',print:'طباعة',post_likes:'تفاعلات المقال',share_action:'مشاركة',author_profile:'الملف الشخصي للكاتب',comment_permalink:'رابط التعليق',sidebar:'الشريط الجانبي',
     switch_language:'تغيير اللغة',publisher:'الناشر',nav_home:'الرئيسية',nav_projects:'مشاريعي',nav_posts:'مقالات',nav_about:'من أنا',nav_contact:'اتصل بنا',
-    projects:'مشاريعي على GitHub',stack:'التقنيات',links:'روابط مفيدة',latest:'آخر المقالات',related:'مقالات مشابهة',comments:'التعليقات',like:'أعجبني',like_ready:'يمكنك حفظ اختيارك محلياً في هذا المتصفح؛ لا يوجد عدّاد إعجابات عام.',liked_local:'تم حفظ إعجابك في هذا المتصفح فقط.',like_setup:'الإعجاب محفوظ محلياً في هذا المتصفح فقط، ولا يغيّر عدّاداً عاماً.',
+    projects:'مشاريعي على GitHub',learning_paths:'مسارات التعلّم',learning_paths_text:'اختار المسار اللي يناسبك، وتصفّح المقالات حسب الموضوع.',path_windows:'Windows والحاسوب',path_windows_text:'ابدأ بالأدلة ثم انتقل لحلول المشاكل.',path_developer:'أدوات المطوّرين',path_developer_text:'تعرّف على الأدلة والأدوات، ثم استكشف المشاريع.',path_productivity:'الإنتاجية',path_productivity_text:'جرّب النصائح واكتشف الأدوات اللي تسهّل عملك.',live_demo:'تجربة مباشرة',feedback_link:'أرسل ملاحظة أو اقترح تصحيحاً',stack:'التقنيات',links:'روابط مفيدة',latest:'آخر المقالات',related:'مقالات مشابهة',comments:'التعليقات',like:'أعجبني',like_ready:'يمكنك حفظ اختيارك محلياً في هذا المتصفح؛ لا يوجد عدّاد إعجابات عام.',liked_local:'تم حفظ إعجابك في هذا المتصفح فقط.',like_setup:'الإعجاب محفوظ محلياً في هذا المتصفح فقط، ولا يغيّر عدّاداً عاماً.',
     about_text:'أشارك شروحات عملية لنظام Windows والحاسوب، وأدوات للمطوّرين ومشاريع مفتوحة المصدر.',role:'مطوّر ومدوّن تقني',more_about:'تعرف عليّ أكثر',
     follow:'تابعني',recent:'أحدث المقالات',cats:'التصنيفات',share:'شارك المقال:',read_more:'اقرأ المزيد',prev:'السابق',next:'التالي',back_home:'العودة للرئيسية',
     nf:'الصفحة غير موجودة',nf_text:'الرابط ربما تغيّر أو الصفحة لم تعد متاحة.',archive_text:'تصفح المقالات الموجودة في هذا القسم.',
@@ -2036,7 +2095,7 @@ var I18N = {
   en:{
     scroll_progress:'Scroll progress and back to top',quick_edit:'Quick edit',main_navigation:'Main navigation',home_aria:'werlist99 home',device_preview:'Preview desktop or mobile layout',side_menu:'Side menu',close_menu:'Close menu',pagination:'Pagination',breadcrumb:'Breadcrumb',decrease_font:'Decrease font size',increase_font:'Increase font size',copy_link:'Copy link',print:'Print',post_likes:'Post reactions',share_action:'Share',author_profile:'Author profile',comment_permalink:'Comment permalink',sidebar:'Sidebar',
     switch_language:'Switch language',nav_home:'Home',nav_projects:'Projects',nav_posts:'Articles',nav_about:'About',nav_contact:'Contact',
-    projects:'My GitHub Projects',stack:'Tech Stack',links:'Useful Links',latest:'Latest Posts',related:'Related Posts',comments:'Comments',like:'Like this post',like_ready:'Your choice is saved only in this browser; there is no public like counter.',liked_local:'Your like is saved only in this browser.',like_setup:'Likes are stored locally in this browser and do not change a public counter.',
+    projects:'My GitHub Projects',learning_paths:'Learning paths',learning_paths_text:'Choose a goal and explore the articles by topic.',path_windows:'Windows & PC',path_windows_text:'Start with guides, then move on to troubleshooting.',path_developer:'Developer tools',path_developer_text:'Explore guides and tools, then browse the projects.',path_productivity:'Productivity',path_productivity_text:'Try practical tips and discover tools for your workflow.',live_demo:'Live demo',feedback_link:'Send feedback or suggest a correction',stack:'Tech Stack',links:'Useful Links',latest:'Latest Posts',related:'Related Posts',comments:'Comments',like:'Like this post',like_ready:'Your choice is saved only in this browser; there is no public like counter.',liked_local:'Your like is saved only in this browser.',like_setup:'Likes are stored locally in this browser and do not change a public counter.',
     about_text:'Practical Windows and PC guides, developer tools, and open-source projects.',role:'Developer & tech blogger',more_about:'More about me',
     follow:'Follow Me',recent:'Latest Posts',cats:'Categories',share:'Share this post:',read_more:'Read more',prev:'Previous',next:'Next',back_home:'Back to home',
     nf:'Page not found',nf_text:'The link may have changed or this page is no longer available.',archive_text:'Browse the articles in this section.',
@@ -2085,6 +2144,16 @@ var I18N = {
     nav_about: "À propos",
     nav_contact: "Contact",
     projects: "Mes projets GitHub",
+    learning_paths: "Parcours d’apprentissage",
+    learning_paths_text: "Choisissez un objectif et parcourez les articles par sujet.",
+    path_windows: "Windows et PC",
+    path_windows_text: "Commencez par les guides, puis passez au dépannage.",
+    path_developer: "Outils pour développeurs",
+    path_developer_text: "Découvrez les guides et outils, puis explorez les projets.",
+    path_productivity: "Productivité",
+    path_productivity_text: "Essayez des conseils pratiques et découvrez des outils utiles.",
+    live_demo: "Démo en ligne",
+    feedback_link: "Envoyer un avis ou signaler une correction",
     stack: "Technologies",
     links: "Liens utiles",
     latest: "Derniers articles",
@@ -2312,8 +2381,10 @@ function renderProjects(){
   if(!repos.length){box.setAttribute('aria-busy','false');box.innerHTML='<div class="empty-state"><i class="fas fa-folder-open"></i><p>'+esc(msg('no_repos'))+'</p></div>';return;}
   var html='';
   repos.forEach(function(repo){
+    var repoUrl=safeUrl(repo.html_url),demoUrl=safeUrl(repo.homepage);
     var topics=(repo.topics||[]).slice(0,3).map(function(topic){return '<span class="gh-topic">'+esc(topic)+'</span>';}).join('');
-    html+='<article class="gh-card"><div class="gh-head"><i class="fas fa-book-open"></i><h3><a href="'+esc(safeUrl(repo.html_url))+'" target="_blank" rel="noopener noreferrer">'+esc(repo.name)+'</a></h3></div><p class="gh-desc">'+esc(repo.description||msg('no_description'))+'</p><div class="gh-foot">'+(repo.language?'<span class="lang"><span class="lang-dot" style="background:'+esc(langColor(repo.language))+'"></span>'+esc(repo.language)+'</span>':'')+'<span><i class="fas fa-star"></i> '+esc(formatNumber(repo.stargazers_count))+'</span><span><i class="fas fa-code-branch"></i> '+esc(formatNumber(repo.forks_count))+'</span></div>'+(topics?'<div class="gh-topics">'+topics+'</div>':'')+'<div class="gh-updated">'+esc(msg('updated'))+': '+esc(formatDate(repo.updated_at))+'</div></article>';
+    var demoLink=demoUrl!=='#'?'<div class="gh-actions"><a aria-label="'+esc(msg('live_demo')+' — '+repo.name)+'" class="gh-demo-link" href="'+esc(demoUrl)+'" target="_blank" rel="noopener noreferrer"><i aria-hidden="true" class="fas fa-arrow-up-right-from-square"></i>'+esc(msg('live_demo'))+'</a></div>':'';
+    html+='<article class="gh-card"><div class="gh-head"><i class="fas fa-book-open"></i><h3><a href="'+esc(repoUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(repo.name)+'</a></h3></div><p class="gh-desc">'+esc(repo.description||msg('no_description'))+'</p><div class="gh-foot">'+(repo.language?'<span class="lang"><span class="lang-dot" style="background:'+esc(langColor(repo.language))+'"></span>'+esc(repo.language)+'</span>':'')+'<span><i class="fas fa-star"></i> '+esc(formatNumber(repo.stargazers_count))+'</span><span><i class="fas fa-code-branch"></i> '+esc(formatNumber(repo.forks_count))+'</span></div>'+(topics?'<div class="gh-topics">'+topics+'</div>':'')+'<div class="gh-updated">'+esc(msg('updated'))+': '+esc(formatDate(repo.updated_at))+'</div>'+demoLink+'</article>';
   });
   box.innerHTML=html;box.setAttribute('aria-busy','false');observeMotion(box);
 }
@@ -2425,14 +2496,18 @@ function renderPortfolio(repos){
   var filtered=(repos||[]).filter(function(repo){return !repo.fork;});
   if(!filtered.length){grid.innerHTML='<div class="empty-state"><i class="fas fa-folder-open"></i><p>'+esc(msg('no_repos'))+'</p></div>';return;}
   filtered.forEach(function(repo){
+    var repoUrl=safeUrl(repo.html_url),demoUrl=safeUrl(repo.homepage);
     var lastUpdate=formatDate(repo.pushed_at),topics=(repo.topics||[]).slice(0,3).map(function(topic){return '<span class="gh-topic">'+esc(topic)+'</span>';}).join('');
-    var card=document.createElement('a');card.className='repo-card';card.href=repo.html_url;card.target='_blank';card.rel='noopener noreferrer';
+    var wrapper=document.createElement('div');wrapper.className='repo-card-wrap';
+    var card=document.createElement('a');card.className='repo-card';card.href=repoUrl;card.target='_blank';card.rel='noopener noreferrer';card.setAttribute('aria-label',repo.name+' — '+msg('view_github'));
     card.innerHTML='<div class="repo-top"><i class="far fa-folder folder-icon"></i><i class="fab fa-github github-link-icon"></i></div>'+
       '<div class="repo-name">'+esc(repo.name.replace(/-/g,' '))+'</div>'+
       '<p class="repo-desc">'+esc(repo.description||msg('no_description'))+'</p>'+
       (topics?'<div class="gh-topics">'+topics+'</div>':'')+
       '<div class="repo-footer"><div class="repo-left-footer"><span class="stat-item"><i class="far fa-star"></i> '+esc(formatNumber(repo.stargazers_count))+'</span><span class="stat-item"><i class="fas fa-code-branch"></i> '+esc(formatNumber(repo.forks_count))+'</span><span class="lang-badge"><span class="lang-dot" style="background:'+esc(langColor(repo.language))+'"></span>'+esc(repo.language||msg('code'))+'</span></div><span class="update-date">'+esc(msg('updated'))+': '+esc(lastUpdate)+'</span></div>';
-    grid.appendChild(card);
+    wrapper.appendChild(card);
+    if(demoUrl!=='#'){var demo=document.createElement('a');demo.className='repo-action repo-action-primary';demo.href=demoUrl;demo.target='_blank';demo.rel='noopener noreferrer';demo.setAttribute('aria-label',msg('live_demo')+' — '+repo.name);demo.innerHTML='<i aria-hidden="true" class="fas fa-arrow-up-right-from-square"></i>'+esc(msg('live_demo'));wrapper.appendChild(demo);}
+    grid.appendChild(wrapper);
   });
 }
 function translateLegacyControls(){
@@ -2548,7 +2623,7 @@ function repoSkeletons(count){var html='';for(var i=0;i<count;i++)html+='<div cl
 function recentSkeletons(count){var html='';for(var i=0;i<count;i++)html+='<div class="skeleton-row" aria-hidden="true"><span class="skeleton skeleton-thumb"></span><div><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line"></span></div></div>';return html;}
 function relatedSkeletons(count){var html='';for(var i=0;i<count;i++)html+='<div class="skeleton-related" aria-hidden="true"><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line"></span></div>';return html;}
 function observeMotion(root){
-  var scope=root||document;var elements=scope.querySelectorAll('.hub-section,.home-posts .article-card,.widget,.gh-card,.repo-card,.link-card,.popular-post,.related-card');
+  var scope=root||document;var elements=scope.querySelectorAll('.hub-section,.learning-path-card,.home-posts .article-card,.widget,.gh-card,.repo-card,.link-card,.popular-post,.related-card');
   if(reducedMotion()||!('IntersectionObserver' in window)){elements.forEach(function(element){element.classList.add('reveal','in');element.dataset.motion='bound';});return;}
   if(!motionObserver)motionObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('in');motionObserver.unobserve(entry.target);}});},{threshold:.06,rootMargin:'0px 0px -20px'});
   elements.forEach(function(element){if(element.dataset.motion==='bound')return;element.dataset.motion='bound';var order=element.parentElement?Array.prototype.indexOf.call(element.parentElement.children,element):0;element.style.setProperty('--reveal-delay',Math.min(Math.max(0,order),5)*55+'ms');element.classList.add('reveal');
