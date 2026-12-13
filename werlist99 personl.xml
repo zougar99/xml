@@ -811,6 +811,7 @@ body.admin .quick-edit{display:grid}
 .post-feedback-link:hover,.post-comments-link:hover{border-color:var(--primary);background:rgba(99,102,241,.08);transform:translateY(-1px)}
 .post-feedback-link:focus-visible,.post-comments-link:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
 .post-comments-link b{font-variant-numeric:tabular-nums;font-size:.75rem;color:var(--muted)}
+.post-comments-link.is-disabled{cursor:not-allowed;opacity:.72}.post-comments-link.is-disabled:hover{border-color:var(--line);background:var(--surface);transform:none}
 .comments-wrap{margin-top:16px;scroll-margin-top:calc(var(--nav-height) + 20px);}
 *[hidden]{display:none!important;}
 .post-quick-actions{position:fixed;z-index:901;inset-inline-start:16px;top:calc(var(--nav-height) + 12px);display:flex;flex-direction:column;align-items:flex-start;gap:8px;}
@@ -1550,15 +1551,14 @@ body.sidenav-open{overflow:hidden}
               <a href='#comments-section'><i class='fas fa-comment'/> <data:post.numberOfComments/></a>
             </div>
           </header>
-          <b:if cond='data:post.featuredImage'>
-            <img class='single-cover' decoding='async' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 1200, &quot;16:9&quot;)' fetchpriority='high' height='675' itemprop='image' loading='eager' width='1200'/>
-          </b:if>
           <div class='post-interactions'>
             <section aria-label='تفاعلات المقال' class='post-reactions' data-i18n-aria='post_likes' id='postLikes'>
               <h3><i class='fas fa-thumbs-up'/> <span data-i18n='like'>أعجبني</span></h3>
               <button aria-describedby='postLikeStatus' class='post-like-button' id='postLikeButton' type='button'><i class='fas fa-thumbs-up'/><span data-i18n='like'>Like</span></button>
               <b:if cond='data:post.allowComments'>
                 <a aria-label='التعليقات' class='post-comments-link' data-i18n-aria='comments' href='#comments-section'><i aria-hidden='true' class='fas fa-comments'/><span data-i18n='comments'>التعليقات</span><b><data:post.numberOfComments/></b></a>
+              <b:else/>
+                <span aria-disabled='true' class='post-comments-link is-disabled'><i aria-hidden='true' class='fas fa-comments'/><span data-i18n='comments'>التعليقات</span><b data-i18n='comments_closed'>مغلقة</b></span>
               </b:if>
               <a class='post-feedback-link' href='#comments-section'><i aria-hidden='true' class='fas fa-comment-dots'/><span data-i18n='feedback_link'>أرسل ملاحظة أو اقترح تصحيحاً</span></a>
               <p aria-live='polite' class='post-like-status' data-i18n='like_ready' id='postLikeStatus'>يمكنك حفظ اختيارك محلياً في هذا المتصفح؛ لا يوجد عدّاد إعجابات عام.</p>
@@ -1574,6 +1574,9 @@ body.sidenav-open{overflow:hidden}
               <button aria-label='مشاركة' class='share-btn native' data-i18n-aria='share_action' data-i18n-title='share_action' data-share='native' title='مشاركة' type='button'><i class='fas fa-share-nodes'/></button>
             </div>
           </div>
+          <b:if cond='data:post.featuredImage'>
+            <img class='single-cover' decoding='async' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 1200, &quot;16:9&quot;)' fetchpriority='high' height='675' itemprop='image' loading='eager' width='1200'/>
+          </b:if>
           <div class='single-content'>
             <div class='post-tools'>
               <div class='font-tools'>
@@ -2132,7 +2135,7 @@ var I18N = {
   ar:{
     scroll_progress:'مؤشر التقدم والعودة للأعلى',quick_edit:'تعديل سريع',main_navigation:'التنقل الرئيسي',home_aria:'الصفحة الرئيسية لـ werlist99',device_preview:'معاينة العرض على الحاسوب والهاتف',side_menu:'القائمة الجانبية',close_menu:'إغلاق القائمة',pagination:'ترقيم الصفحات',breadcrumb:'مسار التنقل',decrease_font:'تصغير الخط',increase_font:'تكبير الخط',copy_link:'نسخ الرابط',print:'طباعة',post_likes:'تفاعلات المقال',share_action:'مشاركة',author_profile:'الملف الشخصي للكاتب',comment_permalink:'رابط التعليق',sidebar:'الشريط الجانبي',
     switch_language:'تغيير اللغة',publisher:'الناشر',nav_home:'الرئيسية',nav_projects:'مشاريعي',nav_posts:'مقالات',nav_about:'من أنا',nav_contact:'اتصل بنا',
-    projects:'مشاريعي على GitHub',learning_paths:'مسارات التعلّم',learning_paths_text:'اختار المسار اللي يناسبك، وتصفّح المقالات حسب الموضوع.',path_windows:'Windows والحاسوب',path_windows_text:'ابدأ بالأدلة ثم انتقل لحلول المشاكل.',path_developer:'أدوات المطوّرين',path_developer_text:'تعرّف على الأدلة والأدوات، ثم استكشف المشاريع.',path_productivity:'الإنتاجية',path_productivity_text:'جرّب النصائح واكتشف الأدوات اللي تسهّل عملك.',live_demo:'تجربة مباشرة',feedback_link:'أرسل ملاحظة أو اقترح تصحيحاً',stack:'التقنيات',links:'روابط مفيدة',latest:'آخر المقالات',related:'مقالات مشابهة',comments:'التعليقات',like:'أعجبني',like_ready:'يمكنك حفظ اختيارك محلياً في هذا المتصفح؛ لا يوجد عدّاد إعجابات عام.',liked_local:'تم حفظ إعجابك في هذا المتصفح فقط.',like_setup:'الإعجاب محفوظ محلياً في هذا المتصفح فقط، ولا يغيّر عدّاداً عاماً.',
+    projects:'مشاريعي على GitHub',learning_paths:'مسارات التعلّم',learning_paths_text:'اختار المسار اللي يناسبك، وتصفّح المقالات حسب الموضوع.',path_windows:'Windows والحاسوب',path_windows_text:'ابدأ بالأدلة ثم انتقل لحلول المشاكل.',path_developer:'أدوات المطوّرين',path_developer_text:'تعرّف على الأدلة والأدوات، ثم استكشف المشاريع.',path_productivity:'الإنتاجية',path_productivity_text:'جرّب النصائح واكتشف الأدوات اللي تسهّل عملك.',live_demo:'تجربة مباشرة',feedback_link:'أرسل ملاحظة أو اقترح تصحيحاً',stack:'التقنيات',links:'روابط مفيدة',latest:'آخر المقالات',related:'مقالات مشابهة',comments:'التعليقات',comments_closed:'مغلقة',like:'أعجبني',like_ready:'يمكنك حفظ اختيارك محلياً في هذا المتصفح؛ لا يوجد عدّاد إعجابات عام.',liked_local:'تم حفظ إعجابك في هذا المتصفح فقط.',like_setup:'الإعجاب محفوظ محلياً في هذا المتصفح فقط، ولا يغيّر عدّاداً عاماً.',
     about_text:'أشارك شروحات عملية لنظام Windows والحاسوب، وأدوات للمطوّرين ومشاريع مفتوحة المصدر.',role:'مطوّر ومدوّن تقني',more_about:'تعرف عليّ أكثر',
     follow:'تابعني',recent:'أحدث المقالات',cats:'التصنيفات',share:'شارك المقال:',read_more:'اقرأ المزيد',prev:'السابق',next:'التالي',back_home:'العودة للرئيسية',
     nf:'الصفحة غير موجودة',nf_text:'الرابط ربما تغيّر أو الصفحة لم تعد متاحة.',archive_text:'تصفح المقالات الموجودة في هذا القسم.',
@@ -2158,7 +2161,7 @@ var I18N = {
   en:{
     scroll_progress:'Scroll progress and back to top',quick_edit:'Quick edit',main_navigation:'Main navigation',home_aria:'werlist99 home',device_preview:'Preview desktop or mobile layout',side_menu:'Side menu',close_menu:'Close menu',pagination:'Pagination',breadcrumb:'Breadcrumb',decrease_font:'Decrease font size',increase_font:'Increase font size',copy_link:'Copy link',print:'Print',post_likes:'Post reactions',share_action:'Share',author_profile:'Author profile',comment_permalink:'Comment permalink',sidebar:'Sidebar',
     switch_language:'Switch language',nav_home:'Home',nav_projects:'Projects',nav_posts:'Articles',nav_about:'About',nav_contact:'Contact',
-    projects:'My GitHub Projects',learning_paths:'Learning paths',learning_paths_text:'Choose a goal and explore the articles by topic.',path_windows:'Windows & PC',path_windows_text:'Start with guides, then move on to troubleshooting.',path_developer:'Developer tools',path_developer_text:'Explore guides and tools, then browse the projects.',path_productivity:'Productivity',path_productivity_text:'Try practical tips and discover tools for your workflow.',live_demo:'Live demo',feedback_link:'Send feedback or suggest a correction',stack:'Tech Stack',links:'Useful Links',latest:'Latest Posts',related:'Related Posts',comments:'Comments',like:'Like this post',like_ready:'Your choice is saved only in this browser; there is no public like counter.',liked_local:'Your like is saved only in this browser.',like_setup:'Likes are stored locally in this browser and do not change a public counter.',
+    projects:'My GitHub Projects',learning_paths:'Learning paths',learning_paths_text:'Choose a goal and explore the articles by topic.',path_windows:'Windows & PC',path_windows_text:'Start with guides, then move on to troubleshooting.',path_developer:'Developer tools',path_developer_text:'Explore guides and tools, then browse the projects.',path_productivity:'Productivity',path_productivity_text:'Try practical tips and discover tools for your workflow.',live_demo:'Live demo',feedback_link:'Send feedback or suggest a correction',stack:'Tech Stack',links:'Useful Links',latest:'Latest Posts',related:'Related Posts',comments:'Comments',comments_closed:'Closed',like:'Like this post',like_ready:'Your choice is saved only in this browser; there is no public like counter.',liked_local:'Your like is saved only in this browser.',like_setup:'Likes are stored locally in this browser and do not change a public counter.',
     about_text:'Practical Windows and PC guides, developer tools, and open-source projects.',role:'Developer & tech blogger',more_about:'More about me',
     follow:'Follow Me',recent:'Latest Posts',cats:'Categories',share:'Share this post:',read_more:'Read more',prev:'Previous',next:'Next',back_home:'Back to home',
     nf:'Page not found',nf_text:'The link may have changed or this page is no longer available.',archive_text:'Browse the articles in this section.',
@@ -2222,6 +2225,7 @@ var I18N = {
     latest: "Derniers articles",
     related: "Articles similaires",
     comments: "Commentaires",
+    comments_closed: "Fermés",
     like: "J’aime",
     like_ready: "Votre choix est enregistré uniquement dans ce navigateur ; il n’y a pas de compteur public.",
     liked_local: "Votre J’aime est enregistré uniquement dans ce navigateur.",
