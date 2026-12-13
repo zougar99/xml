@@ -1571,11 +1571,11 @@ body.sidenav-open{overflow:hidden}
       <b:else/>
         <article class='article-card'>
           <a class='post-media' expr:href='data:post.url' tabindex='-1'>
-            <b:if cond='data:post.featuredImage'>
+            <b:if cond='data:post.featuredImage or data:post.firstImageUrl'>
               <b:if cond='data:post.isFirstPost'>
-                <img class='post-thumbnail' decoding='async' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 320, &quot;16:9&quot;)' fetchpriority='high' height='180' loading='eager' width='320'/>
+                <img class='post-thumbnail' decoding='async' expr:alt='data:post.title' expr:src='data:post.featuredImage ? resizeImage(data:post.featuredImage, 320, &quot;16:9&quot;) : data:post.firstImageUrl' fetchpriority='high' height='180' loading='eager' width='320'/>
               <b:else/>
-                <img class='post-thumbnail' decoding='async' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 320, &quot;16:9&quot;)' fetchpriority='low' height='180' loading='lazy' width='320'/>
+                <img class='post-thumbnail' decoding='async' expr:alt='data:post.title' expr:src='data:post.featuredImage ? resizeImage(data:post.featuredImage, 320, &quot;16:9&quot;) : data:post.firstImageUrl' fetchpriority='low' height='180' loading='lazy' width='320'/>
               </b:if>
             <b:else/>
               <span class='post-thumb-placeholder'><i class='fas fa-code'/></span>
@@ -2548,7 +2548,6 @@ function applyLegacyFilters(term){
 /* Blogger JSON feeds */
 function loadFeed(url,onError){var script=document.createElement('script');var settled=false;function fail(){if(settled)return;settled=true;if(onError)onError();script.remove();}script.src=url;script.async=true;script.onerror=fail;var timeout=setTimeout(fail,12000);script.onload=function(){settled=true;clearTimeout(timeout);script.remove();};document.body.appendChild(script);}
 function plainText(value){var parser=new DOMParser();var doc=parser.parseFromString(String(value||''),'text/html');return(doc.body.textContent||'').replace(/\s+/g,' ').trim();}
-function feedEntry(entry){var link='';for(var i=0;i<(entry.link||[]).length;i++){if(entry.link[i].rel==='alternate'){link=entry.link[i].href;break;}}return{title:entry.title&&entry.title.$t?entry.title.$t:'',link:link,thumb:entry.media$thumbnail?entry.media$thumbnail.url:'',published:entry.published?entry.published.$t:'',summary:plainText(entry.summary&&entry.summary.$t?entry.summary.$t:'').slice(0,260),labels:(entry.category||[]).map(function(category){return category.term;})};}
 function homePostsBox(){return document.getElementById('homePosts')||document.getElementById('homePostsFallback');}
 function revealHomeFallback(box){if(box&&box.id==='homePostsFallback'){var section=document.getElementById('homePostsFallbackSection');if(section)section.hidden=false;}}
 function showSinglePostFallback(json){
@@ -2584,8 +2583,27 @@ function loadSinglePostFallback(){
   }
 }
 function normalizedPostPath(value){try{return new URL(value,location.href).pathname.replace(/\/$/,'').toLowerCase();}catch(e){return String(value||'').split('?')[0].replace(/\/$/,'').toLowerCase();}}
-function bloggerThumbUrl(url,width,height){if(!url)return'';var sized=String(url).replace(/\/(?:s\d+(?:-w\d+-h\d+)?|w\d+-h\d+)-c\//,'/w'+width+'-h'+height+'-c/');return safeUrl(sized);}
-function feedCardMarkup(item,isLcp){var small=item.thumb?bloggerThumbUrl(item.thumb,320,180):'',large=item.thumb?bloggerThumbUrl(item.thumb,360,203):'';var label=item.labels.length?'<span class="category"><i class="fas fa-tag"></i><a href="/search/label/'+encodeURIComponent(item.labels[0])+'">'+esc(item.labels[0])+'</a></span>':'';var image=large&&large!=='#'?'<img class="post-thumbnail" alt="'+esc(item.title)+'" decoding="async" height="203" width="360" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1100px) 45vw, 360px" src="'+esc(small)+'" srcset="'+esc(small)+' 320w, '+esc(large)+' 360w" loading="'+(isLcp?'eager':'lazy')+'" fetchpriority="'+(isLcp?'high':'low')+'"/>':'<span class="post-thumb-placeholder"><i class="fas fa-code"></i></span>';var badge=item.labels.length?'<span class="post-badge">'+esc(item.labels[0])+'</span>':'';return '<article class="article-card"><a class="post-media" href="'+esc(safeUrl(item.link))+'" tabindex="-1">'+image+badge+'</a><div class="post-content"><div class="post-meta"><span class="author"><img alt="" decoding="async" height="22" loading="lazy" src="https://avatars.githubusercontent.com/u/245860205?v=4&amp;s=48" width="22"/> werlist99</span><span><i class="fas fa-clock"></i> <time datetime="'+esc(item.published)+'">'+esc(formatDate(item.published))+'</time></span>'+label+'</div><h2 class="post-title"><a href="'+esc(safeUrl(item.link))+'">'+esc(item.title)+'</a></h2><p class="post-excerpt">'+esc(item.summary)+'</p><a class="read-more" href="'+esc(safeUrl(item.link))+'"><span>'+esc(msg('read_more'))+'</span> <i class="fas fa-arrow-left"></i></a></div></article>';}
+function normalizedImageUrl(value){var source=String(value||'').trim();if(!source)return'';try{source=new URL(source,location.href).href;}catch(e){return'';}return/^https?:\/\//i.test(source)?source:'';}
+function firstImageSource(image){
+  var best='',bestSize=-1;
+  var direct=[image.getAttribute('data-src'),image.getAttribute('data-original'),image.getAttribute('src')];
+  for(var i=0;i<direct.length;i++){var candidate=normalizedImageUrl(direct[i]);if(candidate&&bestSize<0){best=candidate;bestSize=0;}}
+  var srcset=image.getAttribute('data-srcset')||image.getAttribute('srcset')||'';
+  if(srcset){srcset.split(',').forEach(function(option){var parts=option.trim().split(/\s+/),candidate=normalizedImageUrl(parts[0]);if(!candidate)return;var descriptor=parts[1]||'',size=parseFloat(descriptor);if(/x$/i.test(descriptor))size*=10000;else if(!/w$/i.test(descriptor))size=0;if(!isFinite(size))size=0;if(size>=bestSize){best=candidate;bestSize=size;}});}
+  return best;
+}
+function firstContentImage(markup){if(!markup)return'';var doc=new DOMParser().parseFromString(String(markup),'text/html'),images=doc.querySelectorAll('img');for(var i=0;i<images.length;i++){var source=firstImageSource(images[i]);if(source)return source;}return'';}
+function feedImageUrl(entry){var media=entry.media$thumbnail&&entry.media$thumbnail.url?normalizedImageUrl(entry.media$thumbnail.url):'';if(media)return media;var content=entry.content&&entry.content.$t?entry.content.$t:'',image=firstContentImage(content);if(image)return image;return firstContentImage(entry.summary&&entry.summary.$t?entry.summary.$t:'');}
+function feedEntry(entry){var link='';for(var i=0;i<(entry.link||[]).length;i++){if(entry.link[i].rel==='alternate'){link=entry.link[i].href;break;}}return{title:entry.title&&entry.title.$t?entry.title.$t:'',link:link,thumb:feedImageUrl(entry),published:entry.published?entry.published.$t:'',summary:plainText(entry.summary&&entry.summary.$t?entry.summary.$t:'').slice(0,260),labels:(entry.category||[]).map(function(category){return category.term;})};}
+function bloggerThumbUrl(url,width,height){var source=normalizedImageUrl(url);if(!source)return'';try{var parsed=new URL(source),host=parsed.hostname.toLowerCase();if(/(^|\.)googleusercontent\.com$/.test(host)||/(^|\.)bp\.blogspot\.com$/.test(host)){parsed.pathname=parsed.pathname.replace(/\/(?:s\d+(?:-w\d+-h\d+)?|w\d+-h\d+)(?:-[a-z0-9]+)*\//i,'/w'+width+'-h'+height+'-c/');source=parsed.href;}}catch(e){}return safeUrl(source);}
+function feedCardMarkup(item,isLcp){
+  var small=item.thumb?bloggerThumbUrl(item.thumb,320,180):'',large=item.thumb?bloggerThumbUrl(item.thumb,360,203):'';
+  var label=item.labels.length?'<span class="category"><i class="fas fa-tag"></i><a href="/search/label/'+encodeURIComponent(item.labels[0])+'">'+esc(item.labels[0])+'</a></span>':'';
+  var hasImage=small&&large&&small!=='#'&&large!=='#',srcset=hasImage&&small!==large?' srcset="'+esc(small)+' 320w, '+esc(large)+' 360w"':'';
+  var image=hasImage?'<img class="post-thumbnail" alt="'+esc(item.title)+'" decoding="async" height="203" width="360" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1100px) 45vw, 360px" src="'+esc(small)+'"'+srcset+' loading="'+(isLcp?'eager':'lazy')+'" fetchpriority="'+(isLcp?'high':'low')+'"/>':'<span class="post-thumb-placeholder"><i class="fas fa-code"></i></span>';
+  var badge=item.labels.length?'<span class="post-badge">'+esc(item.labels[0])+'</span>':'';
+  return '<article class="article-card"><a class="post-media" href="'+esc(safeUrl(item.link))+'" tabindex="-1">'+image+badge+'</a><div class="post-content"><div class="post-meta"><span class="author"><img alt="" decoding="async" height="22" loading="lazy" src="https://avatars.githubusercontent.com/u/245860205?v=4&amp;s=48" width="22"/> werlist99</span><span><i class="fas fa-clock"></i> <time datetime="'+esc(item.published)+'">'+esc(formatDate(item.published))+'</time></span>'+label+'</div><h2 class="post-title"><a href="'+esc(safeUrl(item.link))+'">'+esc(item.title)+'</a></h2><p class="post-excerpt">'+esc(item.summary)+'</p><a class="read-more" href="'+esc(safeUrl(item.link))+'"><span>'+esc(msg('read_more'))+'</span> <i class="fas fa-arrow-left"></i></a></div></article>';
+}
 function appendFeedEntries(box,entries){if(!box)return 0;var seen={},firstCard=!box.querySelector('.article-card');box.querySelectorAll('.article-card').forEach(function(card){var link=card.querySelector('.post-title a')||card.querySelector('.post-media');if(link)seen[normalizedPostPath(link.href)]=true;});var html='',added=0;entries.forEach(function(entry){var item=feedEntry(entry),path=normalizedPostPath(item.link);if(!item.link||seen[path])return;seen[path]=true;html+=feedCardMarkup(item,firstCard&&added===0);added++;});if(html)box.insertAdjacentHTML('beforeend',html);observeMotion(box);return added;}
 function setupSpecialPages(){var path=location.pathname.replace(/\/$/,'').toLowerCase();if(path!=='/p/projects.html')return;var hasPortfolio=!!document.getElementById('repos-grid');var wrapper=document.getElementById('projectPageContent');var main=document.querySelector('.main-section');document.documentElement.classList.toggle('has-portfolio',hasPortfolio);if(hasPortfolio){if(main)main.hidden=false;if(wrapper)wrapper.hidden=false;return;}if(wrapper)wrapper.hidden=false;if(main)main.hidden=true;}
 function showPageFallback(json){
