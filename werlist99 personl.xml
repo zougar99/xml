@@ -1221,7 +1221,9 @@ body.sidenav-open{overflow:hidden}
               <h2 class='section-title'><i class='fas fa-newspaper'/> <span data-i18n='latest'>آخر المقالات</span></h2>
               <p class='section-subtitle' data-i18n='latest_text'>شروحات عملية وأدوات مختارة لتطوير مهاراتك.</p>
             </div>
-            <a class='lapel-link' href='/search'><span data-i18n='show_more'>عرض المزيد</span> <i class='fas fa-arrow-left'/></a>
+            <b:if cond='data:olderPageUrl'>
+              <a class='lapel-link' expr:href='data:olderPageUrl' rel='next'><span data-i18n='show_more'>عرض المزيد</span> <i class='fas fa-arrow-left'/></a>
+            </b:if>
           </div>
           <div class='cat-strip'>
             <span data-i18n='browse'>تصفح حسب التصنيف:</span>
