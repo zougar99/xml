@@ -971,7 +971,7 @@ body.sidenav-open{overflow:hidden}
 <b:section class='layout-ad-slot layout-ad-header' id='adBelowHeader' maxwidgets='3' name='Ad below header' showaddelement='yes'/>
 
 <!-- ===== SEO Plus layout: slide-in side drawer (sidenav) ===== -->
-<input class='navC hidden' id='NavM' type='checkbox'/>
+<input aria-controls='sideNav' aria-label='القائمة الجانبية' class='navC hidden' data-i18n-aria='side_menu' id='NavM' type='checkbox'/>
 <div aria-label='القائمة الجانبية' class='sidenav' data-i18n-aria='side_menu' id='sideNav'>
   <div class='sidehead'>
     <span class='sidehead-title'><i class='fas fa-bars'/> <span data-i18n='menu'>القائمة</span></span>
