@@ -886,6 +886,14 @@ body.sidenav-open{overflow:hidden}
 .load-more-btn[disabled]{opacity:.65;cursor:progress;transform:none}
 .load-more-btn .spinner{width:16px;height:16px;border-width:2px}
 @media(max-width:860px){.section-heading{align-items:flex-start}}
+
+/* Keep post actions visible if Blogger's layout/custom CSS adds a hiding rule. */
+@media screen{
+  .post-single > .post-interactions{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;overflow:visible!important;}
+  .post-single > .post-interactions .post-reactions{display:flex!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;}
+  .post-single > .post-interactions .share-buttons{display:flex!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;}
+  .post-single > .post-interactions .post-like-button,.post-single > .post-interactions .post-comments-link,.post-single > .post-interactions .post-feedback-link,.post-single > .post-interactions .share-btn{visibility:visible!important;opacity:1!important;}
+}
 ]]></b:skin>
 
 <b:defaultmarkups>
