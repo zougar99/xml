@@ -5,6 +5,9 @@
 (function(){
   document.documentElement.className += ' js';
   if (location.pathname.replace(/\/$/,'').toLowerCase() === '/p/projects.html') document.documentElement.classList.add('projects-page');
+  var earlyPath = location.pathname.toLowerCase();
+  if (earlyPath.length > 1 && earlyPath.charAt(earlyPath.length - 1) === '/') earlyPath = earlyPath.slice(0, -1);
+  if (earlyPath === '/p/developer-tools.html') document.documentElement.classList.add('tools-page');
   var uiLang = 'ar';
   try {
     var lang = localStorage.getItem('lang');
@@ -1153,6 +1156,71 @@ html[dir='ltr'] .profile-float{direction:ltr}
   .post-body pre{background:#f4f4f4!important;color:#111!important;border:1px solid #777!important;white-space:pre-wrap}
   .post-body pre code{color:#111!important}
 }
+
+/* Stage 4 — browser-local Developer Tools Center */
+html.tools-page #senirHome,html.tools-page #projectPageContent,html.tools-page .main-section,html.tools-page .layout-ad-slot{display:none!important}
+html.tools-page .main-wrapper{grid-template-columns:minmax(0,1fr);max-width:1240px}
+html.tools-page .sidebar{display:none!important}
+.developer-tools-page{width:100%;min-width:0;padding:clamp(18px,3vw,32px);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
+.developer-tools-page[hidden]{display:none!important}
+.tools-hero{margin-bottom:24px;padding:clamp(20px,3vw,32px);border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 13%,var(--surface)),var(--surface))}
+.tools-eyebrow{display:flex;align-items:center;gap:8px;color:var(--primary);font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.tools-title{margin:8px 0;font-family:'Cairo',sans-serif;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.35}
+.tools-subtitle{max-width:70ch;color:var(--muted);line-height:1.8}
+.tools-safety-note{display:flex;align-items:flex-start;gap:9px;margin:16px 0 0;padding:11px 13px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--accent) 8%,var(--surface));color:var(--text);font-size:.8rem;line-height:1.7}
+.tools-safety-note i{margin-top:3px;color:var(--primary)}
+.tools-toolbar{display:grid;gap:12px;margin-bottom:20px}
+.tools-search{position:relative;max-width:520px}
+.tools-search>i{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.tools-search .field{width:100%;padding-inline-start:40px}
+.tools-category-nav{display:flex;gap:8px;overflow-x:auto;padding:3px 2px 8px;scrollbar-width:thin;overscroll-behavior-inline:contain}
+.tools-filter{flex:0 0 auto;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font:700 .82rem 'Tajawal',sans-serif;cursor:pointer;white-space:nowrap}
+.tools-filter:hover,.tools-filter.active{border-color:var(--primary);background:var(--primary);color:#fff}
+.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.tool-card{min-width:0;padding:clamp(17px,2.3vw,24px);border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.tool-card-wide{grid-column:1/-1}
+.tool-card-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+.tool-card-head h2,.tool-subpanel h3{margin:0 0 5px;font-size:1.05rem;line-height:1.5}
+.tool-card-head p{margin:0;color:var(--muted);font-size:.8rem;line-height:1.65}
+.tool-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:var(--bg-soft);color:var(--primary);font-size:1.05rem}
+.tool-field-label{display:block;margin:12px 0 7px;color:var(--text);font-size:.8rem;font-weight:800}
+.tool-editor,.tool-password-output{display:block;width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg-soft);color:var(--text);padding:12px 13px;font:400 .82rem/1.65 var(--mono);direction:ltr;text-align:left;resize:vertical;tab-size:2}
+.tool-editor{min-height:124px}
+.tool-editor:focus,.tool-password-output:focus,.developer-tools-page .field:focus{outline:3px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:2px;border-color:var(--primary)}
+.tool-editors-grid,.tool-security-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tool-security-grid{gap:16px}
+.tool-subpanel{min-width:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg-soft)}
+.tool-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tool-actions .btn,.tool-subpanel .btn{min-height:40px}
+.tool-output{min-height:50px;max-height:260px;overflow:auto;margin:8px 0;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:var(--bg-soft);color:var(--text);font:400 .79rem/1.65 var(--mono);direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.tool-console{min-height:110px;background:#080d18;color:#d8e3f0;border-color:#263349}
+.tool-status{min-height:1.4em;margin:8px 0 0;color:var(--muted);font-size:.78rem;line-height:1.6}
+.tool-status[data-state='error']{color:var(--danger)}
+.tool-status[data-state='success']{color:var(--success)}
+.tool-copy-small{margin-top:7px}
+.tool-preview-frame{display:block;width:100%;min-height:240px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tools-mini-note,.tools-noscript{color:var(--muted);font-size:.76rem;line-height:1.7}
+.tools-mini-note{margin:8px 0}
+.tool-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.tool-checks label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.8rem}
+.tool-checks input,.developer-tools-page input[type='checkbox']{accent-color:var(--primary)}
+.tool-output-row{display:flex;gap:8px;align-items:center;margin-top:12px}
+.tool-password-output{flex:1;min-height:44px;padding-block:8px}
+.tool-color-row,.tool-gradient-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tool-color-row input[type='color'],.tool-gradient-controls input[type='color']{width:46px;height:40px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
+.tool-gradient-controls{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.tool-gradient-controls input[type='range']{flex:1 1 130px;accent-color:var(--primary)}
+.tool-gradient-preview{height:100px;margin:12px 0;border:1px solid var(--line);border-radius:13px;background:linear-gradient(90deg,#6366f1,#06b6d4)}
+.tool-count-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.tool-count-grid>div{display:grid;gap:4px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg-soft)}
+.tool-count-grid strong{color:var(--muted);font-size:.68rem;line-height:1.4}
+.tool-count-grid output{color:var(--primary);font:800 1.05rem var(--mono);font-variant-numeric:tabular-nums}
+.tool-transform-select{max-width:230px}
+.tools-empty{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+@media(max-width:860px){.tools-grid{grid-template-columns:1fr}.tool-card-wide{grid-column:auto}}
+@media(max-width:620px){.developer-tools-page{padding:13px;border-radius:15px}.tool-editors-grid,.tool-security-grid{grid-template-columns:1fr}.tool-count-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-actions .btn{flex:1 1 auto}.tools-hero{padding:18px}.tool-card{padding:15px}}
+@media(max-width:380px){.tool-output-row{align-items:stretch;flex-direction:column}.tool-password-output{width:100%}.tool-gradient-controls .tool-field-label{width:100%}}
+@media print{html.tools-page .developer-tools-page{display:block}.tools-category-nav,.tools-toolbar,.tool-actions,.tools-safety-note{display:none!important}}
 ]]></b:skin>
 
 <b:defaultmarkups>
@@ -1257,6 +1325,7 @@ html[dir='ltr'] .profile-float{direction:ltr}
       <a class='active' href='/'><i class='fas fa-house'/> <span data-i18n='nav_home'>الرئيسية</span></a>
       <a href='/#posts'><i class='fas fa-newspaper'/> <span data-i18n='nav_posts'>مقالات</span></a>
       <a href='/p/projects.html'><i class='fab fa-github'/> <span data-i18n='nav_projects'>مشاريعي</span></a>
+      <a href='/p/developer-tools.html'><i class='fas fa-screwdriver-wrench'/> <span data-i18n='nav_tools'>مركز الأدوات</span></a>
       <a href='/p/about.html'><i class='fas fa-user'/> <span data-i18n='nav_about'>من أنا</span></a>
       <a href='/p/contact.html'><i class='fas fa-envelope'/> <span data-i18n='nav_contact'>اتصل بنا</span></a>
     </div>
@@ -1290,6 +1359,7 @@ html[dir='ltr'] .profile-float{direction:ltr}
     <a class='active' href='/'><i class='fas fa-house'/> <span data-i18n='nav_home'>الرئيسية</span></a>
     <a href='/#posts'><i class='fas fa-newspaper'/> <span data-i18n='nav_posts'>مقالات</span></a>
     <a href='/p/projects.html'><i class='fab fa-github'/> <span data-i18n='nav_projects'>مشاريعي</span></a>
+    <a href='/p/developer-tools.html'><i class='fas fa-screwdriver-wrench'/> <span data-i18n='nav_tools'>مركز الأدوات</span></a>
     <a href='/p/about.html'><i class='fas fa-user'/> <span data-i18n='nav_about'>من أنا</span></a>
     <a href='/p/contact.html'><i class='fas fa-envelope'/> <span data-i18n='nav_contact'>اتصل بنا</span></a>
   </nav>
@@ -1428,6 +1498,7 @@ html[dir='ltr'] .profile-float{direction:ltr}
               <li><a href='/search/label/Tech%20Guides'><span class='path-step-number'>01</span><span data-i18n='c_guides'>أدلة تقنية</span><i aria-hidden='true' class='fas fa-arrow-up-right-from-square'/></a></li>
               <li><a href='/search/label/Software%20%26%20Tools'><span class='path-step-number'>02</span><span data-i18n='c_soft'>برامج وأدوات</span><i aria-hidden='true' class='fas fa-arrow-up-right-from-square'/></a></li>
               <li><a href='/p/projects.html'><span class='path-step-number'>03</span><span data-i18n='nav_projects'>مشاريعي</span><i aria-hidden='true' class='fas fa-arrow-up-right-from-square'/></a></li>
+              <li><a href='/p/developer-tools.html'><span class='path-step-number'>04</span><span data-i18n='nav_tools'>مركز الأدوات</span><i aria-hidden='true' class='fas fa-arrow-up-right-from-square'/></a></li>
             </ol>
           </article>
           <article class='learning-path-card'>
@@ -1486,6 +1557,92 @@ html[dir='ltr'] .profile-float{direction:ltr}
         <div class='links-grid' id='linkGrid'/>
       </section>
       </div>
+      <div class='developer-tools-page' hidden='hidden' id='developerToolsPage'>
+        <header class='tools-hero'>
+          <p class='tools-eyebrow'><i aria-hidden='true' class='fas fa-screwdriver-wrench'/> <span data-tool-i18n='tools_eyebrow'>Developer Tools Center</span></p>
+          <h1 class='tools-title' data-tool-i18n='tools_title'>مركز أدوات المطوّرين</h1>
+          <p class='tools-subtitle' data-tool-i18n='tools_subtitle'>أدوات يومية تعمل محلياً داخل المتصفح، بلا حساب أو إرسال للمدخلات إلى خادم.</p>
+          <p class='tools-safety-note' role='note'><i aria-hidden='true' class='fas fa-shield-halved'/> <span data-tool-i18n='tools_safety'>لا تدخل أسراراً أو كلمات مرور حقيقية. مشغّل JavaScript يعمل في Worker لمدة أربع ثوانٍ، بلا DOM ويحظر واجهات شبكة وتخزين شائعة؛ لكنه ليس عزلاً أمنياً كاملاً. لا تشغّل كوداً غير موثوق.</span></p>
+        </header>
+        <div class='tools-toolbar'>
+          <label class='sr-only' data-tool-i18n='tools_search_label' for='toolsSearch'>ابحث في الأدوات</label>
+          <div class='tools-search'><i aria-hidden='true' class='fas fa-search'/><input autocomplete='off' class='field' data-tool-i18n-placeholder='tools_search_placeholder' id='toolsSearch' placeholder='ابحث عن أداة...' type='search'/></div>
+          <nav aria-label='تصنيفات الأدوات' class='tools-category-nav' data-tool-i18n-aria='tools_category_nav' id='toolsCategoryNav'>
+            <button aria-pressed='true' class='tools-filter active' data-tools-filter='all' type='button'><span data-tool-i18n='tools_all'>الكل</span></button>
+            <button aria-pressed='false' class='tools-filter' data-tools-filter='json' type='button'><span data-tool-i18n='tools_category_json'>JSON</span></button>
+            <button aria-pressed='false' class='tools-filter' data-tools-filter='markup' type='button'><span data-tool-i18n='tools_category_markup'>HTML / CSS</span></button>
+            <button aria-pressed='false' class='tools-filter' data-tools-filter='javascript' type='button'><span data-tool-i18n='tools_category_javascript'>JavaScript</span></button>
+            <button aria-pressed='false' class='tools-filter' data-tools-filter='encoding' type='button'><span data-tool-i18n='tools_category_encoding'>ترميز</span></button>
+            <button aria-pressed='false' class='tools-filter' data-tools-filter='security' type='button'><span data-tool-i18n='tools_category_security'>أمان</span></button>
+            <button aria-pressed='false' class='tools-filter' data-tools-filter='design' type='button'><span data-tool-i18n='tools_category_design'>تصميم</span></button>
+            <button aria-pressed='false' class='tools-filter' data-tools-filter='text' type='button'><span data-tool-i18n='tools_category_text'>نصوص</span></button>
+            <button aria-pressed='false' class='tools-filter' data-tools-filter='data' type='button'><span data-tool-i18n='tools_category_data'>بيانات</span></button>
+          </nav>
+        </div>
+        <p aria-live='polite' class='tools-empty' hidden='hidden' id='toolsNoResults'><span data-tool-i18n='tools_no_results'>ما لقينا أدوات مطابقة.</span></p>
+        <div class='tools-grid' id='toolsGrid'>
+          <section aria-labelledby='toolJsonTitle' class='tool-card' data-tool-card='true' data-tool-category='json' data-tool-search='json formatter validator minifier format validate pretty compact'>
+            <header class='tool-card-head'><span aria-hidden='true' class='tool-icon'><i class='fas fa-brackets-curly'/></span><div><h2 id='toolJsonTitle' data-tool-i18n='tool_json_title'>أدوات JSON</h2><p data-tool-i18n='tool_json_desc'>تنسيق JSON والتحقق منه وتصغيره.</p></div></header>
+            <label class='tool-field-label' data-tool-i18n='tools_input' for='toolJsonInput'>JSON</label>
+            <textarea autocomplete='off' class='tool-editor' data-tool-i18n-placeholder='tool_json_placeholder' dir='ltr' id='toolJsonInput' placeholder='ألصق JSON هنا...' rows='7' spellcheck='false'></textarea>
+            <div class='tool-actions'><button class='btn btn-primary' data-tool-action='json-format' type='button'><i aria-hidden='true' class='fas fa-align-left'/> <span data-tool-i18n='tools_format'>تنسيق</span></button><button class='btn btn-ghost' data-tool-action='json-validate' type='button'><i aria-hidden='true' class='fas fa-circle-check'/> <span data-tool-i18n='tools_validate'>تحقق</span></button><button class='btn btn-ghost' data-tool-action='json-minify' type='button'><i aria-hidden='true' class='fas fa-compress'/> <span data-tool-i18n='tools_minify'>تصغير</span></button><button class='btn btn-ghost' data-tool-action='json-copy' type='button'><i aria-hidden='true' class='fas fa-copy'/> <span data-tool-i18n='tools_copy'>نسخ النتيجة</span></button></div>
+            <label class='tool-field-label' data-tool-i18n='tools_output' for='toolJsonOutput'>النتيجة</label><pre aria-live='polite' class='tool-output' id='toolJsonOutput' tabindex='0'></pre><p aria-live='polite' class='tool-status' id='toolJsonStatus'></p>
+          </section>
+
+          <section aria-labelledby='toolMarkupTitle' class='tool-card tool-card-wide' data-tool-card='true' data-tool-category='markup' data-tool-search='html css editor preview minifier playground'>
+            <header class='tool-card-head'><span aria-hidden='true' class='tool-icon'><i class='fas fa-code'/></span><div><h2 id='toolMarkupTitle' data-tool-i18n='tool_markup_title'>محرر HTML وCSS</h2><p data-tool-i18n='tool_markup_desc'>حرّر الماركَب والأنماط، ثم اعرض معاينة معزولة.</p></div></header>
+            <div class='tool-editors-grid'><div><label class='tool-field-label' data-tool-i18n='tool_html_label' for='toolHtmlInput'>HTML</label><textarea autocomplete='off' class='tool-editor' data-tool-i18n-placeholder='tool_html_placeholder' dir='ltr' id='toolHtmlInput' placeholder='اكتب HTML...' rows='8' spellcheck='false'></textarea></div><div><label class='tool-field-label' data-tool-i18n='tool_css_label' for='toolCssInput'>CSS</label><textarea autocomplete='off' class='tool-editor' data-tool-i18n-placeholder='tool_css_placeholder' dir='ltr' id='toolCssInput' placeholder='اكتب CSS...' rows='8' spellcheck='false'></textarea></div></div>
+            <div class='tool-actions'><button class='btn btn-primary' data-tool-action='markup-preview' type='button'><i aria-hidden='true' class='fas fa-eye'/> <span data-tool-i18n='tools_preview'>معاينة</span></button><button class='btn btn-ghost' data-tool-action='html-minify' type='button'><i aria-hidden='true' class='fas fa-compress'/> <span data-tool-i18n='tool_html_minify'>تصغير HTML</span></button><button class='btn btn-ghost' data-tool-action='css-minify' type='button'><i aria-hidden='true' class='fas fa-compress'/> <span data-tool-i18n='tool_css_minify'>تصغير CSS</span></button></div>
+            <div class='tool-editors-grid'><div><label class='tool-field-label' data-tool-i18n='tool_html_minified' for='toolHtmlMinified'>HTML مصغّر</label><pre class='tool-output' id='toolHtmlMinified' tabindex='0'></pre><button class='btn btn-ghost tool-copy-small' data-tool-action='html-copy' type='button'><i aria-hidden='true' class='fas fa-copy'/> <span data-tool-i18n='tools_copy'>نسخ</span></button></div><div><label class='tool-field-label' data-tool-i18n='tool_css_minified' for='toolCssMinified'>CSS مصغّر</label><pre class='tool-output' id='toolCssMinified' tabindex='0'></pre><button class='btn btn-ghost tool-copy-small' data-tool-action='css-copy' type='button'><i aria-hidden='true' class='fas fa-copy'/> <span data-tool-i18n='tools_copy'>نسخ</span></button></div></div>
+            <p aria-live='polite' class='tool-status' id='toolMarkupStatus'></p><label class='tool-field-label' data-tool-i18n='tool_preview_frame' for='toolMarkupPreview'>معاينة محلية</label><iframe class='tool-preview-frame' id='toolMarkupPreview' referrerpolicy='no-referrer' sandbox='' title='معاينة HTML وCSS'></iframe>
+          </section>
+
+          <section aria-labelledby='toolJsTitle' class='tool-card' data-tool-card='true' data-tool-category='javascript' data-tool-search='javascript formatter playground runner console'>
+            <header class='tool-card-head'><span aria-hidden='true' class='tool-icon'><i class='fab fa-js'/></span><div><h2 id='toolJsTitle' data-tool-i18n='tool_js_title'>JavaScript Formatter &amp; Playground</h2><p data-tool-i18n='tool_js_desc'>تنسيق أساسي وتشغيل داخل Worker بمهلة زمنية.</p></div></header>
+            <label class='tool-field-label' data-tool-i18n='tools_input' for='toolJsInput'>JavaScript</label><textarea autocomplete='off' class='tool-editor' data-tool-i18n-placeholder='tool_js_placeholder' dir='ltr' id='toolJsInput' placeholder='اكتب JavaScript...' rows='8' spellcheck='false'></textarea>
+            <div class='tool-actions'><button class='btn btn-ghost' data-tool-action='js-format' type='button'><i aria-hidden='true' class='fas fa-align-left'/> <span data-tool-i18n='tools_format'>تنسيق</span></button><button class='btn btn-primary' data-tool-action='js-run' type='button'><i aria-hidden='true' class='fas fa-play'/> <span data-tool-i18n='tools_run'>تشغيل</span></button><button class='btn btn-ghost' data-tool-action='js-stop' type='button'><i aria-hidden='true' class='fas fa-stop'/> <span data-tool-i18n='tools_stop'>إيقاف</span></button></div>
+            <p class='tools-mini-note' data-tool-i18n='tool_js_notice'>ما عندوش DOM وكيحظر واجهات شبكة وتخزين شائعة، ولكن ماشي عزلاً أمنياً كاملاً؛ كيتوقف من بعد أربع ثوانٍ. ما تشغّلش كود غير موثوق.</p><label class='tool-field-label' data-tool-i18n='tools_console' for='toolJsOutput'>مخرجات التشغيل</label><pre aria-live='polite' class='tool-output tool-console' id='toolJsOutput' tabindex='0'></pre><p aria-live='polite' class='tool-status' id='toolJsStatus'></p>
+          </section>
+
+          <section aria-labelledby='toolEncodingTitle' class='tool-card' data-tool-card='true' data-tool-category='encoding' data-tool-search='base64 encode decode url percent encoding'>
+            <header class='tool-card-head'><span aria-hidden='true' class='tool-icon'><i class='fas fa-shield-halved'/></span><div><h2 id='toolEncodingTitle' data-tool-i18n='tool_encoding_title'>الترميز وفك الترميز</h2><p data-tool-i18n='tool_encoding_desc'>Base64 وURL مع دعم النصوص العربية وUnicode.</p></div></header>
+            <label class='tool-field-label' data-tool-i18n='tools_input' for='toolEncodeInput'>النص</label><textarea class='tool-editor' data-tool-i18n-placeholder='tool_encode_placeholder' dir='auto' id='toolEncodeInput' placeholder='أدخل النص...' rows='5'></textarea>
+            <div class='tool-actions'><button class='btn btn-ghost' data-tool-action='base64-encode' type='button'>Base64 <span data-tool-i18n='tools_encode'>ترميز</span></button><button class='btn btn-ghost' data-tool-action='base64-decode' type='button'>Base64 <span data-tool-i18n='tools_decode'>فك الترميز</span></button><button class='btn btn-ghost' data-tool-action='url-encode' type='button'>URL <span data-tool-i18n='tools_encode'>ترميز</span></button><button class='btn btn-ghost' data-tool-action='url-decode' type='button'>URL <span data-tool-i18n='tools_decode'>فك الترميز</span></button></div>
+            <label class='tool-field-label' data-tool-i18n='tools_output' for='toolEncodeOutput'>النتيجة</label><pre aria-live='polite' class='tool-output' id='toolEncodeOutput' tabindex='0'></pre><button class='btn btn-ghost tool-copy-small' data-tool-action='encoding-copy' type='button'><i aria-hidden='true' class='fas fa-copy'/> <span data-tool-i18n='tools_copy'>نسخ النتيجة</span></button><p aria-live='polite' class='tool-status' id='toolEncodeStatus'></p>
+          </section>
+
+          <section aria-labelledby='toolSecurityTitle' class='tool-card tool-card-wide' data-tool-card='true' data-tool-category='security' data-tool-search='password generator random secure hash sha256 sha384 sha512 digest'>
+            <header class='tool-card-head'><span aria-hidden='true' class='tool-icon'><i class='fas fa-lock'/></span><div><h2 id='toolSecurityTitle' data-tool-i18n='tool_security_title'>كلمات المرور وHash</h2><p data-tool-i18n='tool_security_desc'>التوليد والتجزئة محليان. استعمل مدير كلمات مرور للمفاتيح الحقيقية.</p></div></header>
+            <div class='tool-security-grid'>
+              <div class='tool-subpanel'><h3 data-tool-i18n='tool_password_title'>مولّد كلمات المرور</h3><label class='tool-field-label' data-tool-i18n='tool_password_length' for='toolPasswordLength'>الطول</label><input class='field' id='toolPasswordLength' max='128' min='8' type='number' value='20'/><div class='tool-checks'><label><input checked='checked' id='toolPassLower' type='checkbox'/> <span data-tool-i18n='tool_lower'>حروف صغيرة</span></label><label><input checked='checked' id='toolPassUpper' type='checkbox'/> <span data-tool-i18n='tool_upper'>حروف كبيرة</span></label><label><input checked='checked' id='toolPassDigits' type='checkbox'/> <span data-tool-i18n='tool_digits'>أرقام</span></label><label><input checked='checked' id='toolPassSymbols' type='checkbox'/> <span data-tool-i18n='tool_symbols'>رموز</span></label></div><button class='btn btn-primary' data-tool-action='password-generate' type='button'><i aria-hidden='true' class='fas fa-key'/> <span data-tool-i18n='tools_generate'>توليد</span></button><div class='tool-output-row'><input aria-label='كلمة المرور المولدة' class='tool-password-output' data-tool-i18n-aria='tool_password_output' autocomplete='off' autocapitalize='off' id='toolPasswordOutput' readonly='readonly' spellcheck='false' type='text'/><button aria-label='نسخ' class='btn btn-ghost' data-tool-action='password-copy' data-tool-i18n-aria='tools_copy' type='button'><i aria-hidden='true' class='fas fa-copy'/></button></div><p aria-live='polite' class='tool-status' id='toolPasswordStatus'></p></div>
+              <div class='tool-subpanel'><h3 data-tool-i18n='tool_hash_title'>مولّد Hash</h3><label class='tool-field-label' data-tool-i18n='tool_hash_input' for='toolHashInput'>النص المراد تجزئته</label><textarea class='tool-editor' data-tool-i18n-placeholder='tool_hash_placeholder' dir='auto' id='toolHashInput' placeholder='أدخل النص...' rows='4'></textarea><label class='tool-field-label' data-tool-i18n='tool_hash_algorithm' for='toolHashAlgorithm'>الخوارزمية</label><select class='field' id='toolHashAlgorithm'><option value='SHA-256'>SHA-256</option><option value='SHA-384'>SHA-384</option><option value='SHA-512'>SHA-512</option></select><button class='btn btn-primary' data-tool-action='hash-generate' type='button'><i aria-hidden='true' class='fas fa-fingerprint'/> <span data-tool-i18n='tools_generate'>إنشاء Hash</span></button><pre aria-live='polite' class='tool-output' id='toolHashOutput' tabindex='0'></pre><button class='btn btn-ghost tool-copy-small' data-tool-action='hash-copy' type='button'><i aria-hidden='true' class='fas fa-copy'/> <span data-tool-i18n='tools_copy'>نسخ النتيجة</span></button><p aria-live='polite' class='tool-status' id='toolHashStatus'></p></div>
+            </div>
+          </section>
+
+          <section aria-labelledby='toolDesignTitle' class='tool-card' data-tool-card='true' data-tool-category='design' data-tool-search='color picker hex rgb gradient css design'>
+            <header class='tool-card-head'><span aria-hidden='true' class='tool-icon'><i class='fas fa-palette'/></span><div><h2 id='toolDesignTitle' data-tool-i18n='tool_design_title'>الألوان والتدرجات</h2><p data-tool-i18n='tool_design_desc'>اختيار لون وإنشاء CSS linear-gradient.</p></div></header>
+            <div class='tool-color-row'><label class='tool-field-label' data-tool-i18n='tool_color' for='toolColorPicker'>اختر لوناً</label><input id='toolColorPicker' type='color' value='#6366f1'/><code dir='ltr' id='toolColorHex'>#6366f1</code><span id='toolColorRgb'>RGB 99, 102, 241</span><button class='btn btn-ghost' data-tool-action='color-copy' type='button'><i aria-hidden='true' class='fas fa-copy'/> <span data-tool-i18n='tools_copy'>نسخ</span></button></div>
+            <div class='tool-gradient-controls'><label class='tool-field-label' data-tool-i18n='tool_gradient_start' for='toolGradientStart'>اللون الأول</label><input id='toolGradientStart' type='color' value='#6366f1'/><label class='tool-field-label' data-tool-i18n='tool_gradient_end' for='toolGradientEnd'>اللون الثاني</label><input id='toolGradientEnd' type='color' value='#06b6d4'/><label class='tool-field-label' data-tool-i18n='tool_gradient_angle' for='toolGradientAngle'>الزاوية</label><input id='toolGradientAngle' max='360' min='0' type='range' value='90'/><output id='toolGradientAngleValue'>90°</output></div><div aria-label='معاينة التدرج' class='tool-gradient-preview' data-tool-i18n-aria='tool_gradient_preview' id='toolGradientPreview'></div><label class='tool-field-label' data-tool-i18n='tool_gradient_css' for='toolGradientOutput'>CSS</label><pre class='tool-output' dir='ltr' id='toolGradientOutput' tabindex='0'></pre><button class='btn btn-ghost' data-tool-action='gradient-copy' type='button'><i aria-hidden='true' class='fas fa-copy'/> <span data-tool-i18n='tools_copy'>نسخ CSS</span></button><p aria-live='polite' class='tool-status' id='toolDesignStatus'></p>
+          </section>
+
+          <section aria-labelledby='toolTextTitle' class='tool-card' data-tool-card='true' data-tool-category='text' data-tool-search='text word counter converter uppercase lowercase title case sentence reverse trim'>
+            <header class='tool-card-head'><span aria-hidden='true' class='tool-icon'><i class='fas fa-font'/></span><div><h2 id='toolTextTitle' data-tool-i18n='tool_text_title'>أدوات النصوص</h2><p data-tool-i18n='tool_text_desc'>عدد الكلمات والأحرف والأسطر وتحويل حالة النص.</p></div></header>
+            <label class='tool-field-label' data-tool-i18n='tools_input' for='toolTextInput'>النص</label><textarea class='tool-editor' data-tool-i18n-placeholder='tool_text_placeholder' dir='auto' id='toolTextInput' placeholder='اكتب أو ألصق النص...' rows='6'></textarea>
+            <div class='tool-count-grid'><div><strong data-tool-i18n='tool_words'>كلمات</strong><output id='toolWordCount'>0</output></div><div><strong data-tool-i18n='tool_chars'>أحرف</strong><output id='toolCharCount'>0</output></div><div><strong data-tool-i18n='tool_chars_no_spaces'>أحرف بلا مسافات</strong><output id='toolCharNoSpaceCount'>0</output></div><div><strong data-tool-i18n='tool_lines'>أسطر</strong><output id='toolLineCount'>0</output></div></div>
+            <div class='tool-actions'><label class='sr-only' data-tool-i18n='tool_transform_label' for='toolTextTransform'>تحويل النص</label><select class='field tool-transform-select' id='toolTextTransform'><option data-tool-i18n='tool_uppercase' value='upper'>أحرف كبيرة</option><option data-tool-i18n='tool_lowercase' value='lower'>أحرف صغيرة</option><option data-tool-i18n='tool_titlecase' value='title'>Title Case</option><option data-tool-i18n='tool_sentencecase' value='sentence'>Sentence case</option><option data-tool-i18n='tool_reverse' value='reverse'>عكس</option><option data-tool-i18n='tool_trim' value='trim'>حذف الفراغات الزائدة</option></select><button class='btn btn-primary' data-tool-action='text-transform' type='button'><span data-tool-i18n='tools_apply'>تطبيق</span></button><button class='btn btn-ghost' data-tool-action='text-copy' type='button'><i aria-hidden='true' class='fas fa-copy'/> <span data-tool-i18n='tools_copy'>نسخ الناتج</span></button></div><pre aria-live='polite' class='tool-output' id='toolTextOutput' tabindex='0'></pre><p aria-live='polite' class='tool-status' id='toolTextStatus'></p>
+          </section>
+
+          <section aria-labelledby='toolDataTitle' class='tool-card tool-card-wide' data-tool-card='true' data-tool-category='data' data-tool-search='csv json xml convert converter parse export'>
+            <header class='tool-card-head'><span aria-hidden='true' class='tool-icon'><i class='fas fa-table'/></span><div><h2 id='toolDataTitle' data-tool-i18n='tool_data_title'>تحويل البيانات</h2><p data-tool-i18n='tool_data_desc'>CSV ↔ JSON وXML ↔ JSON؛ تحويلات محلية مع تحقق من البنية.</p></div></header>
+            <div class='tool-editors-grid'><div><label class='tool-field-label' data-tool-i18n='tools_input' for='toolDataInput'>المدخل</label><textarea class='tool-editor' data-tool-i18n-placeholder='tool_data_placeholder' dir='auto' id='toolDataInput' placeholder='ألصق CSV أو JSON أو XML...' rows='10' spellcheck='false'></textarea></div><div><label class='tool-field-label' data-tool-i18n='tools_output' for='toolDataOutput'>النتيجة</label><pre aria-live='polite' class='tool-output' id='toolDataOutput' tabindex='0'></pre><button class='btn btn-ghost tool-copy-small' data-tool-action='data-copy' type='button'><i aria-hidden='true' class='fas fa-copy'/> <span data-tool-i18n='tools_copy'>نسخ النتيجة</span></button></div></div>
+            <div class='tool-actions'><button class='btn btn-ghost' data-tool-action='csv-json' type='button'><span data-tool-i18n='tool_csv_json'>CSV → JSON</span></button><button class='btn btn-ghost' data-tool-action='json-csv' type='button'><span data-tool-i18n='tool_json_csv'>JSON → CSV</span></button><button class='btn btn-ghost' data-tool-action='xml-json' type='button'><span data-tool-i18n='tool_xml_json'>XML → JSON</span></button><button class='btn btn-ghost' data-tool-action='json-xml' type='button'><span data-tool-i18n='tool_json_xml'>JSON → XML</span></button></div><p aria-live='polite' class='tool-status' id='toolDataStatus'></p>
+          </section>
+        </div>
+        <noscript><p class='tools-noscript' data-tool-i18n='tools_no_script'>خاص JavaScript يكون مفعّل باش تخدم الأدوات؛ المدخلات ما كتترسلش للخادم.</p></noscript>
+      </div>
+      <b:if cond='data:blog.url contains &quot;/p/developer-tools.html&quot;'>
+        <noscript><section class='hub-section tools-noscript-fallback'><h1>مركز أدوات المطوّرين</h1><p>خاص JavaScript يكون مفعّل باش تخدم الأدوات. هذه الأدوات تعمل محلياً ولا ترسل المدخلات إلى خادم. / JavaScript is required to use this browser-local tools page. / JavaScript est nécessaire pour utiliser cette page d’outils locale.</p></section></noscript>
+      </b:if>
       <b:if cond='data:blog.url contains &quot;/p/projects.html&quot;'>
         <noscript>
           <section class='hub-section project-nojs-fallback'>
@@ -2383,6 +2540,7 @@ html[dir='ltr'] .profile-float{direction:ltr}
         <ul>
           <li><a data-i18n='nav_home' href='/'>الرئيسية</a></li>
           <li><a data-i18n='nav_projects' href='/p/projects.html'>مشاريعي</a></li>
+          <li><a data-i18n='nav_tools' href='/p/developer-tools.html'>مركز الأدوات</a></li>
           <li><a data-i18n='nav_about' href='/p/about.html'>من أنا</a></li>
           <li><a data-i18n='nav_contact' href='/p/contact.html'>اتصل بنا</a></li>
           <li><a data-i18n='privacy' href='/p/privacy-policy.html'>سياسة الخصوصية</a></li>
@@ -2446,7 +2604,7 @@ var CURATED_LINKS = [
 var I18N = {
   ar:{
     scroll_progress:'مؤشر التقدم والعودة للأعلى',quick_edit:'تعديل سريع',main_navigation:'التنقل الرئيسي',home_aria:'الصفحة الرئيسية لـ werlist99',device_preview:'معاينة العرض على الحاسوب والهاتف',side_menu:'القائمة الجانبية',close_menu:'إغلاق القائمة',pagination:'ترقيم الصفحات',breadcrumb:'مسار التنقل',decrease_font:'تصغير الخط',increase_font:'تكبير الخط',copy_link:'نسخ الرابط',print:'طباعة',post_likes:'تفاعلات المقال',share_action:'مشاركة',author_profile:'الملف الشخصي للكاتب',comment_permalink:'رابط التعليق',sidebar:'الشريط الجانبي',
-    switch_language:'تغيير اللغة',publisher:'الناشر',nav_home:'الرئيسية',nav_projects:'مشاريعي',nav_posts:'مقالات',nav_about:'من أنا',nav_contact:'اتصل بنا',
+    switch_language:'تغيير اللغة',publisher:'الناشر',nav_home:'الرئيسية',nav_projects:'مشاريعي',nav_tools:'مركز الأدوات',nav_posts:'مقالات',nav_about:'من أنا',nav_contact:'اتصل بنا',
     projects:'مشاريعي على GitHub',learning_paths:'مسارات التعلّم',learning_paths_text:'اختار المسار اللي يناسبك، وتصفّح المقالات حسب الموضوع.',path_windows:'Windows والحاسوب',path_windows_text:'ابدأ بالأدلة ثم انتقل لحلول المشاكل.',path_developer:'أدوات المطوّرين',path_developer_text:'تعرّف على الأدلة والأدوات، ثم استكشف المشاريع.',path_productivity:'الإنتاجية',path_productivity_text:'جرّب النصائح واكتشف الأدوات اللي تسهّل عملك.',live_demo:'تجربة مباشرة',feedback_link:'أرسل ملاحظة أو اقترح تصحيحاً',stack:'التقنيات',links:'روابط مفيدة',latest:'آخر المقالات',related:'مقالات مشابهة',comments:'التعليقات',comments_closed:'مغلقة',comments_disabled:'غير مفعّلة',like:'أعجبني',like_ready:'يمكنك حفظ اختيارك محلياً في هذا المتصفح؛ لا يوجد عدّاد إعجابات عام.',liked_local:'تم حفظ إعجابك في هذا المتصفح فقط.',like_setup:'الإعجاب محفوظ محلياً في هذا المتصفح فقط، ولا يغيّر عدّاداً عاماً.',
     about_text:'أشارك شروحات عملية لنظام Windows والحاسوب، وأدوات للمطوّرين ومشاريع مفتوحة المصدر.',role:'مطوّر ومدوّن تقني',more_about:'تعرف عليّ أكثر',
     follow:'تابعني',recent:'أحدث المقالات',cats:'التصنيفات',share:'شارك المقال:',read_more:'اقرأ المزيد',prev:'السابق',next:'التالي',back_home:'العودة للرئيسية',
@@ -2472,7 +2630,7 @@ var I18N = {
   },
   en:{
     scroll_progress:'Scroll progress and back to top',quick_edit:'Quick edit',main_navigation:'Main navigation',home_aria:'werlist99 home',device_preview:'Preview desktop or mobile layout',side_menu:'Side menu',close_menu:'Close menu',pagination:'Pagination',breadcrumb:'Breadcrumb',decrease_font:'Decrease font size',increase_font:'Increase font size',copy_link:'Copy link',print:'Print',post_likes:'Post reactions',share_action:'Share',author_profile:'Author profile',comment_permalink:'Comment permalink',sidebar:'Sidebar',
-    switch_language:'Switch language',nav_home:'Home',nav_projects:'Projects',nav_posts:'Articles',nav_about:'About',nav_contact:'Contact',
+    switch_language:'Switch language',nav_home:'Home',nav_projects:'Projects',nav_tools:'Tools Center',nav_posts:'Articles',nav_about:'About',nav_contact:'Contact',
     projects:'My GitHub Projects',learning_paths:'Learning paths',learning_paths_text:'Choose a goal and explore the articles by topic.',path_windows:'Windows & PC',path_windows_text:'Start with guides, then move on to troubleshooting.',path_developer:'Developer tools',path_developer_text:'Explore guides and tools, then browse the projects.',path_productivity:'Productivity',path_productivity_text:'Try practical tips and discover tools for your workflow.',live_demo:'Live demo',feedback_link:'Send feedback or suggest a correction',stack:'Tech Stack',links:'Useful Links',latest:'Latest Posts',related:'Related Posts',comments:'Comments',comments_closed:'Closed',comments_disabled:'Disabled',like:'Like this post',like_ready:'Your choice is saved only in this browser; there is no public like counter.',liked_local:'Your like is saved only in this browser.',like_setup:'Likes are stored locally in this browser and do not change a public counter.',
     about_text:'Practical Windows and PC guides, developer tools, and open-source projects.',role:'Developer & tech blogger',more_about:'More about me',
     follow:'Follow Me',recent:'Latest Posts',cats:'Categories',share:'Share this post:',read_more:'Read more',prev:'Previous',next:'Next',back_home:'Back to home',
@@ -2518,6 +2676,7 @@ var I18N = {
 
     nav_home: "Accueil",
     nav_projects: "Projets",
+    nav_tools: "Centre d’outils",
     nav_posts: "Articles",
     nav_about: "À propos",
     nav_contact: "Contact",
@@ -2648,7 +2807,252 @@ var I18N = {
   }
 };
 
+var TOOL_I18N={
+  ar:{
+    tools_eyebrow:'Developer Tools Center',tools_title:'مركز أدوات المطوّرين',tools_subtitle:'أدوات يومية تعمل محلياً داخل المتصفح، بلا حساب أو إرسال للمدخلات إلى خادم.',tools_safety:'لا تدخل أسراراً أو كلمات مرور حقيقية. مشغّل JavaScript يعمل في Worker لمدة أربع ثوانٍ، بلا DOM ويحظر واجهات شبكة وتخزين شائعة؛ لكنه ليس عزلاً أمنياً كاملاً. لا تشغّل كوداً غير موثوق.',tools_search_label:'ابحث في الأدوات',tools_search_placeholder:'ابحث عن أداة...',tools_category_nav:'تصنيفات الأدوات',tools_all:'الكل',tools_category_json:'JSON',tools_category_markup:'HTML / CSS',tools_category_javascript:'JavaScript',tools_category_encoding:'ترميز',tools_category_security:'أمان',tools_category_design:'تصميم',tools_category_text:'نصوص',tools_category_data:'بيانات',tools_no_results:'ما لقينا أدوات مطابقة.',tools_no_script:'خاص JavaScript يكون مفعّل باش تخدم الأدوات؛ المدخلات ما كتترسلش للخادم.',
+    tool_json_title:'أدوات JSON',tool_json_desc:'تنسيق JSON والتحقق منه وتصغيره.',tool_json_placeholder:'ألصق JSON هنا...',tools_input:'المدخل',tools_output:'النتيجة',tools_format:'تنسيق',tools_validate:'تحقق',tools_minify:'تصغير',tools_copy:'نسخ النتيجة',tools_preview:'معاينة',tool_html_label:'محرر HTML',tool_html_placeholder:'اكتب HTML...',tool_css_label:'محرر CSS',tool_css_placeholder:'اكتب CSS...',tool_markup_title:'محرر HTML وCSS',tool_markup_desc:'حرّر الماركَب والأنماط، ثم اعرض معاينة معزولة.',tool_html_minify:'تصغير HTML',tool_css_minify:'تصغير CSS',tool_html_minified:'HTML مصغّر',tool_css_minified:'CSS مصغّر',tool_preview_frame:'معاينة محلية',
+    tool_js_title:'JavaScript Formatter & Playground',tool_js_desc:'تنسيق أساسي وتشغيل داخل Worker بمهلة زمنية.',tool_js_placeholder:'اكتب JavaScript...',tools_run:'تشغيل',tools_stop:'إيقاف',tools_console:'مخرجات التشغيل',tool_js_notice:'ما عندوش DOM وكيحظر واجهات شبكة وتخزين شائعة، ولكن ماشي عزلاً أمنياً كاملاً؛ كيتوقف من بعد أربع ثوانٍ. ما تشغّلش كود غير موثوق.',tool_encoding_title:'الترميز وفك الترميز',tool_encoding_desc:'Base64 وURL مع دعم النصوص العربية وUnicode.',tool_encode_placeholder:'أدخل النص...',tools_encode:'ترميز',tools_decode:'فك الترميز',
+    tool_security_title:'كلمات المرور وHash',tool_security_desc:'التوليد والتجزئة محليان. استعمل مدير كلمات مرور للمفاتيح الحقيقية.',tool_password_title:'مولّد كلمات المرور',tool_password_length:'الطول (8–128)',tool_lower:'حروف صغيرة',tool_upper:'حروف كبيرة',tool_digits:'أرقام',tool_symbols:'رموز',tools_generate:'توليد',tool_password_output:'كلمة المرور المولّدة',tool_hash_title:'مولّد Hash',tool_hash_input:'النص المراد تجزئته',tool_hash_placeholder:'أدخل النص المراد تجزئته...',tool_hash_algorithm:'خوارزمية التجزئة',
+    tool_design_title:'الألوان والتدرجات',tool_design_desc:'اختيار لون وإنشاء CSS linear-gradient.',tool_color:'اختر لوناً',tool_gradient_start:'اللون الأول',tool_gradient_end:'اللون الثاني',tool_gradient_angle:'الزاوية',tool_gradient_preview:'معاينة التدرج',tool_gradient_css:'CSS للتدرج',tool_text_title:'أدوات النصوص',tool_text_desc:'عدد الكلمات والأحرف والأسطر وتحويل حالة النص.',tool_text_placeholder:'اكتب أو ألصق النص...',tool_words:'كلمات',tool_chars:'أحرف',tool_chars_no_spaces:'أحرف بلا مسافات',tool_lines:'أسطر',tool_transform_label:'تحويل النص',tool_uppercase:'أحرف كبيرة',tool_lowercase:'أحرف صغيرة',tool_titlecase:'Title Case',tool_sentencecase:'Sentence case',tool_reverse:'عكس النص',tool_trim:'حذف الفراغات الزائدة',tools_apply:'تطبيق',tool_data_title:'تحويل البيانات',tool_data_desc:'CSV ↔ JSON وXML ↔ JSON؛ تحويلات محلية مع تحقق من البنية.',tool_data_placeholder:'ألصق CSV أو JSON أو XML...',tool_csv_json:'CSV → JSON',tool_json_csv:'JSON → CSV',tool_xml_json:'XML → JSON',tool_json_xml:'JSON → XML',
+    tools_status_ready:'جاهز — المعالجة داخل المتصفح.',tools_status_done:'تمت العملية.',tools_status_valid:'JSON صالح.',tools_status_invalid:'المدخل غير صالح.',tools_status_copied:'تم النسخ.',tools_status_error:'تعذرت العملية.',tools_status_required:'أدخل قيمة أولاً.',tools_status_no_crypto:'التشفير الآمن غير متاح في هذا المتصفح.',tools_status_timeout:'تجاوز الكود المهلة وتم إيقافه.',tools_status_stopped:'تم إيقاف التشغيل.',tools_status_preview:'تم تحديث المعاينة.',tools_status_hash:'تم إنشاء التجزئة.',tools_status_password:'تم توليد كلمة مرور عشوائية آمنة.',tools_status_no_charset:'اختر مجموعة أحرف واحدة على الأقل.',tools_status_bad_xml:'XML غير صالح أو يحتوي DOCTYPE غير مدعوم.',tools_status_bad_json:'JSON لازم يكون object لتحويله إلى XML.',tools_status_bad_csv:'تعذر تحليل CSV؛ تحقق من علامات الاقتباس وتساوي عدد الحقول.'
+  },
+  en:{
+    tools_eyebrow:'Developer Tools Center',tools_title:'Developer Tools Center',tools_subtitle:'Everyday tools that run in your browser, without an account or submitting inputs to a service.',tools_safety:'Do not enter secrets or real passwords. The JavaScript runner has no DOM and blocks common network and storage APIs, but it is not a security sandbox. It stops after four seconds; never run untrusted code.',tools_search_label:'Search tools',tools_search_placeholder:'Search tools...',tools_category_nav:'Tool categories',tools_all:'All',tools_category_json:'JSON',tools_category_markup:'HTML / CSS',tools_category_javascript:'JavaScript',tools_category_encoding:'Encoding',tools_category_security:'Security',tools_category_design:'Design',tools_category_text:'Text',tools_category_data:'Data',tools_no_results:'No matching tools found.',tools_no_script:'JavaScript must be enabled to use these tools. Inputs are not submitted to a server.',
+    tool_json_title:'JSON tools',tool_json_desc:'Format, validate and minify JSON.',tool_json_placeholder:'Paste JSON here...',tools_input:'Input',tools_output:'Output',tools_format:'Format',tools_validate:'Validate',tools_minify:'Minify',tools_copy:'Copy result',tools_preview:'Preview',tool_html_label:'HTML editor',tool_html_placeholder:'Write HTML...',tool_css_label:'CSS editor',tool_css_placeholder:'Write CSS...',tool_markup_title:'HTML & CSS editor',tool_markup_desc:'Edit markup and styles, then preview them in an isolated frame.',tool_html_minify:'Minify HTML',tool_css_minify:'Minify CSS',tool_html_minified:'Minified HTML',tool_css_minified:'Minified CSS',tool_preview_frame:'Local preview',
+    tool_js_title:'JavaScript Formatter & Playground',tool_js_desc:'Basic formatting and a timed Worker runner.',tool_js_placeholder:'Write JavaScript...',tools_run:'Run',tools_stop:'Stop',tools_console:'Run output',tool_js_notice:'The runner has no DOM and blocks common network and storage APIs, but it is not a security sandbox. It stops after four seconds; never run untrusted code.',tool_encoding_title:'Encode and decode',tool_encoding_desc:'Base64 and URL encoding with Unicode text support.',tool_encode_placeholder:'Enter text...',tools_encode:'Encode',tools_decode:'Decode',
+    tool_security_title:'Passwords and hashes',tool_security_desc:'Generation and hashing run locally. Use a password manager for real credentials.',tool_password_title:'Password generator',tool_password_length:'Length (8–128)',tool_lower:'Lowercase',tool_upper:'Uppercase',tool_digits:'Digits',tool_symbols:'Symbols',tools_generate:'Generate',tool_password_output:'Generated password',tool_hash_title:'Hash generator',tool_hash_input:'Text to hash',tool_hash_placeholder:'Enter text to hash...',tool_hash_algorithm:'Hash algorithm',
+    tool_design_title:'Colors and gradients',tool_design_desc:'Pick a color and build CSS linear gradients.',tool_color:'Choose a color',tool_gradient_start:'First color',tool_gradient_end:'Second color',tool_gradient_angle:'Angle',tool_gradient_preview:'Gradient preview',tool_gradient_css:'Gradient CSS',tool_text_title:'Text tools',tool_text_desc:'Count words, characters and lines; transform text casing.',tool_text_placeholder:'Type or paste text...',tool_words:'Words',tool_chars:'Characters',tool_chars_no_spaces:'Characters (no spaces)',tool_lines:'Lines',tool_transform_label:'Text transform',tool_uppercase:'UPPERCASE',tool_lowercase:'lowercase',tool_titlecase:'Title Case',tool_sentencecase:'Sentence case',tool_reverse:'Reverse',tool_trim:'Trim extra whitespace',tools_apply:'Apply',tool_data_title:'Data converters',tool_data_desc:'CSV ↔ JSON and XML ↔ JSON conversion with local parsing.',tool_data_placeholder:'Paste CSV, JSON or XML...',tool_csv_json:'CSV → JSON',tool_json_csv:'JSON → CSV',tool_xml_json:'XML → JSON',tool_json_xml:'JSON → XML',
+    tools_status_ready:'Ready — processed in this browser.',tools_status_done:'Done.',tools_status_valid:'Valid JSON.',tools_status_invalid:'Invalid input.',tools_status_copied:'Copied.',tools_status_error:'The operation could not be completed.',tools_status_required:'Enter a value first.',tools_status_no_crypto:'Secure cryptography is unavailable in this browser.',tools_status_timeout:'The code exceeded its time limit and was stopped.',tools_status_stopped:'Execution stopped.',tools_status_preview:'Preview updated.',tools_status_hash:'Digest created.',tools_status_password:'A cryptographically random password was generated.',tools_status_no_charset:'Select at least one character set.',tools_status_bad_xml:'Invalid XML or a DOCTYPE is not supported.',tools_status_bad_json:'JSON input must be an object to convert to XML.',tools_status_bad_csv:'Could not parse CSV. Check quoting and consistent field counts.'
+  },
+  fr:{
+    tools_eyebrow:'Centre d’outils développeur',tools_title:'Centre d’outils développeur',tools_subtitle:'Des outils quotidiens exécutés dans votre navigateur, sans compte ni envoi des saisies à un service.',tools_safety:'Ne saisissez pas de secrets ni de vrais mots de passe. Le moteur JavaScript n’a pas accès au DOM et bloque les API réseau et stockage courantes, mais ce n’est pas un bac à sable de sécurité. Il s’arrête après quatre secondes ; n’exécutez pas de code non fiable.',tools_search_label:'Rechercher des outils',tools_search_placeholder:'Rechercher un outil…',tools_category_nav:'Catégories d’outils',tools_all:'Tout',tools_category_json:'JSON',tools_category_markup:'HTML / CSS',tools_category_javascript:'JavaScript',tools_category_encoding:'Encodage',tools_category_security:'Sécurité',tools_category_design:'Design',tools_category_text:'Texte',tools_category_data:'Données',tools_no_results:'Aucun outil correspondant.',tools_no_script:'JavaScript doit être activé pour utiliser ces outils. Les saisies ne sont pas envoyées à un serveur.',
+    tool_json_title:'Outils JSON',tool_json_desc:'Formater, valider et minifier du JSON.',tool_json_placeholder:'Collez le JSON ici…',tools_input:'Entrée',tools_output:'Résultat',tools_format:'Formater',tools_validate:'Valider',tools_minify:'Minifier',tools_copy:'Copier le résultat',tools_preview:'Aperçu',tool_html_label:'Éditeur HTML',tool_html_placeholder:'Écrivez du HTML…',tool_css_label:'Éditeur CSS',tool_css_placeholder:'Écrivez du CSS…',tool_markup_title:'Éditeur HTML et CSS',tool_markup_desc:'Modifiez le balisage et les styles, puis affichez un aperçu isolé.',tool_html_minify:'Minifier le HTML',tool_css_minify:'Minifier le CSS',tool_html_minified:'HTML minifié',tool_css_minified:'CSS minifié',tool_preview_frame:'Aperçu local',
+    tool_js_title:'Formateur et bac à sable JavaScript',tool_js_desc:'Formatage basique et exécution dans un Worker limité dans le temps.',tool_js_placeholder:'Écrivez du JavaScript…',tools_run:'Exécuter',tools_stop:'Arrêter',tools_console:'Sortie d’exécution',tool_js_notice:'Le moteur n’a pas accès au DOM et bloque les API réseau et stockage courantes, mais ce n’est pas un bac à sable de sécurité. Il s’arrête après quatre secondes ; n’exécutez pas de code non fiable.',tool_encoding_title:'Encoder et décoder',tool_encoding_desc:'Encodage Base64 et URL avec prise en charge Unicode.',tool_encode_placeholder:'Saisissez du texte…',tools_encode:'Encoder',tools_decode:'Décoder',
+    tool_security_title:'Mots de passe et empreintes',tool_security_desc:'La génération et le hachage restent locaux. Utilisez un gestionnaire pour vos vrais identifiants.',tool_password_title:'Générateur de mots de passe',tool_password_length:'Longueur (8–128)',tool_lower:'Minuscules',tool_upper:'Majuscules',tool_digits:'Chiffres',tool_symbols:'Symboles',tools_generate:'Générer',tool_password_output:'Mot de passe généré',tool_hash_title:'Générateur d’empreinte',tool_hash_input:'Texte à hacher',tool_hash_placeholder:'Saisissez le texte à hacher…',tool_hash_algorithm:'Algorithme de hachage',
+    tool_design_title:'Couleurs et dégradés',tool_design_desc:'Choisissez une couleur et créez un dégradé CSS linéaire.',tool_color:'Choisir une couleur',tool_gradient_start:'Première couleur',tool_gradient_end:'Deuxième couleur',tool_gradient_angle:'Angle',tool_gradient_preview:'Aperçu du dégradé',tool_gradient_css:'CSS du dégradé',tool_text_title:'Outils de texte',tool_text_desc:'Comptez les mots, caractères et lignes ; transformez la casse.',tool_text_placeholder:'Saisissez ou collez du texte…',tool_words:'Mots',tool_chars:'Caractères',tool_chars_no_spaces:'Caractères (sans espaces)',tool_lines:'Lignes',tool_transform_label:'Transformation du texte',tool_uppercase:'MAJUSCULES',tool_lowercase:'minuscules',tool_titlecase:'Casse de titre',tool_sentencecase:'Casse de phrase',tool_reverse:'Inverser',tool_trim:'Supprimer les espaces superflus',tools_apply:'Appliquer',tool_data_title:'Convertisseurs de données',tool_data_desc:'Conversion CSV ↔ JSON et XML ↔ JSON avec analyse locale.',tool_data_placeholder:'Collez du CSV, JSON ou XML…',tool_csv_json:'CSV → JSON',tool_json_csv:'JSON → CSV',tool_xml_json:'XML → JSON',tool_json_xml:'JSON → XML',
+    tools_status_ready:'Prêt — traitement dans ce navigateur.',tools_status_done:'Terminé.',tools_status_valid:'JSON valide.',tools_status_invalid:'Entrée invalide.',tools_status_copied:'Copié.',tools_status_error:'Impossible de terminer cette opération.',tools_status_required:'Saisissez une valeur.',tools_status_no_crypto:'La cryptographie sécurisée n’est pas disponible dans ce navigateur.',tools_status_timeout:'Le code a dépassé le délai et a été arrêté.',tools_status_stopped:'Exécution arrêtée.',tools_status_preview:'Aperçu mis à jour.',tools_status_hash:'Empreinte créée.',tools_status_password:'Un mot de passe aléatoire cryptographiquement sûr a été généré.',tools_status_no_charset:'Sélectionnez au moins un jeu de caractères.',tools_status_bad_xml:'XML invalide ou DOCTYPE non pris en charge.',tools_status_bad_json:'Le JSON doit être un objet pour être converti en XML.',tools_status_bad_csv:'Impossible d’analyser le CSV. Vérifiez les guillemets et le nombre de champs.'
+  }
+};
+function toolText(key){var language=TOOL_I18N[CURRENT_LANG]||TOOL_I18N.ar;return language[key]||TOOL_I18N.ar[key]||key;}
+function translateToolsPage(){
+  var root=document.getElementById('developerToolsPage');if(!root)return;
+  root.querySelectorAll('[data-tool-i18n]').forEach(function(el){var value=toolText(el.getAttribute('data-tool-i18n'));if(value)el.textContent=value;});
+  root.querySelectorAll('[data-tool-i18n-placeholder]').forEach(function(el){el.setAttribute('placeholder',toolText(el.getAttribute('data-tool-i18n-placeholder')));});
+  root.querySelectorAll('[data-tool-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',toolText(el.getAttribute('data-tool-i18n-aria')));});
+  root.querySelectorAll('[data-tool-i18n-title]').forEach(function(el){el.setAttribute('title',toolText(el.getAttribute('data-tool-i18n-title')));});
+  root.querySelectorAll('[data-tool-status-key]').forEach(function(el){var detail=el.getAttribute('data-tool-status-detail')||'';el.textContent=toolText(el.getAttribute('data-tool-status-key'))+(detail?' '+detail:'');});
+}
 function msg(key){return (I18N[CURRENT_LANG] && I18N[CURRENT_LANG][key]) || I18N.ar[key] || key;}
+
+/* Stage 4 tools: inputs are handled in memory only and are never persisted or sent to a service. */
+var TOOLS_ACTIVE_WORKER=null;
+var TOOLS_WORKER_URL='';
+var TOOLS_WORKER_TIMEOUT=null;
+function toolById(id){return document.getElementById(id);}
+function toolValue(id){var element=toolById(id);return element?String(element.value||''):'';}
+function toolSetOutput(id,value){var element=toolById(id);if(element)element.textContent=String(value==null?'':value);}
+function toolSetStatus(id,key,state,detail){var element=toolById(id);if(!element)return;element.setAttribute('data-tool-status-key',key);if(detail)element.setAttribute('data-tool-status-detail',String(detail));else element.removeAttribute('data-tool-status-detail');element.textContent=toolText(key)+(detail?' '+String(detail):'');if(state)element.setAttribute('data-state',state);else element.removeAttribute('data-state');}
+function toolClipboardFallback(text){return new Promise(function(resolve,reject){var field=document.createElement('textarea'),active=document.activeElement;field.value=text;field.setAttribute('readonly','readonly');field.setAttribute('aria-hidden','true');field.style.position='fixed';field.style.opacity='0';field.style.pointerEvents='none';field.style.insetInlineStart='-9999px';document.body.appendChild(field);field.select();field.setSelectionRange(0,field.value.length);var copied=false;try{copied=!!document.execCommand('copy');}catch(error){}field.remove();if(active&&active.focus)try{active.focus({preventScroll:true});}catch(error){try{active.focus();}catch(ignore){}}if(copied)resolve();else reject(new Error('clipboard unavailable'));});}
+function toolClipboardWrite(text){var value=String(text);if(window.isSecureContext&&navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(value).catch(function(){return toolClipboardFallback(value);});return toolClipboardFallback(value);}
+function toolCopyValue(value,statusId){var text=String(value==null?'':value);if(!text){toolSetStatus(statusId,'tools_status_required','error');return Promise.resolve();}return toolClipboardWrite(text).then(function(){toolSetStatus(statusId,'tools_status_copied','success');}).catch(function(){toolSetStatus(statusId,'tools_status_error','error');});}
+function toolCopyElement(sourceId,statusId){var element=toolById(sourceId);var text=element?(typeof element.value==='string'?element.value:element.textContent):'';return toolCopyValue(text,statusId);}
+function toolRequired(value,statusId){if(String(value||'').trim())return true;toolSetStatus(statusId,'tools_status_required','error');return false;}
+function toolSetCount(id,value){var element=toolById(id);if(element)element.textContent=String(value);}
+function toolUpdateTextCounts(){var text=toolValue('toolTextInput'),trimmed=text.trim(),words=trimmed?trimmed.split(/\s+/).filter(Boolean).length:0;toolSetCount('toolWordCount',words);toolSetCount('toolCharCount',Array.from(text).length);toolSetCount('toolCharNoSpaceCount',Array.from(text.replace(/\s/g,'' )).length);toolSetCount('toolLineCount',text?text.split(/\r\n|\n|\r/).length:0);}
+function toolFormatJavaScript(source){
+  var output='',indent=0,parenDepth=0,lineStart=true;
+  function trimLine(){output=output.replace(/[ \t]+$/,'');}
+  function newline(){trimLine();if(output&&!output.endsWith('\n'))output+='\n';lineStart=true;}
+  function append(value){if(lineStart){output+=new Array(Math.min(indent,80)+1).join('  ');lineStart=false;}output+=value;if(value.endsWith('\n'))lineStart=true;}
+  function nextSignificant(index){while(index<source.length&&/\s/.test(source.charAt(index)))index++;return source.charAt(index);}
+  function regexMayStart(){var before=output.trimEnd();if(!before)return true;var last=before.charAt(before.length-1);if('([{=,:;!?&|+*%~<>^-'.indexOf(last)!==-1)return true;var word=before.match(/([A-Za-z_$][\w$]*)$/);return!!(word&&/^(?:return|throw|case|delete|void|typeof|instanceof|in|of|yield|await|else|do|new)$/.test(word[1]));}
+  for(var i=0;i<source.length;i++){
+    var ch=source.charAt(i),next=source.charAt(i+1);
+    if(ch==="'"||ch==='"'||ch==='`'){
+      append(ch);var quote=ch,escaped=false;
+      while(++i<source.length){ch=source.charAt(i);append(ch);if(escaped){escaped=false;continue;}if(ch==='\\'){escaped=true;continue;}if(ch===quote)break;}
+      continue;
+    }
+    if(ch==='/'&&next==='/'){
+      append('//');i+=2;while(i<source.length&&source.charAt(i)!=='\n'&&source.charAt(i)!=='\r'){append(source.charAt(i));i++;}i--;continue;
+    }
+    if(ch==='/'&&next==='*'){
+      append('/*');i+=2;while(i<source.length){ch=source.charAt(i);append(ch);if(ch==='*'&&source.charAt(i+1)==='/'){append('/');i++;break;}i++;}continue;
+    }
+    if(ch==='/'&&regexMayStart()){
+      append(ch);var inClass=false,regexEscaped=false,closed=false;
+      while(++i<source.length){ch=source.charAt(i);append(ch);if(regexEscaped){regexEscaped=false;continue;}if(ch==='\\'){regexEscaped=true;continue;}if(ch==='['){inClass=true;continue;}if(ch===']'){inClass=false;continue;}if(ch==='/'&&!inClass){closed=true;break;}if(ch==='\n'||ch==='\r')break;}
+      if(closed)while(i+1<source.length&&/[A-Za-z]/.test(source.charAt(i+1))){i++;append(source.charAt(i));}
+      continue;
+    }
+    if(ch==='\r'||ch==='\n'){newline();if(ch==='\r'&&next==='\n')i++;continue;}
+    if(/\s/.test(ch)){if(!lineStart&&output&&!/[ \t\n]$/.test(output))output+=' ';continue;}
+    if(ch==='{'){if(!lineStart&&output&&!/[ \t\n]$/.test(output))output+=' ';append('{');indent++;newline();continue;}
+    if(ch==='}'){if(!lineStart)newline();indent=Math.max(0,indent-1);append('}');var after=nextSignificant(i+1);if(after!==';'&&after!==','&&after!==')'&&after!==']'&&after!=='.')newline();continue;}
+    if(ch==='(')parenDepth++;else if(ch===')')parenDepth=Math.max(0,parenDepth-1);
+    append(ch);if(ch===';'&&parenDepth===0)newline();
+  }
+  trimLine();return output.trim();
+}
+function toolFindTagEnd(source,start){var quote='';for(var i=start;i<source.length;i++){var ch=source.charAt(i);if(quote){if(ch===quote)quote='';}else if(ch==="'"||ch==='"')quote=ch;else if(ch==='>')return i;}return-1;}
+function toolHtmlTagName(token){var match=String(token||'').match(/^<\s*\/?\s*([A-Za-z][A-Za-z0-9:._-]*)/);return match?match[1].toLowerCase():'';}
+function toolNextHtmlTag(source,start){var i=start;while(i<source.length){var mark=source.indexOf('<',i);if(mark<0)return'';if(source.slice(mark,mark+4)==='<!--'){var close=source.indexOf('-->',mark+4);i=close<0?source.length:close+3;continue;}var end=toolFindTagEnd(source,mark);if(end<0)return'';return toolHtmlTagName(source.slice(mark,end+1));}return'';}
+function toolMinifyHtml(source){
+  var text=String(source),lower=text.toLowerCase(),output='',i=0,previousTag='',blockTags={address:1,article:1,aside:1,blockquote:1,body:1,caption:1,dd:1,div:1,dl:1,dt:1,fieldset:1,figcaption:1,figure:1,footer:1,form:1,h1:1,h2:1,h3:1,h4:1,h5:1,h6:1,header:1,hr:1,html:1,li:1,main:1,nav:1,ol:1,p:1,pre:1,section:1,table:1,tbody:1,td:1,tfoot:1,th:1,thead:1,tr:1,ul:1};
+  while(i<text.length){
+    if(text.slice(i,i+4)==='<!--'){var commentEnd=text.indexOf('-->',i+4);if(commentEnd<0){if(/^<!--[\s]*\[if/i.test(text.slice(i)))output+=text.slice(i);break;}var comment=text.slice(i,commentEnd+3);if(/^<!--[\s]*\[if/i.test(comment))output+=comment;i=commentEnd+3;continue;}
+    if(text.charAt(i)==='<'){
+      var tagEnd=toolFindTagEnd(text,i);if(tagEnd<0){output+=text.slice(i);break;}var token=text.slice(i,tagEnd+1),name=toolHtmlTagName(token);output+=token;i=tagEnd+1;
+      if(name&&!/^<\s*\//.test(token)&&/^(?:script|style|pre|textarea)$/.test(name)){
+        var searchAt=i,closeAt=-1,closeEnd=-1;while((searchAt=lower.indexOf('</',searchAt))!==-1){var candidateEnd=toolFindTagEnd(text,searchAt);if(candidateEnd<0)break;if(toolHtmlTagName(text.slice(searchAt,candidateEnd+1))===name){closeAt=searchAt;closeEnd=candidateEnd;break;}searchAt=candidateEnd+1;}if(closeAt!==-1){output+=text.slice(i,closeEnd+1);i=closeEnd+1;previousTag=name;}
+      }else if(name)previousTag=name;
+      continue;
+    }
+    var textEnd=text.indexOf('<',i);if(textEnd<0)textEnd=text.length;var segment=text.slice(i,textEnd);if(!/^\s*$/.test(segment))output+=segment;else{var nextTag=toolNextHtmlTag(text,textEnd);if(!(previousTag&&nextTag&&blockTags[previousTag]&&blockTags[nextTag]))output+=segment;}i=textEnd;
+  }
+  return output.trim();
+}
+function toolMinifyCss(source){
+  var text=String(source),output='',quote='',escaped=false,pendingSpace=false;
+  for(var i=0;i<text.length;i++){
+    var ch=text.charAt(i),next=text.charAt(i+1);
+    if(quote){output+=ch;if(escaped)escaped=false;else if(ch.charCodeAt(0)===92)escaped=true;else if(ch===quote)quote='';continue;}
+    if((ch==='"'||ch==="'")&&!quote){if(pendingSpace&&output&&!/[\s{;,]$/.test(output))output+=' ';pendingSpace=false;quote=ch;output+=ch;continue;}
+    if(ch==='/'&&next==='*'){var commentEnd=text.indexOf('*/',i+2);i=commentEnd<0?text.length:commentEnd+1;continue;}
+    if(/\s/.test(ch)){pendingSpace=true;continue;}
+    if(/[{};,]/.test(ch)){while(output.endsWith(' '))output=output.slice(0,-1);if(ch==='}'&&output.endsWith(';'))output=output.slice(0,-1);output+=ch;pendingSpace=false;continue;}
+    if(pendingSpace&&output&&!/[{;,]$/.test(output))output+=' ';pendingSpace=false;output+=ch;
+  }
+  return output.trim();
+}
+function toolRandomIndex(maximum){var cryptoApi=window.crypto||window.msCrypto;if(!cryptoApi||!cryptoApi.getRandomValues)throw new Error('crypto unavailable');var limit=256-(256%maximum),bytes=new Uint8Array(1);do{cryptoApi.getRandomValues(bytes);}while(bytes[0]>=limit);return bytes[0]%maximum;}
+function toolMakePassword(){
+  var statusId='toolPasswordStatus',length=Number(toolValue('toolPasswordLength'));if(!Number.isInteger(length)||length<8||length>128){toolSetStatus(statusId,'tools_status_invalid','error');return;}
+  var sets=[];if(toolById('toolPassLower').checked)sets.push('abcdefghijklmnopqrstuvwxyz');if(toolById('toolPassUpper').checked)sets.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');if(toolById('toolPassDigits').checked)sets.push('0123456789');if(toolById('toolPassSymbols').checked)sets.push('!@#$%^&*()-_=+[]{};:,.?');
+  if(!sets.length){toolSetStatus(statusId,'tools_status_no_charset','error');return;}
+  try{var all=sets.join(''),chars=[];sets.forEach(function(set){chars.push(set.charAt(toolRandomIndex(set.length)));});while(chars.length<length)chars.push(all.charAt(toolRandomIndex(all.length)));for(var i=chars.length-1;i>0;i--){var j=toolRandomIndex(i+1),temp=chars[i];chars[i]=chars[j];chars[j]=temp;}var result=chars.join('');var output=toolById('toolPasswordOutput');if(output)output.value=result;toolSetStatus(statusId,'tools_status_password','success');}catch(error){toolSetStatus(statusId,'tools_status_no_crypto','error');}
+}
+function toolHexToRgb(hex){var value=String(hex||'').replace('#','');return[parseInt(value.slice(0,2),16),parseInt(value.slice(2,4),16),parseInt(value.slice(4,6),16)];}
+function toolUpdateColor(){var picker=toolById('toolColorPicker');if(!picker)return;var hex=picker.value.toLowerCase(),rgb=toolHexToRgb(hex);toolSetOutput('toolColorHex',hex);toolSetOutput('toolColorRgb','RGB '+rgb.join(', '));}
+function toolUpdateGradient(){var start=toolValue('toolGradientStart')||'#6366f1',end=toolValue('toolGradientEnd')||'#06b6d4',angle=Number(toolValue('toolGradientAngle'))||0,gradient='linear-gradient('+angle+'deg, '+start+', '+end+')',preview=toolById('toolGradientPreview'),angleValue=toolById('toolGradientAngleValue');if(preview)preview.style.backgroundImage=gradient;if(angleValue)angleValue.textContent=angle+'°';toolSetOutput('toolGradientOutput','background: '+gradient+';');}
+function toolFormatText(mode,text){
+  if(mode==='upper')return text.toLocaleUpperCase(CURRENT_LANG);
+  if(mode==='lower')return text.toLocaleLowerCase(CURRENT_LANG);
+  if(mode==='title')return text.toLocaleLowerCase(CURRENT_LANG).replace(/(^|[^\p{L}\p{N}])([\p{L}\p{N}])/gu,function(match,prefix,letter){return prefix+letter.toLocaleUpperCase(CURRENT_LANG);});
+  if(mode==='sentence')return text.toLocaleLowerCase(CURRENT_LANG).replace(/(^|[.!?؟]+\s*)([\p{L}\p{N}])/gu,function(match,prefix,letter){return prefix+letter.toLocaleUpperCase(CURRENT_LANG);});
+  if(mode==='reverse'){try{var segmenter=window.Intl&&Intl.Segmenter?new Intl.Segmenter(CURRENT_LANG,{granularity:'grapheme'}):null;if(segmenter)return Array.from(segmenter.segment(text),function(item){return item.segment;}).reverse().join('');}catch(error){}return Array.from(text).reverse().join('');}
+  if(mode==='trim')return text.replace(/\s+/g,' ').trim();return text;
+}
+function toolCsvParse(source){
+  var text=String(source).replace(/^\uFEFF/,''),rows=[],row=[],field='',quoted=false,afterQuote=false;
+  for(var i=0;i<text.length;i++){
+    var ch=text.charAt(i),next=text.charAt(i+1);
+    if(quoted){if(ch==='"'){if(next==='"'){field+='"';i++;}else{quoted=false;afterQuote=true;}}else field+=ch;continue;}
+    if(afterQuote){if(ch===' '||ch==='\t')continue;if(ch!==','&&ch!=='\r'&&ch!=='\n')throw new Error('unexpected character after quote');}
+    if(ch==='"'){if(field!=='')throw new Error('quote in an unquoted field');quoted=true;afterQuote=false;continue;}
+    if(ch===','){row.push(field);field='';afterQuote=false;continue;}
+    if(ch==='\r'||ch==='\n'){row.push(field);if(!(row.length===1&&row[0]===''))rows.push(row);row=[];field='';afterQuote=false;if(ch==='\r'&&next==='\n')i++;continue;}
+    field+=ch;afterQuote=false;
+  }
+  if(quoted)throw new Error('unclosed quoted field');if(field.length||row.length||afterQuote){row.push(field);rows.push(row);}if(!rows.length)return[];
+  var headers=rows.shift(),seen=Object.create(null);headers=headers.map(function(header,index){var name=String(header||'').trim()||'column_'+(index+1),base=name,suffix=2;while(seen[name])name=base+'_'+suffix++;seen[name]=true;return name;});
+  return rows.map(function(values){if(values.length!==headers.length)throw new Error('inconsistent column count');var record=Object.create(null);headers.forEach(function(header,index){record[header]=values[index];});return record;});
+}
+function toolCsvEscape(value){var text=value==null?'':(typeof value==='object'?JSON.stringify(value):String(value));if(text.indexOf(',')!==-1||text.indexOf('"')!==-1||text.indexOf(String.fromCharCode(10))!==-1||text.indexOf(String.fromCharCode(13))!==-1)return'"'+text.replace(/"/g,'""')+'"';return text;}
+function toolJsonToCsv(source){
+  var data=JSON.parse(source);if(!Array.isArray(data))throw new Error('expected JSON array');if(!data.length)return'';var headers=[],records=[];
+  if(Array.isArray(data[0])){headers=data[0].map(function(value){return String(value==null?'':value);});records=data.slice(1);if(records.some(function(row){return!Array.isArray(row);}))throw new Error('expected array rows');}
+  else if(data[0]&&typeof data[0]==='object'){data.forEach(function(row){if(!row||typeof row!=='object'||Array.isArray(row))throw new Error('expected objects');Object.keys(row).forEach(function(key){if(headers.indexOf(key)===-1)headers.push(key);});});records=data;}
+  else throw new Error('expected objects or row arrays');
+  var lines=[headers.map(toolCsvEscape).join(',')];records.forEach(function(row){var values=Array.isArray(row)?row:headers.map(function(key){return Object.prototype.hasOwnProperty.call(row,key)?row[key]:'';});if(values.length>headers.length)throw new Error('inconsistent column count');while(values.length<headers.length)values.push('');lines.push(values.map(toolCsvEscape).join(','));});return lines.join(String.fromCharCode(13,10));
+}
+function toolXmlElementToValue(element){
+  var attributes=element.attributes,result=Object.create(null),hasChildren=false,text='';
+  if(attributes&&attributes.length){var attrObject=Object.create(null);for(var a=0;a<attributes.length;a++)attrObject[attributes[a].name]=attributes[a].value;result['@attributes']=attrObject;hasChildren=true;}
+  var children=element.childNodes;
+  for(var i=0;i<children.length;i++){var child=children[i];if(child.nodeType===1){var name=child.nodeName,value=toolXmlElementToValue(child);if(Object.prototype.hasOwnProperty.call(result,name)){if(!Array.isArray(result[name]))result[name]=[result[name]];result[name].push(value);}else result[name]=value;hasChildren=true;}else if(child.nodeType===3||child.nodeType===4)text+=child.nodeValue||'';}
+  text=text.trim();if(!hasChildren)return text;if(text)result['#text']=text;return result;
+}
+function toolXmlToJson(source){var upper=String(source).toUpperCase();if(upper.indexOf('<!DOCTYPE')!==-1||upper.indexOf('<!ENTITY')!==-1)throw new Error('DOCTYPE is not supported');var parser=new DOMParser(),documentXml=parser.parseFromString(source,'application/xml');if(documentXml.doctype||documentXml.getElementsByTagName('parsererror').length||!documentXml.documentElement)throw new Error('invalid XML');var root=documentXml.documentElement,wrapper=Object.create(null);wrapper[root.nodeName]=toolXmlElementToValue(root);return JSON.stringify(wrapper,null,2);}
+function toolXmlName(name){return/^[A-Za-z_][A-Za-z0-9_.:-]*$/.test(name)&&String(name).split(':').length<=2;}
+function toolXmlEscape(value){var text=String(value==null?'':value);for(var i=0;i<text.length;i++){var code=text.codePointAt(i);if(code>0xFFFF)i++;if(code===0||code<0x20&&code!==9&&code!==10&&code!==13||code>=0xD800&&code<=0xDFFF||code===0xFFFE||code===0xFFFF)throw new Error('invalid XML character');}return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');}
+function toolJsonElement(name,value){
+  if(!toolXmlName(name))throw new Error('invalid XML element name');
+  if(Array.isArray(value))return value.map(function(item){return toolJsonElement(name,item);}).join('');
+  var attrs='',content='';
+  if(value&&typeof value==='object'){
+    Object.keys(value).forEach(function(key){if(key==='@attributes'){var attributes=value[key];if(!attributes||typeof attributes!=='object'||Array.isArray(attributes))throw new Error('invalid XML attributes');Object.keys(attributes).forEach(function(attribute){if(!toolXmlName(attribute))throw new Error('invalid XML attribute name');attrs+=' '+attribute+'="'+toolXmlEscape(attributes[attribute])+'"';});}else if(key==='#text'){content+=toolXmlEscape(value[key]);}else content+=toolJsonElement(key,value[key]);});
+  }else if(value!=null)content=toolXmlEscape(value);
+  return content?'<' + name + attrs + '>' + content + '</' + name + '>':'<' + name + attrs + '/>';
+}
+function toolJsonToXml(source){var data=JSON.parse(source);if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('expected JSON object');var keys=Object.keys(data),hasRoot=keys.length===1&&toolXmlName(keys[0]),rootName=hasRoot?keys[0]:'root',rootValue=hasRoot?data[rootName]:data;if(Array.isArray(rootValue))rootValue={item:rootValue};return'<?xml version="1.0" encoding="UTF-8"?>'+String.fromCharCode(10)+toolJsonElement(rootName,rootValue);}
+function toolWorkerSource(){
+  var lines=[
+    "'use strict';",
+    "var outputSize=0,outputLimit=16000;",
+    "function safeString(value){if(typeof value==='string')return value;try{return JSON.stringify(value,function(key,item){return typeof item==='bigint'?String(item)+'n':item;});}catch(error){try{return String(value);}catch(ignore){return '[unprintable]';}}}",
+    "function send(type,text){var value=String(text==null?'':text);if(outputSize>=outputLimit)return;var left=outputLimit-outputSize;if(value.length>left)value=value.slice(0,left)+' [output truncated]';outputSize+=value.length;self.postMessage({type:type,text:value});}",
+    "function log(level){var parts=Array.prototype.slice.call(arguments,1).map(safeString);send('log',parts.join(' '));}",
+    "['fetch','XMLHttpRequest','WebSocket','EventSource','importScripts','BroadcastChannel','indexedDB','caches','navigator','RTCPeerConnection','WebTransport','SharedWorker','Worker','MessageChannel'].forEach(function(name){try{Object.defineProperty(self,name,{value:undefined,writable:false,configurable:false});}catch(error){try{self[name]=undefined;}catch(ignore){}}});",
+    "self.console={log:function(){log.apply(null,['log'].concat(Array.prototype.slice.call(arguments)));},info:function(){log.apply(null,['info'].concat(Array.prototype.slice.call(arguments)));},warn:function(){log.apply(null,['warn'].concat(Array.prototype.slice.call(arguments)));},error:function(){log.apply(null,['error'].concat(Array.prototype.slice.call(arguments)));}};",
+    "self.onmessage=function(event){var code=String(event.data&&event.data.code||'');try{var runner=new Function('console','fetch','XMLHttpRequest','WebSocket','EventSource','importScripts','indexedDB','caches','BroadcastChannel','navigator','return (function(){'+String.fromCharCode(10)+code+String.fromCharCode(10)+'}).call(undefined);');var result=runner(self.console,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined);Promise.resolve(result).then(function(value){if(value!==undefined)send('result',safeString(value));self.postMessage({type:'done'});},function(error){send('error',error&&error.stack?error.stack:String(error));self.postMessage({type:'done'});});}catch(error){send('error',error&&error.stack?error.stack:String(error));self.postMessage({type:'done'});}};"
+  ];
+  return lines.join(String.fromCharCode(10));
+}
+function toolStopJavaScript(wasManual){if(TOOLS_WORKER_TIMEOUT){clearTimeout(TOOLS_WORKER_TIMEOUT);TOOLS_WORKER_TIMEOUT=null;}if(TOOLS_ACTIVE_WORKER){try{TOOLS_ACTIVE_WORKER.terminate();}catch(error){}TOOLS_ACTIVE_WORKER=null;}if(TOOLS_WORKER_URL){try{URL.revokeObjectURL(TOOLS_WORKER_URL);}catch(error){}TOOLS_WORKER_URL='';}if(wasManual)toolSetStatus('toolJsStatus','tools_status_stopped','');}
+function toolRunJavaScript(){
+  var source=toolValue('toolJsInput');if(!toolRequired(source,'toolJsStatus'))return;
+  if(!window.Worker||!window.Blob||!window.URL||!window.URL.createObjectURL){toolSetStatus('toolJsStatus','tools_status_error','error');return;}
+  toolStopJavaScript(false);toolSetOutput('toolJsOutput','');toolSetStatus('toolJsStatus','tools_status_ready','');
+  try{
+    var blob=new Blob([toolWorkerSource()],{type:'text/javascript'});TOOLS_WORKER_URL=URL.createObjectURL(blob);TOOLS_ACTIVE_WORKER=new Worker(TOOLS_WORKER_URL);var worker=TOOLS_ACTIVE_WORKER,output=toolById('toolJsOutput'),outputSize=0,hadError=false;
+    function append(text){if(!output)return;var value=String(text||''),room=16000-outputSize;if(room<=0)return;if(value.length>room)value=value.slice(0,room)+' [output truncated]';output.textContent+=(output.textContent?String.fromCharCode(10):'')+value;outputSize+=value.length;}
+    TOOLS_WORKER_TIMEOUT=setTimeout(function(){toolStopJavaScript(false);append(toolText('tools_status_timeout'));toolSetStatus('toolJsStatus','tools_status_timeout','error');},4000);
+    worker.onmessage=function(event){if(TOOLS_ACTIVE_WORKER!==worker)return;var data=event.data||{};if(data.type==='log'||data.type==='result'||data.type==='error')append(data.text);if(data.type==='error'){hadError=true;toolSetStatus('toolJsStatus','tools_status_invalid','error');}if(data.type==='done'){toolStopJavaScript(false);if(!hadError)toolSetStatus('toolJsStatus','tools_status_done','success');}};
+    worker.onerror=function(){if(TOOLS_ACTIVE_WORKER!==worker)return;toolStopJavaScript(false);append(toolText('tools_status_error'));toolSetStatus('toolJsStatus','tools_status_error','error');};worker.postMessage({code:source});
+  }catch(error){toolStopJavaScript(false);toolSetStatus('toolJsStatus','tools_status_error','error');}
+}
+function toolRenderPreview(){var html=toolValue('toolHtmlInput'),css=toolValue('toolCssInput'),frame=toolById('toolMarkupPreview');if(!frame)return;var policy="default-src 'none'; script-src 'none'; connect-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; font-src data:; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'",documentSource='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="'+policy+'"><style>html{color-scheme:light}body{font:16px/1.5 system-ui,sans-serif;margin:16px;padding:0;color:#111;background:#fff}img{max-width:100%;height:auto}'+css+'</style></head><body>'+html+'</body></html>';frame.srcdoc=documentSource;toolSetStatus('toolMarkupStatus','tools_status_preview','success');}
+function toolPasswordCopy(){return toolCopyElement('toolPasswordOutput','toolPasswordStatus');}
+function toolStatusForAction(action){if(action.indexOf('json-')===0&&action!=='json-csv'&&action!=='json-xml')return'toolJsonStatus';if(action.indexOf('markup-')===0||action.indexOf('html-')===0||action.indexOf('css-')===0)return'toolMarkupStatus';if(action.indexOf('js-')===0)return'toolJsStatus';if(action.indexOf('base64-')===0||action.indexOf('url-')===0||action.indexOf('encoding-')===0)return'toolEncodeStatus';if(action.indexOf('password-')===0)return'toolPasswordStatus';if(action.indexOf('hash-')===0)return'toolHashStatus';if(action.indexOf('color-')===0||action.indexOf('gradient-')===0)return'toolDesignStatus';if(action.indexOf('text-')===0)return'toolTextStatus';if(action==='csv-json'||action==='json-csv'||action==='xml-json'||action==='json-xml'||action==='data-copy')return'toolDataStatus';return'toolMarkupStatus';}
+function toolHandleAction(action){
+  var statusId=toolStatusForAction(action),input='',parsed='',output='';
+  try{
+    if(action==='json-format'||action==='json-minify'||action==='json-validate'){input=toolValue('toolJsonInput');if(!toolRequired(input,statusId))return;parsed=JSON.parse(input);output=JSON.stringify(parsed,null,action==='json-minify'?0:2);toolSetOutput('toolJsonOutput',output);toolSetStatus(statusId,action==='json-validate'?'tools_status_valid':'tools_status_done','success');return;}
+    if(action==='json-copy')return toolCopyElement('toolJsonOutput',statusId);
+    if(action==='markup-preview'){toolRenderPreview();return;}
+    if(action==='html-minify'||action==='css-minify'){input=toolValue(action==='html-minify'?'toolHtmlInput':'toolCssInput');if(!toolRequired(input,statusId))return;output=action==='html-minify'?toolMinifyHtml(input):toolMinifyCss(input);toolSetOutput(action==='html-minify'?'toolHtmlMinified':'toolCssMinified',output);toolSetStatus(statusId,'tools_status_done','success');return;}
+    if(action==='html-copy')return toolCopyElement('toolHtmlMinified',statusId);
+    if(action==='css-copy')return toolCopyElement('toolCssMinified',statusId);
+    if(action==='js-format'){input=toolValue('toolJsInput');if(!toolRequired(input,statusId))return;var jsInput=toolById('toolJsInput');if(jsInput)jsInput.value=toolFormatJavaScript(input);toolSetStatus(statusId,'tools_status_done','success');return;}
+    if(action==='js-run'){toolRunJavaScript();return;}
+    if(action==='js-stop'){toolStopJavaScript(true);return;}
+    if(action==='encoding-copy')return toolCopyElement('toolEncodeOutput',statusId);
+    if(action.indexOf('base64-')===0||action.indexOf('url-')===0){input=toolValue('toolEncodeInput');if(!toolRequired(input,statusId))return;if(action==='base64-encode'){var encodedBytes=new TextEncoder().encode(input),binary='';for(var b=0;b<encodedBytes.length;b+=32768)binary+=String.fromCharCode.apply(null,encodedBytes.subarray(b,Math.min(b+32768,encodedBytes.length)));output=btoa(binary);}else if(action==='base64-decode'){var normalized=input.replace(/[ \t\r\n\f]/g,'').replace(/-/g,'+').replace(/_/g,'/');if(!/^[A-Za-z0-9+/]*={0,2}$/.test(normalized)||normalized.length%4===1)throw new Error('invalid base64');normalized+='='.repeat((4-normalized.length%4)%4);var raw=atob(normalized),decodedBytes=new Uint8Array(raw.length);for(var d=0;d<raw.length;d++)decodedBytes[d]=raw.charCodeAt(d);output=new TextDecoder('utf-8',{fatal:true}).decode(decodedBytes);}else if(action==='url-encode')output=encodeURIComponent(input);else output=decodeURIComponent(input.replace(/\+/g,' '));toolSetOutput('toolEncodeOutput',output);toolSetStatus(statusId,'tools_status_done','success');return;}
+    if(action==='password-generate'){toolMakePassword();return;}
+    if(action==='hash-copy')return toolCopyElement('toolHashOutput',statusId);
+    if(action==='password-copy')return toolPasswordCopy();
+    if(action==='hash-generate'){input=toolValue('toolHashInput');if(!window.crypto||!crypto.subtle||typeof TextEncoder==='undefined'){toolSetStatus(statusId,'tools_status_no_crypto','error');return;}var algorithm=toolValue('toolHashAlgorithm')||'SHA-256';crypto.subtle.digest(algorithm,new TextEncoder().encode(input)).then(function(digest){var hex=Array.from(new Uint8Array(digest)).map(function(byte){return byte.toString(16).padStart(2,'0');}).join('');toolSetOutput('toolHashOutput',hex);toolSetStatus(statusId,'tools_status_hash','success');}).catch(function(){toolSetStatus(statusId,'tools_status_error','error');});return;}
+    if(action==='color-copy')return toolCopyValue(toolValue('toolColorPicker'),'toolDesignStatus');
+    if(action==='gradient-copy')return toolCopyElement('toolGradientOutput','toolDesignStatus');
+    if(action==='text-transform'){input=toolValue('toolTextInput');if(!toolRequired(input,statusId))return;toolSetOutput('toolTextOutput',toolFormatText(toolValue('toolTextTransform'),input));toolSetStatus(statusId,'tools_status_done','success');return;}
+    if(action==='text-copy')return toolCopyElement('toolTextOutput',statusId);
+    if(action==='csv-json'){input=toolValue('toolDataInput');if(!toolRequired(input,statusId))return;output=JSON.stringify(toolCsvParse(input),null,2);}
+    else if(action==='json-csv'){input=toolValue('toolDataInput');if(!toolRequired(input,statusId))return;output=toolJsonToCsv(input);}
+    else if(action==='xml-json'){input=toolValue('toolDataInput');if(!toolRequired(input,statusId))return;output=toolXmlToJson(input);}
+    else if(action==='json-xml'){input=toolValue('toolDataInput');if(!toolRequired(input,statusId))return;output=toolJsonToXml(input);}
+    else if(action==='data-copy')return toolCopyElement('toolDataOutput',statusId);
+    else return;
+    toolSetOutput('toolDataOutput',output);toolSetStatus(statusId,'tools_status_done','success');
+  }catch(error){var key='tools_status_invalid';if(action==='csv-json'||action==='json-csv')key='tools_status_bad_csv';else if(action==='xml-json')key='tools_status_bad_xml';else if(action==='json-xml')key='tools_status_bad_json';toolSetStatus(statusId,key,'error');}
+}
+function toolApplyFilters(){var root=toolById('developerToolsPage');if(!root)return;var search=toolValue('toolsSearch').trim().toLocaleLowerCase(),category=root.getAttribute('data-active-filter')||'all',visible=0;root.querySelectorAll('[data-tool-card]').forEach(function(card){var categories=card.getAttribute('data-tool-category')||'',keywords=(card.getAttribute('data-tool-search')||'')+' '+(card.textContent||'');var matchesCategory=category==='all'||categories.split(/\s+/).indexOf(category)!==-1;var matchesSearch=!search||keywords.toLocaleLowerCase().indexOf(search)!==-1;var show=matchesCategory&&matchesSearch;card.hidden=!show;if(show)visible++;});var empty=toolById('toolsNoResults');if(empty)empty.hidden=visible!==0;}
+function initDeveloperTools(){
+  var root=toolById('developerToolsPage');if(!root||root.getAttribute('data-tools-ready')==='true')return;root.setAttribute('data-tools-ready','true');
+  root.setAttribute('data-active-filter','all');root.addEventListener('click',function(event){var filter=event.target.closest('[data-tools-filter]');if(filter&&root.contains(filter)){root.setAttribute('data-active-filter',filter.getAttribute('data-tools-filter')||'all');root.querySelectorAll('[data-tools-filter]').forEach(function(button){var active=button===filter;button.classList.toggle('active',active);button.setAttribute('aria-pressed',active?'true':'false');});toolApplyFilters();return;}var button=event.target.closest('[data-tool-action]');if(button&&root.contains(button)){event.preventDefault();toolHandleAction(button.getAttribute('data-tool-action')||'');}});
+  var search=toolById('toolsSearch');if(search)search.addEventListener('input',toolApplyFilters);var text=toolById('toolTextInput');if(text)text.addEventListener('input',toolUpdateTextCounts);var color=toolById('toolColorPicker');if(color)color.addEventListener('input',toolUpdateColor);['toolGradientStart','toolGradientEnd','toolGradientAngle'].forEach(function(id){var field=toolById(id);if(field)field.addEventListener('input',toolUpdateGradient);});
+  toolUpdateTextCounts();toolUpdateColor();toolUpdateGradient();['toolJsonStatus','toolMarkupStatus','toolJsStatus','toolEncodeStatus','toolPasswordStatus','toolHashStatus','toolDesignStatus','toolDataStatus'].forEach(function(id){toolSetStatus(id,'tools_status_ready','');});toolApplyFilters();translateToolsPage();
+}
 function storageGet(key){try{return localStorage.getItem(key);}catch(e){return null;}}
 function storageSet(key,value){try{localStorage.setItem(key,value);}catch(e){}}
 function esc(value){return String(value == null ? '' : value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -2706,6 +3110,7 @@ function applyLang(lang){
   document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){if(isAuthoredContentElement(el))return;el.setAttribute('placeholder',msg(el.getAttribute('data-i18n-placeholder')));});
   document.querySelectorAll('[data-i18n-aria]').forEach(function(el){if(isAuthoredContentElement(el))return;el.setAttribute('aria-label',msg(el.getAttribute('data-i18n-aria')));});
   document.querySelectorAll('[data-i18n-title]').forEach(function(el){if(isAuthoredContentElement(el))return;el.setAttribute('title',msg(el.getAttribute('data-i18n-title')));});
+  translateToolsPage();
   /* --- Post Translation Removed (Google Translate deleted from theme per user request) --- */
   try{
     /* Hub I18N only: post titles stay in original language (AR source). Use native browser translate or Hub translation if needed. */
@@ -3364,7 +3769,7 @@ function feedCardMarkup(item,isLcp){
   return '<article class="article-card"><a class="post-media" href="'+esc(safeUrl(item.link))+'" tabindex="-1">'+image+badge+'</a><div class="post-content"><div class="post-meta"><span class="author"><img alt="" decoding="async" height="22" loading="lazy" src="https://avatars.githubusercontent.com/u/245860205?v=4&amp;s=48" width="22"/> werlist99</span><span><i class="fas fa-clock"></i> <time datetime="'+esc(item.published)+'">'+esc(formatDate(item.published))+'</time></span>'+label+'</div><h2 class="post-title"><a href="'+esc(safeUrl(item.link))+'">'+esc(item.title)+'</a></h2><p class="post-excerpt">'+esc(item.summary)+'</p><a class="read-more" href="'+esc(safeUrl(item.link))+'"><span>'+esc(msg('read_more'))+'</span> <i class="fas fa-arrow-left"></i></a></div></article>';
 }
 function appendFeedEntries(box,entries){if(!box)return 0;var seen={},firstCard=!box.querySelector('.article-card');box.querySelectorAll('.article-card').forEach(function(card){var link=card.querySelector('.post-title a')||card.querySelector('.post-media');if(link)seen[normalizedPostPath(link.href)]=true;});var html='',added=0;entries.forEach(function(entry){var item=feedEntry(entry),path=normalizedPostPath(item.link);if(!item.link||seen[path])return;seen[path]=true;html+=feedCardMarkup(item,firstCard&&added===0);added++;});if(html)box.insertAdjacentHTML('beforeend',html);applyAuthoredContentDirection(box);observeMotion(box);return added;}
-function setupSpecialPages(){var path=location.pathname.replace(/\/$/,'').toLowerCase();if(path!=='/p/projects.html')return;var hasPortfolio=!!document.getElementById('repos-grid');var wrapper=document.getElementById('projectPageContent');var main=document.querySelector('.main-section');document.documentElement.classList.toggle('has-portfolio',hasPortfolio);if(hasPortfolio){if(main)main.hidden=false;if(wrapper)wrapper.hidden=false;return;}if(wrapper)wrapper.hidden=false;if(main)main.hidden=true;}
+function setupSpecialPages(){var path=location.pathname.toLowerCase();if(path.length>1&&path.charAt(path.length-1)==='/')path=path.slice(0,-1);var main=document.querySelector('.main-section');if(path==='/p/developer-tools.html'){document.documentElement.classList.add('tools-page');var project=document.getElementById('projectPageContent'),tools=document.getElementById('developerToolsPage');if(project)project.hidden=true;if(main)main.hidden=true;if(tools){tools.hidden=false;initDeveloperTools();}return;}if(path!=='/p/projects.html')return;var hasPortfolio=!!document.getElementById('repos-grid');var wrapper=document.getElementById('projectPageContent');document.documentElement.classList.toggle('has-portfolio',hasPortfolio);if(hasPortfolio){if(main)main.hidden=false;if(wrapper)wrapper.hidden=false;return;}if(wrapper)wrapper.hidden=false;if(main)main.hidden=true;}
 function showPageFallbackError(box){
   if(!box||box.getAttribute('data-feed-state')!=='failed')return;
   var existing=box.querySelector('.page-feed-fallback-error');if(existing)return;
@@ -3565,20 +3970,17 @@ document.addEventListener('DOMContentLoaded',function(){
   if(window.__werlistThemeInitialized)return;
   window.__werlistThemeInitialized=true;
   loadSavedPosts();bindControls();applyTheme(storageGet('theme')||document.documentElement.getAttribute('data-theme')||'dark',false);restoreFont();applyLang(storageGet('lang')||'ar');
-  var year=document.getElementById('currentYear');if(year)year.textContent=new Date().getFullYear();setActiveNav();setupSpecialPages();
+  var year=document.getElementById('currentYear');if(year)year.textContent=new Date().getFullYear();setActiveNav();setupSpecialPages();var isToolsPage=document.documentElement.classList.contains('tools-page');
   /* Device preview icon reflects current template (mobile vs desktop) */
   (function(){var icon=document.getElementById('deviceIcon'),btn=document.getElementById('deviceToggle');if(!icon||!btn)return;var mobile=/[?&]m=1/.test(location.search);icon.className=mobile?'fas fa-mobile-screen':'fas fa-desktop';btn.setAttribute('title',mobile?'Preview desktop layout':'Preview mobile layout');})();
-  /* Start GitHub now so background-tab idle throttling cannot strand the Projects page. */
-  loadGitHub();
-  /* Defer secondary feed requests until the browser is idle. */
+  /* Keep tool inputs local: do not load GitHub or Blogger feed fallbacks on the tools page. */
   var idle=window.requestIdleCallback||function(cb){return setTimeout(cb,200);};
-  idle(function(){loadHomePosts();loadArchiveFallback();loadStaticPageFallback();},{timeout:2500});
-  initLoadMore();
+  if(!isToolsPage){loadGitHub();idle(function(){loadHomePosts();loadArchiveFallback();loadStaticPageFallback();},{timeout:2500});initLoadMore();}
   initReveal();initHeroTilt();initRipple();
   if(document.getElementById('postBody')){buildTOC();addCopyButtons();setReadTime();}
   initPostEngagement();
-  loadSinglePostFallback();
-  idle(function(){
+  if(!isToolsPage)loadSinglePostFallback();
+  if(!isToolsPage)idle(function(){
     loadFeed('/feeds/posts/default?alt=json-in-script&max-results=5&callback=showRecent',function(){var box=document.getElementById('recentPosts');if(box){box.setAttribute('aria-busy','false');box.innerHTML='<p class="section-subtitle">'+esc(msg('load_error'))+'</p>';}});
     var labels=document.getElementById('postLabels');if(labels){var label=labels.textContent.split('|')[0].trim();if(label)loadFeed('/feeds/posts/default/-/'+encodeURIComponent(label)+'?alt=json-in-script&max-results=8&callback=showRelated',function(){var box=document.getElementById('relatedPosts');if(box){box.setAttribute('aria-busy','false');box.innerHTML='<p class="section-subtitle">'+esc(msg('load_error'))+'</p>';}});else{var section=document.getElementById('relatedSection');if(section)section.hidden=true;}}
   },{timeout:3000});
