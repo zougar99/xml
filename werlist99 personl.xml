@@ -68,6 +68,10 @@
   <meta content='مدونة werlist99 لشروحات Windows والحاسوب والبرمجة، وحلول عملية للمشاكل التقنية وأدوات ومشاريع مفتوحة المصدر.' name='description'/>
   <meta content='مدونة werlist99 لشروحات Windows والحاسوب والبرمجة، وحلول عملية للمشاكل التقنية وأدوات ومشاريع مفتوحة المصدر.' property='og:description'/>
   <meta content='مدونة werlist99 لشروحات Windows والحاسوب والبرمجة، وحلول عملية للمشاكل التقنية وأدوات ومشاريع مفتوحة المصدر.' name='twitter:description'/>
+<b:else/>
+  <meta expr:content='data:blog.pageName ? data:blog.pageName + &quot; — &quot; + data:blog.description : data:blog.description' name='description'/>
+  <meta expr:content='data:blog.pageName ? data:blog.pageName + &quot; — &quot; + data:blog.description : data:blog.description' property='og:description'/>
+  <meta expr:content='data:blog.pageName ? data:blog.pageName + &quot; — &quot; + data:blog.description : data:blog.description' name='twitter:description'/>
 </b:if>
 
 <b:if cond='data:view.isError or data:view.search.query'>
@@ -1583,7 +1587,7 @@ body.sidenav-open{overflow:hidden}
             </div>
           </div>
           <b:if cond='data:post.featuredImage'>
-            <img class='single-cover' decoding='async' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 1200, &quot;16:9&quot;)' fetchpriority='high' height='675' itemprop='image' loading='eager' width='1200'/>
+            <img class='single-cover' decoding='async' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 1200, &quot;16:9&quot;)' expr:srcset='resizeImage(data:post.featuredImage, 480, &quot;16:9&quot;) + &quot; 480w, &quot; + resizeImage(data:post.featuredImage, 800, &quot;16:9&quot;) + &quot; 800w, &quot; + resizeImage(data:post.featuredImage, 1200, &quot;16:9&quot;) + &quot; 1200w&quot;' fetchpriority='high' height='675' itemprop='image' loading='eager' sizes='(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1200px' width='1200'/>
           </b:if>
           <div class='single-content'>
             <div class='post-tools'>
@@ -2741,6 +2745,10 @@ function loadGitHub(){
       /* Update ghStats elements hidden check */
       return statsData;
     }
+    /* Bind legacy filters before a cache-hit return; avoid duplicate listeners if initialization repeats. */
+    if(legacySearch&&!legacySearch.__werlistLegacySearchBound){legacySearch.addEventListener('input',function(){applyLegacyFilters(legacySearch.value);});legacySearch.__werlistLegacySearchBound=true;}
+    var lf=document.getElementById('repo-lang-filter'); if(lf&&!lf.__werlistLegacyLangBound){lf.addEventListener('change',function(){applyLegacyFilters(legacySearch?legacySearch.value:'');});lf.__werlistLegacyLangBound=true;}
+    var ss=document.getElementById('repo-sort'); if(ss&&!ss.__werlistLegacySortBound){ss.addEventListener('change',function(){applyLegacyFilters(legacySearch?legacySearch.value:'');});ss.__werlistLegacySortBound=true;}
     if(cachedRepos){
       allRepos=cachedRepos;
       renderPortfolio(cachedRepos);
@@ -2765,11 +2773,8 @@ function loadGitHub(){
       var stale=ghCacheGet(repoKey,true); if(stale){allRepos=stale;renderPortfolio(stale);populateLegacyLang();applyLegacyFilters('');_applyStatsFromReposAndUser(stale,null);}
       else legacyBox.innerHTML='<div class="empty-state" role="alert"><i class="fas fa-cloud-arrow-down"></i><p>'+esc(msg('gh_error'))+'</p><p style="margin-top:10px"><a class="btn btn-primary" href="https://github.com/'+esc(GH_USER)+'" target="_blank" rel="noopener noreferrer">'+esc(msg('view_github'))+'</a> <button class="btn btn-ghost" type="button" onclick="location.reload()">'+esc(msg('retry'))+'</button></p></div>';
     });
-    /* Bind legacy search input if present */
+    /* Translate controls after setting up listeners; cached and fresh paths share the same bindings. */
     translateLegacyControls();
-    if(legacySearch){legacySearch.addEventListener('input',function(){applyLegacyFilters(legacySearch.value);});}
-    var lf=document.getElementById('repo-lang-filter'); if(lf) lf.addEventListener('change',function(){applyLegacyFilters(legacySearch?legacySearch.value:'');});
-    var ss=document.getElementById('repo-sort'); if(ss) ss.addEventListener('change',function(){applyLegacyFilters(legacySearch?legacySearch.value:'');});
     return;
   }
   if(!document.getElementById('ghProjects')||(projectWrapper&&projectWrapper.hidden))return;var repoKey2='gh:v7:repos:'+GH_USER,statsKey='gh:v7:stats:'+GH_USER;var cachedRepos=ghCacheGet(repoKey2),cachedStats=ghCacheGet(statsKey);
@@ -2850,9 +2855,18 @@ function showSinglePostFallback(json){
     return;
   }
   if(!entry)return;var item=feedEntry(entry),body=new DOMParser().parseFromString(entry.content&&entry.content.$t?entry.content.$t:'','text/html');body.querySelectorAll('script,style,meta,link').forEach(function(node){node.remove();});
-  if(!body.body.innerHTML.trim())return;var title=document.getElementById('postFeedFallbackTitle'),crumb=document.getElementById('postFeedFallbackCrumb'),excerpt=document.getElementById('postFeedFallbackExcerpt'),time=document.getElementById('postFeedFallbackDate'),content=document.getElementById('postFeedFallbackBody');
+  if(!body.body.innerHTML.trim())return;
+  if(primary){
+    primary.innerHTML=body.body.innerHTML;
+    primary.setAttribute('aria-busy','false');
+    if(typeof buildTOC==='function')buildTOC();
+    if(typeof addCopyButtons==='function')addCopyButtons();
+    if(typeof setReadTime==='function')setReadTime();
+    return;
+  }
+  var title=document.getElementById('postFeedFallbackTitle'),crumb=document.getElementById('postFeedFallbackCrumb'),excerpt=document.getElementById('postFeedFallbackExcerpt'),time=document.getElementById('postFeedFallbackDate'),content=document.getElementById('postFeedFallbackBody');
   if(title)title.textContent=item.title;if(crumb)crumb.textContent=item.title;if(excerpt)excerpt.textContent=item.summary;if(time){time.setAttribute('datetime',item.published);time.textContent=formatDate(item.published);}if(content)content.innerHTML=body.body.innerHTML;
-  if(primary){var article=primary.closest('article.post-single');if(article)article.hidden=true;}box.hidden=false;box.setAttribute('aria-busy','false');observeMotion(box);
+  box.hidden=false;box.setAttribute('aria-busy','false');observeMotion(box);
 }
 function loadSinglePostFallback(){
   var box=document.getElementById('postFeedFallback');if(!box)return;var primary=document.getElementById('postBody');
