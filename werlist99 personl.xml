@@ -5,17 +5,26 @@
 (function(){
   document.documentElement.className += ' js';
   if (location.pathname.replace(/\/$/,'').toLowerCase() === '/p/projects.html') document.documentElement.classList.add('projects-page');
+  var uiLang = 'ar';
   try {
     var lang = localStorage.getItem('lang');
-    if (lang === 'en' || lang === 'fr') { document.documentElement.lang = lang; document.documentElement.dir = 'ltr'; }
+    if (lang === 'en' || lang === 'fr') uiLang = lang;
+  } catch (e) {}
+  document.documentElement.lang = uiLang;
+  document.documentElement.dir = uiLang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.setAttribute('data-ui-lang', uiLang);
+  try {
     var theme = localStorage.getItem('theme');
     document.documentElement.setAttribute('data-theme', theme === 'Light' || theme === 'light' ? 'light' : (theme ? 'dark' : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')));
-  } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
 })();
 ]]></script>
 <meta content='width=device-width, initial-scale=1, viewport-fit=cover' name='viewport'/>
 <meta content='text/html; charset=UTF-8' http-equiv='Content-Type'/>
 <meta content='#6366f1' name='theme-color'/>
+<!-- Privacy boundary: Google Fonts, Font Awesome from cdnjs, GitHub-hosted avatars, and author-supplied post media can make external presentation/media requests without a cookie choice. The public GitHub API is requested by the Projects UI; the optional Disqus snippet remains an inert placeholder. GA4 and the theme's AdSense loader below run only after an explicit accepted consent record. Blogger-managed ad widgets, same-site feeds, and native comments/widgets can make platform-managed requests that this theme cannot gate reliably. -->
 <link href='https://fonts.googleapis.com' rel='preconnect'/>
 <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
 <script type='text/javascript'>//<![CDATA[
@@ -69,9 +78,15 @@
   <meta content='مدونة werlist99 لشروحات Windows والحاسوب والبرمجة، وحلول عملية للمشاكل التقنية وأدوات ومشاريع مفتوحة المصدر.' property='og:description'/>
   <meta content='مدونة werlist99 لشروحات Windows والحاسوب والبرمجة، وحلول عملية للمشاكل التقنية وأدوات ومشاريع مفتوحة المصدر.' name='twitter:description'/>
 <b:else/>
-  <meta expr:content='data:blog.pageName ? data:blog.pageName + &quot; — &quot; + data:blog.description : data:blog.description' name='description'/>
-  <meta expr:content='data:blog.pageName ? data:blog.pageName + &quot; — &quot; + data:blog.description : data:blog.description' property='og:description'/>
-  <meta expr:content='data:blog.pageName ? data:blog.pageName + &quot; — &quot; + data:blog.description : data:blog.description' name='twitter:description'/>
+  <b:if cond='data:blog.description'>
+    <meta expr:content='data:blog.pageName ? data:blog.pageName + &quot; — &quot; + data:blog.description : data:blog.description' name='description'/>
+    <meta expr:content='data:blog.pageName ? data:blog.pageName + &quot; — &quot; + data:blog.description : data:blog.description' property='og:description'/>
+    <meta expr:content='data:blog.pageName ? data:blog.pageName + &quot; — &quot; + data:blog.description : data:blog.description' name='twitter:description'/>
+  <b:else/>
+    <meta expr:content='data:blog.pageName ? data:blog.pageName + &quot; — مدونة werlist99 لشروحات Windows والبرمجة والتقنية&quot; : &quot;مدونة werlist99 لشروحات Windows والبرمجة والتقنية&quot;' name='description'/>
+    <meta expr:content='data:blog.pageName ? data:blog.pageName + &quot; — مدونة werlist99 لشروحات Windows والبرمجة والتقنية&quot; : &quot;مدونة werlist99 لشروحات Windows والبرمجة والتقنية&quot;' property='og:description'/>
+    <meta expr:content='data:blog.pageName ? data:blog.pageName + &quot; — مدونة werlist99 لشروحات Windows والبرمجة والتقنية&quot; : &quot;مدونة werlist99 لشروحات Windows والبرمجة والتقنية&quot;' name='twitter:description'/>
+  </b:if>
 </b:if>
 
 <b:if cond='data:view.isError or data:view.search.query'>
@@ -1231,6 +1246,20 @@ body.sidenav-open{overflow:hidden}
         <div class='links-grid' id='linkGrid'/>
       </section>
       </div>
+      <b:if cond='data:blog.url contains &quot;/p/projects.html&quot;'>
+        <noscript>
+          <section class='hub-section project-nojs-fallback'>
+            <div class='section-heading'>
+              <h1 class='section-title'>مشاريع werlist99 على GitHub</h1>
+              <p class='section-subtitle'>JavaScript is needed for live search and filters. You can still browse all repositories or open the WeRList99 template directly on GitHub. / JavaScript ضروري للبحث والتصفية المباشرين؛ تقدر تستعرض المستودعات أو تفتح قالب WeRList99 مباشرة على GitHub. / JavaScript est nécessaire pour la recherche et les filtres; consultez les dépôts ou le modèle WeRList99 directement sur GitHub.</p>
+            </div>
+            <p class='project-fallback-links'>
+              <a class='btn btn-primary' href='https://github.com/zougar99?tab=repositories' rel='noopener noreferrer' target='_blank'>Browse all repositories / استعراض كل المستودعات / Tous les dépôts</a>
+              <a class='btn btn-ghost' href='https://github.com/zougar99/xml' rel='noopener noreferrer' target='_blank'>WeRList99 Blogger template</a>
+            </p>
+          </section>
+        </noscript>
+      </b:if>
     </b:if>
 
     <b:section class='layout-ad-slot' id='adContentTop' maxwidgets='3' name='Ad - top of content' showaddelement='yes'/>
@@ -1406,6 +1435,7 @@ body.sidenav-open{overflow:hidden}
     </b:loop>
   </div>
 </b:includable>
+        <!-- Native Blogger comments remain enabled through the platform picker; any requests inside that widget are platform-managed and cannot be reliably controlled by this theme's analytics/ad consent gate. -->
         <b:includable id='commentPicker' var='post'>
       <b:include data='post' name='threadedComments'/>
     </b:includable>
@@ -1542,15 +1572,15 @@ body.sidenav-open{overflow:hidden}
             <nav aria-label='مسار التنقل' class='breadcrumb' data-i18n-aria='breadcrumb'>
               <a expr:href='data:blog.homepageUrl'><i class='fas fa-house'/> <span data-i18n='nav_home'>الرئيسية</span></a>
               <span class='sep'>&#8250;</span>
-              <span><data:post.title/></span>
+              <span class='authored-title' dir='auto' lang=''><data:post.title/></span>
             </nav>
             <div class='post-meta'>
               <b:if cond='data:post.labels'>
                 <span class='category'><i class='fas fa-tag'/><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><data:label.name/></a></b:loop></span>
               </b:if>
             </div>
-            <h1 class='post-title' itemprop='headline'><data:post.title/></h1>
-            <p class='single-excerpt'><b:if cond='data:blog.metaDescription'><data:blog.metaDescription/><b:else/><data:post.snippets.short/></b:if></p>
+            <h1 class='post-title' dir='auto' lang='' itemprop='headline'><data:post.title/></h1>
+            <p class='single-excerpt' dir='auto' lang=''><b:if cond='data:blog.metaDescription'><data:blog.metaDescription/><b:else/><data:post.snippets.short/></b:if></p>
             <div class='post-meta single-meta'>
               <span itemprop='author' itemscope='itemscope' itemtype='https://schema.org/Person'><meta expr:content='data:post.author.name' itemprop='name'/><img alt='' class='author-avatar' decoding='async' height='25' src='https://avatars.githubusercontent.com/u/245860205?v=4&amp;s=48' width='25'/> <data:post.author.name/></span>
               <span><i class='fas fa-calendar-alt'/> <time expr:datetime='data:post.date.iso8601' itemprop='datePublished'><data:post.date/></time></span>
@@ -1606,7 +1636,7 @@ body.sidenav-open{overflow:hidden}
               <summary><i class='fas fa-list-ul'/> <span data-i18n='toc'>فهرس المقال</span></summary>
               <nav aria-label='فهرس المقال' class='toc-list' data-i18n-aria='toc' id='tocList'/>
             </details>
-            <div class='post-body' id='postBody' itemprop='articleBody'><data:post.body/></div>
+            <div class='post-body' dir='auto' id='postBody' itemprop='articleBody' lang=''><data:post.body/></div>
             <span hidden='hidden' id='postLabels'><b:loop values='data:post.labels' var='label'><data:label.name/>|</b:loop></span>
             <section class='author-box'>
               <img alt='werlist99' decoding='async' height='64' loading='lazy' src='https://avatars.githubusercontent.com/u/245860205?v=4&amp;s=96' width='64'/>
@@ -1623,8 +1653,8 @@ body.sidenav-open{overflow:hidden}
         </article>
       <b:elseif cond='data:view.isPage'/>
         <article class='article-card post-single'>
-          <header class='single-header'><h1 class='post-title'><data:post.title/></h1></header>
-          <div class='single-content'><div class='post-body' id='postBody'><data:post.body/></div></div>
+          <header class='single-header'><h1 class='post-title' dir='auto' lang=''><data:post.title/></h1></header>
+          <div class='single-content'><div class='post-body' dir='auto' id='postBody' lang=''><data:post.body/></div></div>
         </article>
       <b:else/>
         <article class='article-card'>
@@ -1659,8 +1689,8 @@ body.sidenav-open{overflow:hidden}
               </b:if>
               <a expr:href='data:post.url + &quot;#comments&quot;'><i aria-hidden='true' class='fas fa-comment'/><span class='sr-only' data-i18n='comments'>التعليقات</span> <data:post.numberOfComments/></a>
             </div>
-            <h2 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
-            <p class='post-excerpt'><data:post.snippets.short/></p>
+            <h2 class='post-title' dir='auto' lang=''><a expr:href='data:post.url'><data:post.title/></a></h2>
+            <p class='post-excerpt' dir='auto' lang=''><data:post.snippets.short/></p>
             <a class='read-more' expr:href='data:post.url'><span data-i18n='read_more'>اقرأ المزيد</span> <i class='fas fa-arrow-left'/></a>
           </div>
         </article>
@@ -1668,7 +1698,7 @@ body.sidenav-open{overflow:hidden}
     </b:includable>
         <b:includable id='postBody' var='post'>
   <!-- If metaDescription is empty, use the post body as the schema.org description too, for G+/FB snippeting. -->
-  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
+  <div class='post-body entry-content float-container' dir='auto' lang='' expr:id='&quot;post-body-&quot; + data:post.id'>
     <data:post.body/>
   </div>
 </b:includable>
@@ -1735,7 +1765,7 @@ body.sidenav-open{overflow:hidden}
         <b:includable id='postTitle' var='post'>
   <a expr:name='data:post.id'/>
   <b:if cond='data:post.title != &quot;&quot;'>
-    <h3 class='post-title entry-title'>
+    <h3 class='post-title entry-title' dir='auto' lang=''>
       <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
         <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
       <b:else/>
@@ -1861,18 +1891,18 @@ body.sidenav-open{overflow:hidden}
     <b:if cond='data:view.isPost'>
       <article class='article-card post-single' expr:data-post-id='data:view.postId' hidden='hidden' id='postFeedFallback'>
         <header class='single-header'>
-          <nav aria-label='مسار التنقل' class='breadcrumb' data-i18n-aria='breadcrumb'><a href='/'><i class='fas fa-house'/> <span data-i18n='nav_home'>الرئيسية</span></a><span class='sep'>&#8250;</span><span id='postFeedFallbackCrumb'/></nav>
-          <h1 class='post-title' id='postFeedFallbackTitle'/>
-          <p class='single-excerpt' id='postFeedFallbackExcerpt'/>
+          <nav aria-label='مسار التنقل' class='breadcrumb' data-i18n-aria='breadcrumb'><a href='/'><i class='fas fa-house'/> <span data-i18n='nav_home'>الرئيسية</span></a><span class='sep'>&#8250;</span><span class='authored-title' dir='auto' id='postFeedFallbackCrumb' lang=''/></nav>
+          <h1 class='post-title' dir='auto' id='postFeedFallbackTitle' lang='' />
+          <p class='single-excerpt' dir='auto' id='postFeedFallbackExcerpt' lang='' />
           <div class='post-meta single-meta'><i class='fas fa-calendar-alt'/> <time id='postFeedFallbackDate'/></div>
         </header>
-        <div class='single-content'><div class='post-body' id='postFeedFallbackBody'/></div>
+        <div class='single-content'><div class='post-body' dir='auto' id='postFeedFallbackBody' lang='' /></div>
       </article>
     </b:if>
     <b:if cond='data:view.isPage'>
       <article class='article-card post-single' hidden='hidden' id='pageFeedFallback'>
-        <header class='single-header'><nav aria-label='مسار التنقل' class='breadcrumb' data-i18n-aria='breadcrumb'><a href='/'><i class='fas fa-house'/> <span data-i18n='nav_home'>الرئيسية</span></a><span class='sep'>&#8250;</span><span id='pageFeedFallbackCrumb'/></nav><h1 class='post-title' id='pageFeedFallbackTitle'/></header>
-        <div class='single-content'><div class='post-body' id='pageFeedFallbackBody'/></div>
+        <header class='single-header'><nav aria-label='مسار التنقل' class='breadcrumb' data-i18n-aria='breadcrumb'><a href='/'><i class='fas fa-house'/> <span data-i18n='nav_home'>الرئيسية</span></a><span class='sep'>&#8250;</span><span class='authored-title' dir='auto' id='pageFeedFallbackCrumb' lang=''/></nav><h1 class='post-title' dir='auto' id='pageFeedFallbackTitle' lang='' /></header>
+        <div class='single-content'><div class='post-body' dir='auto' id='pageFeedFallbackBody' lang='' /></div>
       </article>
     </b:if>
 
@@ -2369,7 +2399,7 @@ function loadSavedPosts(){try{var data=JSON.parse(localStorage.getItem('readingL
 function persistSavedPosts(){storageSet('readingList:v1',JSON.stringify(SAVED_POSTS));}
 function isCurrentPostSaved(){var url=location.href.split('#')[0];return SAVED_POSTS.some(function(item){return item.url===url;});}
 function updateSavedUI(){var count=document.getElementById('savedCount');if(count){count.textContent=String(SAVED_POSTS.length);count.hidden=!SAVED_POSTS.length;}var button=document.getElementById('savePost');if(button){var saved=isCurrentPostSaved();button.classList.toggle('saved-active',saved);button.setAttribute('aria-pressed',saved?'true':'false');var icon=button.querySelector('i');if(icon)icon.className='fas fa-bookmark';var label=document.getElementById('savePostLabel');if(label)label.textContent=msg(saved?'saved':'save');}var clear=document.getElementById('clearSaved');if(clear)clear.disabled=!SAVED_POSTS.length;}
-function renderSavedPosts(){var box=document.getElementById('savedPosts');if(!box)return;if(!SAVED_POSTS.length){box.innerHTML='<div class="empty-state"><i class="fas fa-bookmark"></i><p>'+esc(msg('reading_list_empty'))+'</p></div>';updateSavedUI();return;}var html='';SAVED_POSTS.forEach(function(item){var thumb=item.image?safeUrl(item.image):'';html+='<article class="saved-card">'+(thumb&&thumb!=='#'?'<img alt="" src="'+esc(thumb)+'"/>':'<span class="saved-card-placeholder"><i class="fas fa-newspaper"></i></span>')+'<div class="saved-card-content"><h3><a href="'+esc(safeUrl(item.url))+'">'+esc(item.title)+'</a></h3><time>'+esc(formatDate(item.date))+'</time></div><button aria-label="'+esc(msg('remove'))+'" class="saved-remove" data-saved-remove="'+esc(item.url)+'" type="button"><i class="fas fa-trash-can"></i></button></article>';});box.innerHTML=html;updateSavedUI();}
+function renderSavedPosts(){var box=document.getElementById('savedPosts');if(!box)return;if(!SAVED_POSTS.length){box.innerHTML='<div class="empty-state"><i class="fas fa-bookmark"></i><p>'+esc(msg('reading_list_empty'))+'</p></div>';updateSavedUI();return;}var html='';SAVED_POSTS.forEach(function(item){var thumb=item.image?safeUrl(item.image):'';html+='<article class="saved-card">'+(thumb&&thumb!=='#'?'<img alt="" src="'+esc(thumb)+'"/>':'<span class="saved-card-placeholder"><i class="fas fa-newspaper"></i></span>')+'<div class="saved-card-content"><h3 class="authored-title"><a href="'+esc(safeUrl(item.url))+'">'+esc(item.title)+'</a></h3><time>'+esc(formatDate(item.date))+'</time></div><button aria-label="'+esc(msg('remove'))+'" class="saved-remove" data-saved-remove="'+esc(item.url)+'" type="button"><i class="fas fa-trash-can"></i></button></article>';});box.innerHTML=html;updateSavedUI();}
 function toggleSavedPost(){var title=document.querySelector('.post-single h1');if(!title||!document.querySelector("article[itemtype='https://schema.org/BlogPosting']"))return;var url=location.href.split('#')[0],existing=SAVED_POSTS.findIndex(function(item){return item.url===url;});if(existing!==-1){SAVED_POSTS.splice(existing,1);notify(msg('removed_notice'));}else{var image=document.querySelector('.single-cover'),time=document.querySelector('.single-header time');SAVED_POSTS.unshift({title:title.textContent.trim(),url:url,image:image?image.src:'',date:time?time.getAttribute('datetime'):new Date().toISOString()});SAVED_POSTS=SAVED_POSTS.slice(0,20);notify(msg('saved_notice'));}persistSavedPosts();renderSavedPosts();}
 function closeSaved(){var overlay=document.getElementById('savedOverlay');if(!overlay||!overlay.classList.contains('open'))return;overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';var button=document.getElementById('savedToggle');if(button)button.setAttribute('aria-expanded','false');if(lastFocused&&lastFocused.focus)lastFocused.focus();}
 function openSaved(){closeSearch();var overlay=document.getElementById('savedOverlay');if(!overlay)return;lastFocused=document.activeElement;renderSavedPosts();overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';var button=document.getElementById('savedToggle');if(button)button.setAttribute('aria-expanded','true');setTimeout(function(){var close=document.getElementById('savedClose');if(close)close.focus();},40);}
@@ -2382,17 +2412,32 @@ function applyTheme(theme,save){
 }
 function closeMenu(){var links=document.getElementById('navLinks');var button=document.getElementById('menuToggle');if(links)links.classList.remove('active');if(button){button.setAttribute('aria-expanded','false');var icon=button.querySelector('i');if(icon)icon.className='fas fa-bars';}}
 function toggleMenu(){var links=document.getElementById('navLinks');var button=document.getElementById('menuToggle');if(!links||!button)return;var open=links.classList.toggle('active');button.setAttribute('aria-expanded',open?'true':'false');var icon=button.querySelector('i');if(icon)icon.className=open?'fas fa-xmark':'fas fa-bars';}
+function isAuthoredContentElement(element){return!!(element&&element.closest&&element.closest('.post-body,.post-title,.single-excerpt,.post-excerpt,.authored-title'));}
+function applyAuthoredContentDirection(root){
+  var scope=root||document;
+  var roots='.post-body,.post-title,.single-excerpt,.post-excerpt,.authored-title';
+  var blocks='.post-body p,.post-body h1,.post-body h2,.post-body h3,.post-body h4,.post-body h5,.post-body h6,.post-body li,.post-body blockquote,.post-body td,.post-body th,.post-body figcaption,.post-body dt,.post-body dd';
+  function mark(element,isRoot){
+    if(!element||!element.setAttribute||!element.hasAttribute)return;
+    if(isRoot&&!element.hasAttribute('lang'))element.setAttribute('lang','');
+    if(!element.hasAttribute('dir'))element.setAttribute('dir','auto');
+  }
+  if(scope.nodeType===1&&scope.matches){if(scope.matches(roots))mark(scope,true);if(scope.matches(blocks))mark(scope,false);}
+  if(!scope.querySelectorAll)return;
+  scope.querySelectorAll(roots).forEach(function(element){mark(element,true);});
+  scope.querySelectorAll(blocks).forEach(function(element){mark(element,false);});
+}
 function applyLang(lang){
-  CURRENT_LANG=lang==='fr'?'fr':(lang==='en'?'en':'ar');storageSet('lang',CURRENT_LANG);document.documentElement.lang=CURRENT_LANG;document.documentElement.dir=CURRENT_LANG==='ar'?'rtl':'ltr';
+  CURRENT_LANG=lang==='fr'?'fr':(lang==='en'?'en':'ar');storageSet('lang',CURRENT_LANG);document.documentElement.setAttribute('data-ui-lang',CURRENT_LANG);document.documentElement.lang=CURRENT_LANG;document.documentElement.dir=CURRENT_LANG==='ar'?'rtl':'ltr';applyAuthoredContentDirection();
   var label=document.getElementById('langLabel');if(label)label.textContent=CURRENT_LANG==='ar'?'EN':(CURRENT_LANG==='en'?'FR':'AR');
-  document.querySelectorAll('[data-i18n]').forEach(function(el){var key=el.getAttribute('data-i18n');if(I18N[CURRENT_LANG][key])el.textContent=I18N[CURRENT_LANG][key];});
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){el.setAttribute('placeholder',msg(el.getAttribute('data-i18n-placeholder')));});
-  document.querySelectorAll('[data-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',msg(el.getAttribute('data-i18n-aria')));});
-  document.querySelectorAll('[data-i18n-title]').forEach(function(el){el.setAttribute('title',msg(el.getAttribute('data-i18n-title')));});
+  document.querySelectorAll('[data-i18n]').forEach(function(el){if(isAuthoredContentElement(el))return;var key=el.getAttribute('data-i18n');if(I18N[CURRENT_LANG][key])el.textContent=I18N[CURRENT_LANG][key];});
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){if(isAuthoredContentElement(el))return;el.setAttribute('placeholder',msg(el.getAttribute('data-i18n-placeholder')));});
+  document.querySelectorAll('[data-i18n-aria]').forEach(function(el){if(isAuthoredContentElement(el))return;el.setAttribute('aria-label',msg(el.getAttribute('data-i18n-aria')));});
+  document.querySelectorAll('[data-i18n-title]').forEach(function(el){if(isAuthoredContentElement(el))return;el.setAttribute('title',msg(el.getAttribute('data-i18n-title')));});
   /* --- Post Translation Removed (Google Translate deleted from theme per user request) --- */
   try{
     /* Hub I18N only: post titles stay in original language (AR source). Use native browser translate or Hub translation if needed. */
-    document.querySelectorAll('[data-i18n]').forEach(function(el){var key=el.getAttribute('data-i18n');if(I18N[CURRENT_LANG][key])el.textContent=I18N[CURRENT_LANG][key];});
+    document.querySelectorAll('[data-i18n]').forEach(function(el){if(isAuthoredContentElement(el))return;var key=el.getAttribute('data-i18n');if(I18N[CURRENT_LANG][key])el.textContent=I18N[CURRENT_LANG][key];});
     if(label)label.textContent=CURRENT_LANG==='ar'?'EN':(CURRENT_LANG==='en'?'FR':'AR');
   }catch(e){}
   renderStats();if(GH_LOADED){populateLanguages();renderProjects();}if(document.getElementById('repos-grid')){translateLegacyControls();if(allRepos.length){var legacySearch=document.getElementById('repo-search');applyLegacyFilters(legacySearch?legacySearch.value:'');}}renderLinks();renderRecent();renderRelated();renderSavedPosts();setReadTime();updateCopyButtons();
@@ -2697,7 +2742,7 @@ function injectItemList(repos){if(!repos||!repos.length)return;var old=document.
 function showGitHubError(error){
   if(window.console&&window.console.error)window.console.error('GitHub projects failed to load',error||'');
   var box=document.getElementById('ghProjects');if(!box)return;box.setAttribute('aria-busy','false');
-  box.innerHTML='<div class="error-state"><i class="fas fa-cloud-arrow-down"></i><p>'+esc(msg('gh_error'))+'</p><button class="btn btn-primary" id="repoRetry" type="button"><i class="fas fa-rotate-right"></i>'+esc(msg('retry'))+'</button> <a class="btn btn-ghost" href="https://github.com/'+esc(GH_USER)+'" target="_blank" rel="noopener noreferrer">'+esc(msg('view_github'))+'</a></div>';
+  box.innerHTML='<div class="error-state"><i class="fas fa-cloud-arrow-down"></i><p>'+esc(msg('gh_error'))+'</p><button class="btn btn-primary" id="repoRetry" type="button"><i class="fas fa-rotate-right"></i>'+esc(msg('retry'))+'</button> <a class="btn btn-ghost" href="https://github.com/'+esc(GH_USER)+'?tab=repositories" target="_blank" rel="noopener noreferrer">'+esc(msg('view_github'))+'</a> <a class="btn btn-ghost" href="https://github.com/'+esc(GH_USER)+'/xml" target="_blank" rel="noopener noreferrer">WeRList99 XML</a></div>';
   on('repoRetry','click',loadGitHub);
 }
 function fetchJson(url){
@@ -2770,8 +2815,8 @@ function loadGitHub(){
       fetchJson('https://api.github.com/users/'+encodeURIComponent(GH_USER)).then(function(user){_applyStatsFromReposAndUser(repos,user);}).catch(function(){/* keep repos-only stats */});
     }).catch(function(error){
       if(window.console&&window.console.error)window.console.error('Legacy GitHub projects failed to load',error);
-      var stale=ghCacheGet(repoKey,true); if(stale){allRepos=stale;renderPortfolio(stale);populateLegacyLang();applyLegacyFilters('');_applyStatsFromReposAndUser(stale,null);}
-      else legacyBox.innerHTML='<div class="empty-state" role="alert"><i class="fas fa-cloud-arrow-down"></i><p>'+esc(msg('gh_error'))+'</p><p style="margin-top:10px"><a class="btn btn-primary" href="https://github.com/'+esc(GH_USER)+'" target="_blank" rel="noopener noreferrer">'+esc(msg('view_github'))+'</a> <button class="btn btn-ghost" type="button" onclick="location.reload()">'+esc(msg('retry'))+'</button></p></div>';
+      var stale=ghCacheGet(repoKey,true); if(stale){allRepos=stale;renderPortfolio(stale);populateLegacyLang();applyLegacyFilters(legacySearch?legacySearch.value:'');_applyStatsFromReposAndUser(stale,null);}
+      else legacyBox.innerHTML='<div class="empty-state" role="alert"><i class="fas fa-cloud-arrow-down"></i><p>'+esc(msg('gh_error'))+'</p><p style="margin-top:10px"><a class="btn btn-primary" href="https://github.com/'+esc(GH_USER)+'?tab=repositories" target="_blank" rel="noopener noreferrer">'+esc(msg('view_github'))+'</a> <a class="btn btn-ghost" href="https://github.com/'+esc(GH_USER)+'/xml" target="_blank" rel="noopener noreferrer">WeRList99 XML</a> <button class="btn btn-ghost" type="button" onclick="location.reload()">'+esc(msg('retry'))+'</button></p></div>';
     });
     /* Translate controls after setting up listeners; cached and fresh paths share the same bindings. */
     translateLegacyControls();
@@ -2824,10 +2869,11 @@ function translateLegacyControls(){
   if(language){if(language.options.length&&language.options[0])language.options[0].textContent=msg('all_languages');language.setAttribute('aria-label',msg('filter_language'));}
 }
 function populateLegacyLang(){
-  var select=document.getElementById('repo-lang-filter');if(!select)return;select.innerHTML='';
+  var select=document.getElementById('repo-lang-filter');if(!select)return;var selected=select.value;select.innerHTML='';
   var all=document.createElement('option');all.value='';all.textContent=msg('all_languages');select.appendChild(all);
   var languages=[];(allRepos||[]).forEach(function(repo){if(repo.language&&languages.indexOf(repo.language)===-1)languages.push(repo.language);});languages.sort();
   languages.forEach(function(language){var option=document.createElement('option');option.value=language;option.textContent=language;select.appendChild(option);});
+  select.value=languages.indexOf(selected)!==-1?selected:'';
 }
 function applyLegacyFilters(term){
   var q=(term||'').toLowerCase(), langEl=document.getElementById('repo-lang-filter'), sortEl=document.getElementById('repo-sort');
@@ -2840,53 +2886,142 @@ function applyLegacyFilters(term){
 }
 
 /* Blogger JSON feeds */
-function loadFeed(url,onError){var script=document.createElement('script');var settled=false;function fail(){if(settled)return;settled=true;if(onError)onError();script.remove();}script.src=url;script.async=true;script.onerror=fail;var timeout=setTimeout(fail,12000);script.onload=function(){settled=true;clearTimeout(timeout);script.remove();};document.body.appendChild(script);}
-function plainText(value){var parser=new DOMParser();var doc=parser.parseFromString(String(value||''),'text/html');return(doc.body.textContent||'').replace(/\s+/g,' ').trim();}
+/* Blogger feed endpoints are same-site JSONP dependencies; parse feed markup inertly, remove active embeds, and sanitize URLs before insertion. Native Blogger widgets may still issue platform-managed requests. */
+function loadFeed(url,onError){var script=document.createElement('script'),settled=false,timeout=null;function fail(){if(settled)return;settled=true;if(timeout!==null)clearTimeout(timeout);script.remove();if(onError)onError();}script.src=url;script.async=true;script.onerror=fail;timeout=setTimeout(fail,12000);script.onload=function(){if(settled)return;settled=true;if(timeout!==null)clearTimeout(timeout);script.remove();};document.body.appendChild(script);}
+function plainText(value){var template=inertFeedTemplate(value),fragment=template.content;fragment.querySelectorAll('script,style,meta,link,base,iframe,object,embed,svg,math').forEach(function(node){node.remove();});var text=fragment.textContent;if(typeof text!=='string')text=Array.prototype.map.call(fragment.childNodes,function(node){return node.textContent||'';}).join('');return(text||'').replace(/\s+/g,' ').trim();}
 function homePostsBox(){return document.getElementById('homePosts')||document.getElementById('homePostsFallback');}
 function revealHomeFallback(box){if(box&&box.id==='homePostsFallback'){var section=document.getElementById('homePostsFallbackSection');if(section)section.hidden=false;}}
-function showSinglePostFallback(json){
+function inertFeedTemplate(markup){var template=document.createElement('template');template.innerHTML=String(markup||'');return template;}
+function serializeFeedFragment(fragment){var html='';Array.prototype.forEach.call(fragment.childNodes,function(node){if(node.nodeType===1)html+=node.outerHTML;else if(node.nodeType===3)html+=String(node.nodeValue||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');});return html;}
+function feedSafeUrl(value,allowMailto,allowFragment,requireHttps){
+  var source=String(value||'').trim();if(!source||/[\u0000-\u001f\u007f]/.test(source))return'';
+  if(allowFragment&&source.charAt(0)==='#')return source;
+  try{
+    var url=new URL(source,location.href),protocol=url.protocol.toLowerCase();
+    if(protocol==='https:'&&!url.username&&!url.password)return url.href;
+    if(!requireHttps&&protocol==='http:'&&!url.username&&!url.password)return url.href;
+    if(allowMailto&&!url.username&&!url.password&&(protocol==='mailto:'||protocol==='tel:'))return url.href;
+  }catch(e){}
+  return'';
+}
+function sanitizeFeedSrcset(value){
+  var safe=[];String(value||'').split(',').forEach(function(candidate){
+    var parts=candidate.trim().split(/\s+/),url=feedSafeUrl(parts.shift(),false,false,true),descriptor=parts.shift()||'';
+    if(!url||parts.length||(descriptor&&!/^(?:[1-9]\d*w|(?:\d+(?:\.\d+)?|\.\d+)x)$/i.test(descriptor)))return;
+    safe.push(url+(descriptor?' '+descriptor:''));
+  });
+  return safe.join(', ');
+}
+function feedEmbedSource(element){
+  var source=feedSafeUrl(element.getAttribute('src'),false,false);if(source)return source;
+  var nested=element.querySelector&&element.querySelector('source[src]');return nested?feedSafeUrl(nested.getAttribute('src'),false,false):'';
+}
+function replaceFeedEmbed(element,label){
+  var source=feedEmbedSource(element);if(!source){element.remove();return;}
+  var template=element.ownerDocument,wrapper=template.createElement('p'),link=template.createElement('a');
+  wrapper.className='feed-embed-link';link.href=source;link.target='_blank';link.rel='noopener noreferrer';
+  link.textContent=(element.getAttribute('title')||element.getAttribute('aria-label')||'').trim()||label;
+  wrapper.appendChild(link);element.replaceWith(wrapper);
+}
+function sanitizeFeedHtml(markup){
+  var template=inertFeedTemplate(markup),fragment=template.content;
+  fragment.querySelectorAll('script,style,meta,link,base,object,embed,applet,form,input,button,textarea,select,option,svg,math,template,noscript,track,canvas,frame,frameset,plaintext,xmp,noembed,noframes,portal,fencedframe,bgsound').forEach(function(node){node.remove();});
+  fragment.querySelectorAll('*').forEach(function(element){
+    if(element.tagName.indexOf('-')===-1)return;
+    var parent=element.parentNode;if(parent)while(element.firstChild)parent.insertBefore(element.firstChild,element);
+    element.remove();
+  });
+  fragment.querySelectorAll('iframe').forEach(function(frame){replaceFeedEmbed(frame,'Open embedded content');});
+  fragment.querySelectorAll('video,audio').forEach(function(media){replaceFeedEmbed(media,media.tagName.toLowerCase()==='video'?'Open video':'Open audio');});
+  fragment.querySelectorAll('*').forEach(function(element){
+    Array.prototype.slice.call(element.attributes||[]).forEach(function(attribute){
+      var name=String(attribute.name||'').toLowerCase(),value=attribute.value||'';
+      if(name.slice(0,2)==='on'||name==='style'||name==='srcdoc'||name==='action'||name==='formaction'||name==='ping'||name==='nonce'||name==='integrity'||name==='autofocus'||name==='background'||name==='fetchpriority'||name==='is'||name==='shadowrootmode'||name==='shadowrootdelegatesfocus'||name==='formtarget'||name==='xml:base'){
+        element.removeAttribute(attribute.name);return;
+      }
+      if(name==='srcset'||name==='data-srcset'||name==='data-original-srcset'){
+        var safeSet=sanitizeFeedSrcset(value);if(safeSet)element.setAttribute(attribute.name,safeSet);else element.removeAttribute(attribute.name);return;
+      }
+      if(name==='data-src'||name==='data-original'){
+        var lazyUrl=feedSafeUrl(value,false,false,true);if(lazyUrl)element.setAttribute(attribute.name,lazyUrl);else element.removeAttribute(attribute.name);return;
+      }
+      if(name.indexOf('data-')===0){element.removeAttribute(attribute.name);return;}
+      if(name==='href'){
+        var safeHref=feedSafeUrl(value,element.tagName==='A',element.tagName==='A');if(safeHref)element.setAttribute(attribute.name,safeHref);else element.removeAttribute(attribute.name);return;
+      }
+      if(name==='src'||name==='poster'||name==='cite'||name==='longdesc'||name==='xlink:href'){
+        var safeUrl=feedSafeUrl(value,false,false,true);if(safeUrl)element.setAttribute(attribute.name,safeUrl);else element.removeAttribute(attribute.name);
+      }
+    });
+    if(element.tagName==='A'&&String(element.getAttribute('target')||'').toLowerCase()==='_blank'){
+      var rel=(element.getAttribute('rel')||'').split(/\s+/).filter(function(token){return token&&token.toLowerCase()!=='opener';});
+      if(rel.indexOf('noopener')===-1)rel.push('noopener');if(rel.indexOf('noreferrer')===-1)rel.push('noreferrer');element.setAttribute('rel',rel.join(' '));
+    }
+    if(element.tagName==='IMG'){
+      element.setAttribute('loading','lazy');element.setAttribute('referrerpolicy','no-referrer');
+    }
+  });
+  return serializeFeedFragment(fragment);
+}
+function feedEntryPostId(entry){var value=entry&&entry.id&&entry.id.$t?String(entry.id.$t):'',match=value.match(/(?:^|[./])post-(\d+)$/i);return match?match[1]:'';}
+function exactFeedPath(value){
+  var source=String(value||'').trim();if(!source)return'';
+  try{
+    var url=new URL(source,location.href),host=String(location.hostname||'').toLowerCase();
+    if((url.protocol!=='http:'&&url.protocol!=='https:')||!host||url.hostname.toLowerCase()!==host||url.port!==String(location.port||'')||url.username||url.password)return'';
+    return url.pathname.replace(/\/+$/,'')||'/';
+  }catch(e){return'';}
+}
+function postBodyHasContent(primary){return!!(primary&&(((primary.textContent||'').replace(/\s+/g,'').length>0)||primary.querySelector('img,video,iframe,pre')));}
+function feedFallbackEntries(json){var entries=json&&json.feed&&json.feed.entry?json.feed.entry:(json&&json.entry?[json.entry]:[]);if(!Array.isArray(entries))entries=[entries];return entries.filter(Boolean);}
+function startSinglePostFallbackList(box,listUrl){
+  if(!box||box.getAttribute('data-feed-state')!=='loading'||box.getAttribute('data-feed-list-started')==='true')return;
+  box.setAttribute('data-feed-list-started','true');
+  loadFeed(listUrl,function(){if(box.getAttribute('data-feed-state')==='loading')box.setAttribute('data-feed-state','failed');});
+}
+function showSinglePostFallback(json){renderSinglePostFallback(json,false);}
+function showSinglePostFallbackList(json){renderSinglePostFallback(json,true);}
+function renderSinglePostFallback(json,fromList){
   if(window.__werlistPostFallbackTimer){clearTimeout(window.__werlistPostFallbackTimer);window.__werlistPostFallbackTimer=null;}
-  var box=document.getElementById('postFeedFallback');if(!box)return;var primary=document.getElementById('postBody');var hasPrimary=primary&&(((primary.textContent||'').replace(/\s+/g,'').length>0)||primary.querySelector('img,video,iframe,pre'));if(hasPrimary)return;
-  var entries=json.feed&&json.feed.entry?json.feed.entry:(json.entry?[json.entry]:[]);if(!Array.isArray(entries))entries=[entries];var target=location.pathname.replace(/\/$/,'').toLowerCase(),entry=null;
-  for(var i=0;i<entries.length;i++){var candidate=feedEntry(entries[i]);try{if(new URL(candidate.link,location.href).pathname.replace(/\/$/,'').toLowerCase()===target){entry=entries[i];break;}}catch(e){}}
-  if(!entry&&!window.__werlistPostFallbackScanned&&box.getAttribute('data-post-id')){
-    window.__werlistPostFallbackScanned=true;
-    loadFeed('/feeds/posts/default?alt=json-in-script&max-results=20&callback=showSinglePostFallback');
-    return;
+  var box=document.getElementById('postFeedFallback');if(!box||box.getAttribute('data-feed-state')!=='loading')return;
+  var primary=document.getElementById('postBody');if(postBodyHasContent(primary)){box.setAttribute('data-feed-state','native');return;}
+  var entries=feedFallbackEntries(json),wantedId=box.getAttribute('data-post-id')||'',targetPath=exactFeedPath(location.href),entry=null;
+  for(var i=0;i<entries.length;i++){
+    var item=feedEntry(entries[i]),entryId=feedEntryPostId(entries[i]);
+    if(wantedId&&entryId){if(entryId===wantedId){entry=entries[i];break;}continue;}
+    if(targetPath&&exactFeedPath(item.link)===targetPath){entry=entries[i];break;}
   }
-  if(!entry)return;var item=feedEntry(entry),body=new DOMParser().parseFromString(entry.content&&entry.content.$t?entry.content.$t:'','text/html');body.querySelectorAll('script,style,meta,link').forEach(function(node){node.remove();});
-  if(!body.body.innerHTML.trim())return;
+  var listUrl='/feeds/posts/default?alt=json-in-script&max-results=20&callback=showSinglePostFallbackList';
+  if(!entry){if(fromList){box.setAttribute('data-feed-state','failed');return;}startSinglePostFallbackList(box,listUrl);return;}
+  var item=feedEntry(entry),safeBody=sanitizeFeedHtml(entry.content&&entry.content.$t?entry.content.$t:'');
+  if(!safeBody.trim()){if(fromList){box.setAttribute('data-feed-state','failed');return;}startSinglePostFallbackList(box,listUrl);return;}
   if(primary){
-    primary.innerHTML=body.body.innerHTML;
-    primary.setAttribute('aria-busy','false');
+    primary.innerHTML=safeBody;primary.setAttribute('aria-busy','false');applyAuthoredContentDirection(primary);
     if(typeof buildTOC==='function')buildTOC();
     if(typeof addCopyButtons==='function')addCopyButtons();
     if(typeof setReadTime==='function')setReadTime();
-    return;
+    box.setAttribute('data-feed-state','loaded');return;
   }
   var title=document.getElementById('postFeedFallbackTitle'),crumb=document.getElementById('postFeedFallbackCrumb'),excerpt=document.getElementById('postFeedFallbackExcerpt'),time=document.getElementById('postFeedFallbackDate'),content=document.getElementById('postFeedFallbackBody');
-  if(title)title.textContent=item.title;if(crumb)crumb.textContent=item.title;if(excerpt)excerpt.textContent=item.summary;if(time){time.setAttribute('datetime',item.published);time.textContent=formatDate(item.published);}if(content)content.innerHTML=body.body.innerHTML;
-  box.hidden=false;box.setAttribute('aria-busy','false');observeMotion(box);
+  if(title)title.textContent=item.title;if(crumb)crumb.textContent=item.title;if(excerpt)excerpt.textContent=item.summary;if(time){time.setAttribute('datetime',item.published);time.textContent=formatDate(item.published);}if(content)content.innerHTML=safeBody;
+  applyAuthoredContentDirection(box);box.hidden=false;box.setAttribute('aria-busy','false');box.setAttribute('data-feed-state','loaded');observeMotion(box);
 }
 function loadSinglePostFallback(){
-  var box=document.getElementById('postFeedFallback');if(!box)return;var primary=document.getElementById('postBody');
-  if(primary&&(((primary.textContent||'').replace(/\s+/g,'').length>0)||primary.querySelector('img,video,iframe,pre')))return;
-  var postId=box.getAttribute('data-post-id'),listUrl='/feeds/posts/default?alt=json-in-script&max-results=20&callback=showSinglePostFallback';
-  window.__werlistPostFallbackScanned=false;
+  var box=document.getElementById('postFeedFallback');if(!box)return;
+  var state=box.getAttribute('data-feed-state');if(state==='loading'||state==='loaded'||state==='native')return;
+  var primary=document.getElementById('postBody');if(postBodyHasContent(primary)){box.setAttribute('data-feed-state','native');return;}
+  box.setAttribute('data-feed-state','loading');box.removeAttribute('data-feed-list-started');
+  var postId=box.getAttribute('data-post-id'),listUrl='/feeds/posts/default?alt=json-in-script&max-results=20&callback=showSinglePostFallbackList';
   if(postId&&/^\d+$/.test(postId)){
-    window.__werlistPostFallbackTimer=setTimeout(function(){
-      if(window.__werlistPostFallbackScanned)return;window.__werlistPostFallbackScanned=true;loadFeed(listUrl);
-    },8000);
+    window.__werlistPostFallbackTimer=setTimeout(function(){window.__werlistPostFallbackTimer=null;startSinglePostFallbackList(box,listUrl);},8000);
     loadFeed('/feeds/posts/default/'+encodeURIComponent(postId)+'?alt=json-in-script&callback=showSinglePostFallback',function(){
       if(window.__werlistPostFallbackTimer){clearTimeout(window.__werlistPostFallbackTimer);window.__werlistPostFallbackTimer=null;}
-      if(window.__werlistPostFallbackScanned)return;window.__werlistPostFallbackScanned=true;loadFeed(listUrl);
+      startSinglePostFallbackList(box,listUrl);
     });
-  }else{
-    window.__werlistPostFallbackScanned=true;loadFeed(listUrl);
-  }
+  }else startSinglePostFallbackList(box,listUrl);
 }
 function normalizedPostPath(value){try{return new URL(value,location.href).pathname.replace(/\/$/,'').toLowerCase();}catch(e){return String(value||'').split('?')[0].replace(/\/$/,'').toLowerCase();}}
-function normalizedImageUrl(value){var source=String(value||'').trim();if(!source)return'';try{source=new URL(source,location.href).href;}catch(e){return'';}return/^https?:\/\//i.test(source)?source:'';}
+function normalizedImageUrl(value){var source=String(value||'').trim();if(!source)return'';try{source=new URL(source,location.href).href;}catch(e){return'';}return/^https:\/\//i.test(source)?source:'';}
 function firstImageSource(image){
   var best='',bestSize=-1;
   var direct=[image.getAttribute('data-src'),image.getAttribute('data-original'),image.getAttribute('src')];
@@ -2895,9 +3030,9 @@ function firstImageSource(image){
   if(srcset){srcset.split(',').forEach(function(option){var parts=option.trim().split(/\s+/),candidate=normalizedImageUrl(parts[0]);if(!candidate)return;var descriptor=parts[1]||'',size=parseFloat(descriptor);if(/x$/i.test(descriptor))size*=10000;else if(!/w$/i.test(descriptor))size=0;if(!isFinite(size))size=0;if(size>=bestSize){best=candidate;bestSize=size;}});}
   return best;
 }
-function firstContentImage(markup){if(!markup)return'';var doc=new DOMParser().parseFromString(String(markup),'text/html'),images=doc.querySelectorAll('img');for(var i=0;i<images.length;i++){var source=firstImageSource(images[i]);if(source)return source;}return'';}
+function firstContentImage(markup){if(!markup)return'';var template=inertFeedTemplate(markup),images=template.content.querySelectorAll('img');for(var i=0;i<images.length;i++){var source=firstImageSource(images[i]);if(source)return source;}return'';}
 function feedImageUrl(entry){var media=entry.media$thumbnail&&entry.media$thumbnail.url?normalizedImageUrl(entry.media$thumbnail.url):'';if(media)return media;var content=entry.content&&entry.content.$t?entry.content.$t:'',image=firstContentImage(content);if(image)return image;return firstContentImage(entry.summary&&entry.summary.$t?entry.summary.$t:'');}
-function feedEntry(entry){var link='';for(var i=0;i<(entry.link||[]).length;i++){if(entry.link[i].rel==='alternate'){link=entry.link[i].href;break;}}return{title:entry.title&&entry.title.$t?entry.title.$t:'',link:link,thumb:feedImageUrl(entry),published:entry.published?entry.published.$t:'',summary:plainText(entry.summary&&entry.summary.$t?entry.summary.$t:'').slice(0,260),labels:(entry.category||[]).map(function(category){return category.term;})};}
+function feedEntry(entry){var link='';for(var i=0;i<(entry.link||[]).length;i++){if(entry.link[i].rel==='alternate'){link=feedSafeUrl(entry.link[i].href,false,false,false);break;}}return{title:entry.title&&entry.title.$t?entry.title.$t:'',link:link,thumb:feedImageUrl(entry),published:entry.published?entry.published.$t:'',summary:plainText(entry.summary&&entry.summary.$t?entry.summary.$t:'').slice(0,260),labels:(entry.category||[]).map(function(category){return category.term;})};}
 function bloggerThumbUrl(url,width,height){var source=normalizedImageUrl(url);if(!source)return'';try{if(window.werlistResizePostImage)source=window.werlistResizePostImage(source,width,height);else{var parsed=new URL(source),host=parsed.hostname.toLowerCase();if(/(^|\.)googleusercontent\.com$/.test(host)||/(^|\.)bp\.blogspot\.com$/.test(host)){parsed.pathname=parsed.pathname.replace(/\/(?:s\d+(?:-w\d+-h\d+)?|w\d+-h\d+)(?:-[a-z0-9]+)*\//i,'/w'+width+'-h'+height+'-c/');source=parsed.href;}}}catch(e){}return safeUrl(source);}
 function feedCardMarkup(item,isLcp){
   var widths=isLcp?[320,400,480,640]:[240,320,400],options=[],seen={};
@@ -2906,21 +3041,51 @@ function feedCardMarkup(item,isLcp){
   var srcset=options.length>1?' srcset="'+options.map(function(option){return esc(option.url)+' '+option.width+'w';}).join(', ')+'"':'';
   var sizes=isLcp?'(max-width: 860px) calc(100vw - 30px), (max-width: 1100px) 45vw, min(50vw, 640px)':'(max-width: 620px) calc(100vw - 30px), (max-width: 860px) 45vw, (max-width: 1100px) 35vw, 400px';
   var label=item.labels.length?'<span class="category"><i class="fas fa-tag"></i><a href="/search/label/'+encodeURIComponent(item.labels[0])+'">'+esc(item.labels[0])+'</a></span>':'';
-  var image=hasImage?'<img class="post-thumbnail" alt="'+esc(item.title)+'" decoding="async" height="'+(isLcp?'360':'225')+'" width="'+(isLcp?'640':'400')+'" sizes="'+sizes+'" src="'+esc(imageSrc)+'"'+srcset+' loading="'+(isLcp?'eager':'lazy')+'" fetchpriority="'+(isLcp?'high':'low')+'"/>':'<span class="post-thumb-placeholder"><i class="fas fa-code"></i></span>';
+  var image=hasImage?'<img class="post-thumbnail" alt="'+esc(item.title)+'" referrerpolicy="no-referrer" decoding="async" height="'+(isLcp?'360':'225')+'" width="'+(isLcp?'640':'400')+'" sizes="'+sizes+'" src="'+esc(imageSrc)+'"'+srcset+' loading="'+(isLcp?'eager':'lazy')+'" fetchpriority="'+(isLcp?'high':'low')+'"/>':'<span class="post-thumb-placeholder"><i class="fas fa-code"></i></span>';
   var badge=item.labels.length?'<span class="post-badge">'+esc(item.labels[0])+'</span>':'';
   return '<article class="article-card"><a class="post-media" href="'+esc(safeUrl(item.link))+'" tabindex="-1">'+image+badge+'</a><div class="post-content"><div class="post-meta"><span class="author"><img alt="" decoding="async" height="22" loading="lazy" src="https://avatars.githubusercontent.com/u/245860205?v=4&amp;s=48" width="22"/> werlist99</span><span><i class="fas fa-clock"></i> <time datetime="'+esc(item.published)+'">'+esc(formatDate(item.published))+'</time></span>'+label+'</div><h2 class="post-title"><a href="'+esc(safeUrl(item.link))+'">'+esc(item.title)+'</a></h2><p class="post-excerpt">'+esc(item.summary)+'</p><a class="read-more" href="'+esc(safeUrl(item.link))+'"><span>'+esc(msg('read_more'))+'</span> <i class="fas fa-arrow-left"></i></a></div></article>';
 }
-function appendFeedEntries(box,entries){if(!box)return 0;var seen={},firstCard=!box.querySelector('.article-card');box.querySelectorAll('.article-card').forEach(function(card){var link=card.querySelector('.post-title a')||card.querySelector('.post-media');if(link)seen[normalizedPostPath(link.href)]=true;});var html='',added=0;entries.forEach(function(entry){var item=feedEntry(entry),path=normalizedPostPath(item.link);if(!item.link||seen[path])return;seen[path]=true;html+=feedCardMarkup(item,firstCard&&added===0);added++;});if(html)box.insertAdjacentHTML('beforeend',html);observeMotion(box);return added;}
+function appendFeedEntries(box,entries){if(!box)return 0;var seen={},firstCard=!box.querySelector('.article-card');box.querySelectorAll('.article-card').forEach(function(card){var link=card.querySelector('.post-title a')||card.querySelector('.post-media');if(link)seen[normalizedPostPath(link.href)]=true;});var html='',added=0;entries.forEach(function(entry){var item=feedEntry(entry),path=normalizedPostPath(item.link);if(!item.link||seen[path])return;seen[path]=true;html+=feedCardMarkup(item,firstCard&&added===0);added++;});if(html)box.insertAdjacentHTML('beforeend',html);applyAuthoredContentDirection(box);observeMotion(box);return added;}
 function setupSpecialPages(){var path=location.pathname.replace(/\/$/,'').toLowerCase();if(path!=='/p/projects.html')return;var hasPortfolio=!!document.getElementById('repos-grid');var wrapper=document.getElementById('projectPageContent');var main=document.querySelector('.main-section');document.documentElement.classList.toggle('has-portfolio',hasPortfolio);if(hasPortfolio){if(main)main.hidden=false;if(wrapper)wrapper.hidden=false;return;}if(wrapper)wrapper.hidden=false;if(main)main.hidden=true;}
-function showPageFallback(json){
-  var box=document.getElementById('pageFeedFallback');if(!box)return;var primary=document.querySelector('.main-section .post-body');var hasPrimary=primary&&(((primary.textContent||'').replace(/\s+/g,'').length>0)||primary.querySelector('img,video,iframe,pre'));if(hasPrimary)return;
-  var entries=json.feed&&json.feed.entry?json.feed.entry:[],target=normalizedPostPath(location.pathname),entry=null;
-  for(var i=0;i<entries.length;i++){var links=entries[i].link||[],url='';for(var j=0;j<links.length;j++){if(links[j].rel==='alternate'){url=links[j].href;break;}}if(url&&normalizedPostPath(url)===target){entry=entries[i];break;}}
-  if(!entry)return;var title=entry.title&&entry.title.$t?entry.title.$t:'',doc=new DOMParser().parseFromString(entry.content&&entry.content.$t?entry.content.$t:'','text/html');doc.querySelectorAll('script,meta,link').forEach(function(node){node.remove();});if(!doc.body.innerHTML.trim())return;
-  var titleBox=document.getElementById('pageFeedFallbackTitle'),crumb=document.getElementById('pageFeedFallbackCrumb'),body=document.getElementById('pageFeedFallbackBody');if(titleBox)titleBox.textContent=title||document.title.replace(/\s*\|\s*werlist99$/,'');if(crumb)crumb.textContent=title;if(body)body.innerHTML=doc.body.innerHTML;
-  var main=document.querySelector('.main-section');if(main)main.hidden=true;box.hidden=false;box.setAttribute('aria-busy','false');observeMotion(box);
+function showPageFallbackError(box){
+  if(!box||box.getAttribute('data-feed-state')!=='failed')return;
+  var existing=box.querySelector('.page-feed-fallback-error');if(existing)return;
+  var error=document.createElement('div');error.className='error-state page-feed-fallback-error';
+  error.innerHTML='<i class="fas fa-file-circle-exclamation"></i><p>'+esc(msg('load_error'))+'</p><button class="btn btn-primary" id="pageFeedRetry" type="button">'+esc(msg('retry'))+'</button>';
+  box.appendChild(error);box.hidden=false;box.setAttribute('aria-busy','false');
+  var retry=error.querySelector('#pageFeedRetry');if(retry)retry.addEventListener('click',loadStaticPageFallback);
+  var main=document.querySelector('.main-section');if(main)main.hidden=true;
 }
-function loadStaticPageFallback(){var box=document.getElementById('pageFeedFallback');if(!box)return;var path=location.pathname.replace(/\/$/,'').toLowerCase();if(path==='/p/projects.html')return;var primary=document.querySelector('.main-section .post-body');if(primary&&(((primary.textContent||'').replace(/\s+/g,'').length>0)||primary.querySelector('img,video,iframe,pre')))return;loadFeed('/feeds/pages/default?alt=json-in-script&max-results=50&callback=showPageFallback',function(){box.innerHTML='<div class="error-state"><i class="fas fa-file-circle-exclamation"></i><p>'+esc(msg('load_error'))+'</p><button class="btn btn-primary" id="pageFeedRetry" type="button">'+esc(msg('retry'))+'</button></div>';box.hidden=false;var main=document.querySelector('.main-section');if(main)main.hidden=true;on('pageFeedRetry','click',loadStaticPageFallback);});}
+function showPageFallback(json){
+  var box=document.getElementById('pageFeedFallback');if(!box||box.getAttribute('data-feed-state')!=='loading')return;
+  var primary=document.querySelector('.main-section .post-body');
+  if(postBodyHasContent(primary)){
+    box.setAttribute('data-feed-state','native');box.hidden=true;
+    var existingMain=document.querySelector('.main-section');if(existingMain)existingMain.hidden=false;return;
+  }
+  var entries=feedFallbackEntries(json),target=exactFeedPath(location.href),entry=null;
+  for(var i=0;i<entries.length;i++){var item=feedEntry(entries[i]);if(target&&exactFeedPath(item.link)===target){entry=entries[i];break;}}
+  if(!entry){box.setAttribute('data-feed-state','failed');showPageFallbackError(box);return;}
+  var title=entry.title&&entry.title.$t?entry.title.$t:'',safeBody=sanitizeFeedHtml(entry.content&&entry.content.$t?entry.content.$t:'');
+  if(!safeBody.trim()){box.setAttribute('data-feed-state','failed');showPageFallbackError(box);return;}
+  var oldError=box.querySelector('.page-feed-fallback-error');if(oldError)oldError.remove();
+  var titleBox=document.getElementById('pageFeedFallbackTitle'),crumb=document.getElementById('pageFeedFallbackCrumb'),body=document.getElementById('pageFeedFallbackBody');
+  if(titleBox)titleBox.textContent=title||document.title.replace(/\s*\|\s*werlist99$/,'');if(crumb)crumb.textContent=title;if(body)body.innerHTML=safeBody;
+  applyAuthoredContentDirection(box);var main=document.querySelector('.main-section');if(main)main.hidden=true;
+  box.hidden=false;box.setAttribute('aria-busy','false');box.setAttribute('data-feed-state','loaded');observeMotion(box);
+}
+function loadStaticPageFallback(){
+  var box=document.getElementById('pageFeedFallback');if(!box)return;
+  var state=box.getAttribute('data-feed-state');if(state==='loading'||state==='loaded'||state==='native')return;
+  var path=location.pathname.replace(/\/$/,'').toLowerCase();if(path==='/p/projects.html')return;
+  var primary=document.querySelector('.main-section .post-body');if(postBodyHasContent(primary)){box.setAttribute('data-feed-state','native');box.hidden=true;var nativeMain=document.querySelector('.main-section');if(nativeMain)nativeMain.hidden=false;return;}
+  var oldError=box.querySelector('.page-feed-fallback-error');if(oldError)oldError.remove();
+  box.setAttribute('data-feed-state','loading');box.setAttribute('aria-busy','true');
+  loadFeed('/feeds/pages/default?alt=json-in-script&max-results=50&callback=showPageFallback',function(){
+    if(box.getAttribute('data-feed-state')!=='loading')return;
+    box.setAttribute('data-feed-state','failed');showPageFallbackError(box);
+  });
+}
 function showHomePosts(json){
   var box=homePostsBox();if(!box)return;revealHomeFallback(box);var entries=json.feed&&json.feed.entry?json.feed.entry:[];var existing=box.querySelectorAll('.article-card').length;box.setAttribute('aria-busy','false');if(!existing)box.innerHTML='';
   if(!entries.length){if(!existing)box.innerHTML='<div class="empty-state"><i class="fas fa-newspaper"></i><p>'+esc(msg('no_posts'))+'</p></div>';return;}
@@ -2949,9 +3114,9 @@ function loadArchiveFallback(){
   });
 }
 function showRecent(json){LAST_RECENT=json;renderRecent();}
-function renderRecent(){var box=document.getElementById('recentPosts');if(!box||!LAST_RECENT)return;box.setAttribute('aria-busy','false');var entries=LAST_RECENT.feed&&LAST_RECENT.feed.entry?LAST_RECENT.feed.entry:[];if(!entries.length){box.innerHTML='<p class="section-subtitle">'+esc(msg('no_posts'))+'</p>';return;}var html='';entries.slice(0,5).forEach(function(entry){var item=feedEntry(entry),thumb=item.thumb?bloggerThumbUrl(item.thumb,160,160):'';html+='<article class="popular-post">'+(thumb&&thumb!=='#'?'<img alt="" decoding="async" loading="lazy" src="'+esc(thumb)+'"/>':'<span class="popular-thumb-placeholder"><i class="fas fa-newspaper"></i></span>')+'<div class="popular-post-content"><h3><a href="'+esc(safeUrl(item.link))+'">'+esc(item.title)+'</a></h3><time>'+esc(formatDate(item.published))+'</time></div></article>';});box.innerHTML=html;observeMotion(box);}
+function renderRecent(){var box=document.getElementById('recentPosts');if(!box||!LAST_RECENT)return;box.setAttribute('aria-busy','false');var entries=LAST_RECENT.feed&&LAST_RECENT.feed.entry?LAST_RECENT.feed.entry:[];if(!entries.length){box.innerHTML='<p class="section-subtitle">'+esc(msg('no_posts'))+'</p>';return;}var html='';entries.slice(0,5).forEach(function(entry){var item=feedEntry(entry),thumb=item.thumb?bloggerThumbUrl(item.thumb,160,160):'';html+='<article class="popular-post">'+(thumb&&thumb!=='#'?'<img alt="" referrerpolicy="no-referrer" decoding="async" loading="lazy" src="'+esc(thumb)+'"/>':'<span class="popular-thumb-placeholder"><i class="fas fa-newspaper"></i></span>')+'<div class="popular-post-content"><h3 class="authored-title"><a href="'+esc(safeUrl(item.link))+'">'+esc(item.title)+'</a></h3><time>'+esc(formatDate(item.published))+'</time></div></article>';});box.innerHTML=html;applyAuthoredContentDirection(box);observeMotion(box);}
 function showRelated(json){LAST_RELATED=json;renderRelated();}
-function renderRelated(){var box=document.getElementById('relatedPosts');if(!box||!LAST_RELATED)return;box.setAttribute('aria-busy','false');var entries=LAST_RELATED.feed&&LAST_RELATED.feed.entry?LAST_RELATED.feed.entry:[];var current=location.href.split('#')[0].replace(/\/$/,'');var html='',used=0;for(var i=0;i<entries.length&&used<4;i++){var item=feedEntry(entries[i]);if(item.link.split('#')[0].replace(/\/$/,'')===current)continue;var thumb=item.thumb?bloggerThumbUrl(item.thumb,240,240):'';html+='<article class="related-card">'+(thumb&&thumb!=='#'?'<img alt="" decoding="async" loading="lazy" src="'+esc(thumb)+'"/>':'<span class="related-thumb-placeholder"><i class="fas fa-newspaper"></i></span>')+'<div class="related-card-content"><h3><a href="'+esc(safeUrl(item.link))+'">'+esc(item.title)+'</a></h3></div></article>';used++;}box.innerHTML=html||'<p class="section-subtitle">'+esc(msg('no_posts'))+'</p>';observeMotion(box);}
+function renderRelated(){var box=document.getElementById('relatedPosts');if(!box||!LAST_RELATED)return;box.setAttribute('aria-busy','false');var entries=LAST_RELATED.feed&&LAST_RELATED.feed.entry?LAST_RELATED.feed.entry:[];var current=location.href.split('#')[0].replace(/\/$/,'');var html='',used=0;for(var i=0;i<entries.length&&used<4;i++){var item=feedEntry(entries[i]);if(item.link.split('#')[0].replace(/\/$/,'')===current)continue;var thumb=item.thumb?bloggerThumbUrl(item.thumb,240,240):'';html+='<article class="related-card">'+(thumb&&thumb!=='#'?'<img alt="" referrerpolicy="no-referrer" decoding="async" loading="lazy" src="'+esc(thumb)+'"/>':'<span class="related-thumb-placeholder"><i class="fas fa-newspaper"></i></span>')+'<div class="related-card-content"><h3 class="authored-title"><a href="'+esc(safeUrl(item.link))+'">'+esc(item.title)+'</a></h3></div></article>';used++;}box.innerHTML=html||'<p class="section-subtitle">'+esc(msg('no_posts'))+'</p>';applyAuthoredContentDirection(box);observeMotion(box);}
 
 /* Motion, loading states and boot */
 function reducedMotion(){return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}
@@ -3023,6 +3188,8 @@ function showLoadMore(json){
   var wrap=document.getElementById('loadMoreWrap');if(wrap&&entries.length<12){LOAD_MORE_DONE=true;wrap.classList.remove('show');}
 }
 function bindControls(){
+  if(window.__werlistControlsBound)return;
+  window.__werlistControlsBound=true;
   on('savedToggle','click',openSaved);on('savedClose','click',closeSaved);on('savedOverlay','click',function(event){if(event.target.id==='savedOverlay')closeSaved();});on('savePost','click',toggleSavedPost);
   on('clearSaved','click',function(){SAVED_POSTS=[];persistSavedPosts();renderSavedPosts();notify(msg('removed_notice'));});on('savedPosts','click',function(event){var button=event.target.closest('[data-saved-remove]');if(!button)return;var url=button.getAttribute('data-saved-remove');SAVED_POSTS=SAVED_POSTS.filter(function(item){return item.url!==url;});persistSavedPosts();renderSavedPosts();notify(msg('removed_notice'));});
   on('themeToggle','click',function(){applyTheme(document.documentElement.getAttribute('data-theme')==='light'?'dark':'light');});
@@ -3049,6 +3216,8 @@ window.addEventListener('scroll',function(){if(scrollScheduled)return;scrollSche
 window.addEventListener('load',function(){window.requestAnimationFrame(updateScrollUI);},{once:true});
 
 document.addEventListener('DOMContentLoaded',function(){
+  if(window.__werlistThemeInitialized)return;
+  window.__werlistThemeInitialized=true;
   loadSavedPosts();bindControls();applyTheme(storageGet('theme')||document.documentElement.getAttribute('data-theme')||'dark',false);restoreFont();applyLang(storageGet('lang')||'ar');
   var year=document.getElementById('currentYear');if(year)year.textContent=new Date().getFullYear();setActiveNav();setupSpecialPages();
   /* Device preview icon reflects current template (mobile vs desktop) */
@@ -3255,6 +3424,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var grantedGoogleConsent={analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'};
   function updateGoogleConsent(state){if(typeof window.gtag==='function')window.gtag('consent','update',state);}
   function loadGoogleAnalytics(){
+    if(cookieGet()!=='accepted')return;
     if(window.__werlistAnalyticsLoaded){updateGoogleConsent(grantedGoogleConsent);return;}
     window.__werlistAnalyticsLoaded=true;
     window.dataLayer=window.dataLayer||[];
@@ -3269,7 +3439,7 @@ document.addEventListener('DOMContentLoaded',function(){
     document.head.appendChild(script);
   }
   function loadAdSense(){
-    if(window.__werlistAdSenseLoaded)return;
+    if(cookieGet()!=='accepted'||window.__werlistAdSenseLoaded)return;
     window.__werlistAdSenseLoaded=true;
     var script=document.createElement('script');
     script.async=true;
