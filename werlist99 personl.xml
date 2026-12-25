@@ -832,6 +832,7 @@ body.admin .quick-edit{display:grid}
 .post-feedback-link:hover,.post-comments-link:hover{border-color:var(--primary);background:rgba(99,102,241,.08);transform:translateY(-1px)}
 .post-feedback-link:focus-visible,.post-comments-link:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
 .post-comments-link b{font-variant-numeric:tabular-nums;font-size:.75rem;color:var(--muted)}
+.post-comments-state{color:var(--muted);font-size:.74rem;font-weight:700}
 .post-comments-link.is-disabled{cursor:not-allowed;opacity:.72}.post-comments-link.is-disabled:hover{border-color:var(--line);background:var(--surface);transform:none}
 .comments-wrap{margin-top:16px;scroll-margin-top:calc(var(--nav-height) + 20px);}
 *[hidden]{display:none!important;}
@@ -1045,6 +1046,8 @@ html[dir='ltr'] .profile-float{direction:ltr}
 .btn-ghost{background:var(--surface);color:var(--text);border-color:var(--line)}
 .btn-ghost:hover{background:var(--surface-2);color:var(--primary);border-color:var(--primary)}
 .post-like-button{min-height:44px}
+.post-like-button.is-liked{background:var(--surface);color:var(--primary);border-color:var(--primary-strong);box-shadow:inset 0 0 0 1px var(--primary-strong)}
+.post-like-button.is-liked i{color:var(--primary)}
 .share-btn{min-width:42px;min-height:42px}
 .post-feedback-link,.post-comments-link{min-height:44px;color:var(--primary)}
 .post-feedback-link:focus-visible,.post-comments-link:focus-visible{outline-color:var(--accent)}
@@ -1800,7 +1803,7 @@ html[dir='ltr'] .profile-float{direction:ltr}
 </b:includable>
         <b:includable id='post' var='post'>
       <b:if cond='data:view.isPost'>
-        <article class='article-card post-single' itemscope='itemscope' itemtype='https://schema.org/BlogPosting'>
+        <article class='article-card post-single' data-post-engagement-root='true' expr:data-post-url='data:blog.canonicalUrl' itemscope='itemscope' itemtype='https://schema.org/BlogPosting'>
           <meta expr:content='data:blog.canonicalUrl' itemprop='mainEntityOfPage'/>
           <div expr:itemid='data:blog.homepageUrl.canonical + &quot;#org&quot;' itemprop='publisher' itemscope='itemscope' itemtype='https://schema.org/Organization'>
             <meta content='werlist99' itemprop='name'/>
@@ -1829,20 +1832,25 @@ html[dir='ltr'] .profile-float{direction:ltr}
                 <meta expr:content='data:post.lastUpdated.iso8601' itemprop='dateModified'/>
               </b:if>
               <span class='read-time'><i class='fas fa-clock'/></span>
-              <a href='#comments-section'><i aria-hidden='true' class='fas fa-comment'/><span class='sr-only' data-i18n='comments'>التعليقات</span> <data:post.numberOfComments/></a>
+              <b:if cond='data:post.allowComments'>
+                <a class='post-meta-comments' href='#comments-section'><i aria-hidden='true' class='fas fa-comment'/><span class='sr-only' data-i18n='comments'>التعليقات</span> <data:post.numberOfComments/></a>
+              </b:if>
             </div>
           </header>
           <div class='post-interactions'>
-            <section aria-label='تفاعلات المقال' class='post-reactions' data-i18n-aria='post_likes' id='postLikes'>
+            <section aria-label='تفاعلات المقال' class='post-reactions' data-i18n-aria='post_likes' data-post-reactions='true' id='postLikes'>
               <h3><i class='fas fa-thumbs-up'/> <span data-i18n='like'>أعجبني</span></h3>
-              <button aria-describedby='postLikeStatus' class='post-like-button' id='postLikeButton' type='button'><i class='fas fa-thumbs-up'/><span data-i18n='like'>Like</span></button>
+              <button aria-describedby='postLikeStatus' aria-pressed='false' class='post-like-button' data-post-like='true' id='postLikeButton' type='button'><i class='fas fa-thumbs-up'/><span data-i18n='like'>Like</span></button>
               <b:if cond='data:post.allowComments'>
                 <a aria-label='التعليقات' class='post-comments-link' data-i18n-aria='comments' href='#comments-section'><i aria-hidden='true' class='fas fa-comments'/><span data-i18n='comments'>التعليقات</span><b><data:post.numberOfComments/></b></a>
+                <b:if cond='!data:post.allowNewComments'><span class='post-comments-state' data-i18n='comments_closed'>مغلقة</span></b:if>
               <b:else/>
-                <span aria-disabled='true' class='post-comments-link is-disabled'><i aria-hidden='true' class='fas fa-comments'/><span data-i18n='comments'>التعليقات</span><b data-i18n='comments_closed'>مغلقة</b></span>
+                <span aria-disabled='true' class='post-comments-link is-disabled'><i aria-hidden='true' class='fas fa-comments'/><span data-i18n='comments'>التعليقات</span><b data-i18n='comments_disabled'>غير مفعّلة</b></span>
               </b:if>
-              <a class='post-feedback-link' href='#comments-section'><i aria-hidden='true' class='fas fa-comment-dots'/><span data-i18n='feedback_link'>أرسل ملاحظة أو اقترح تصحيحاً</span></a>
-              <p aria-live='polite' class='post-like-status' data-i18n='like_ready' id='postLikeStatus'>يمكنك حفظ اختيارك محلياً في هذا المتصفح؛ لا يوجد عدّاد إعجابات عام.</p>
+              <b:if cond='data:post.allowComments and data:post.allowNewComments'>
+                <a class='post-feedback-link' href='#comments-section'><i aria-hidden='true' class='fas fa-comment-dots'/><span data-i18n='feedback_link'>أرسل ملاحظة أو اقترح تصحيحاً</span></a>
+              </b:if>
+              <p aria-live='polite' class='post-like-status' data-i18n='like_ready' data-post-like-status='true' id='postLikeStatus'>يمكنك حفظ اختيارك محلياً في هذا المتصفح؛ لا يوجد عدّاد إعجابات عام.</p>
             </section>
             <div class='share-buttons'>
               <span data-i18n='share'>شارك المقال:</span>
@@ -1885,9 +1893,6 @@ html[dir='ltr'] .profile-float{direction:ltr}
               <h3 class='section-title'><i class='fas fa-link'/> <span data-i18n='related'>مقالات مشابهة</span></h3>
               <div aria-busy='true' class='related-grid' id='relatedPosts'><div aria-hidden='true' class='skeleton-related'><span class='skeleton skeleton-line'/><span class='skeleton skeleton-line'/></div><div aria-hidden='true' class='skeleton-related'><span class='skeleton skeleton-line'/><span class='skeleton skeleton-line'/></div></div>
             </section>
-            <div class='comments-wrap' id='comments-section' tabindex='-1'>
-              <b:include data='post' name='commentPicker'/>
-            </div>
           </div>
         </article>
       <b:elseif cond='data:view.isPage'/>
@@ -1926,7 +1931,7 @@ html[dir='ltr'] .profile-float{direction:ltr}
               <b:if cond='data:post.labels'>
                 <span class='category'><i class='fas fa-tag'/><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><data:label.name/></a></b:loop></span>
               </b:if>
-              <a expr:href='data:post.url + &quot;#comments&quot;'><i aria-hidden='true' class='fas fa-comment'/><span class='sr-only' data-i18n='comments'>التعليقات</span> <data:post.numberOfComments/></a>
+              <b:if cond='data:post.allowComments'><a class='post-meta-comments' expr:href='data:post.url + &quot;#comments&quot;'><i aria-hidden='true' class='fas fa-comment'/><span class='sr-only' data-i18n='comments'>التعليقات</span> <data:post.numberOfComments/></a></b:if>
             </div>
             <h2 class='post-title' dir='auto' lang=''><a expr:href='data:post.url'><data:post.title/></a></h2>
             <p class='post-excerpt' dir='auto' lang=''><data:post.snippets.short/></p>
@@ -1951,8 +1956,11 @@ html[dir='ltr'] .profile-float{direction:ltr}
       <b:include data='post' name='post'/>
     </div>
 
-    <!-- Comments -->
-    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+    <b:if cond='data:view.isSingleItem and data:post.allowComments'>
+      <div class='comments-wrap' id='comments-section' tabindex='-1'>
+        <b:include data='post' name='commentPicker'/>
+      </div>
+    </b:if>
 
     <!-- Show ad inside post container, after comments, if single item. -->
     <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
@@ -2035,21 +2043,23 @@ html[dir='ltr'] .profile-float{direction:ltr}
       </script>
     </b:includable>
         <b:includable id='threadedComments' var='post'>
-      <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
-        <a name='comments'/>
-        <b:include name='commentsTitle'/>
-        <div class='comments-content'>
-          <b:if cond='data:post.embedCommentForm'><b:include data='post' name='threadedCommentJs'/></b:if>
-          <div id='comment-holder'><data:post.commentHtml/></div>
-        </div>
-        <p class='comment-footer'>
-          <b:if cond='data:post.allowNewComments'>
-            <b:include data='post' name='threadedCommentForm'/>
-          <b:else/>
-            <data:post.noNewCommentsText/>
-          </b:if>
-        </p>
-      </section>
+      <b:if cond='data:post.allowComments'>
+        <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+          <a name='comments'/>
+          <b:include name='commentsTitle'/>
+          <div class='comments-content'>
+            <b:if cond='data:post.embedCommentForm'><b:include data='post' name='threadedCommentJs'/></b:if>
+            <div id='comment-holder'><data:post.commentHtml/></div>
+          </div>
+          <p class='comment-footer'>
+            <b:if cond='data:post.allowNewComments'>
+              <b:include data='post' name='threadedCommentForm'/>
+            <b:else/>
+              <data:post.noNewCommentsText/>
+            </b:if>
+          </p>
+        </section>
+      </b:if>
     </b:includable>
         <b:includable id='tooltipCss'>
   <style>
@@ -2128,13 +2138,33 @@ html[dir='ltr'] .profile-float{direction:ltr}
       </section>
     </b:if>
     <b:if cond='data:view.isPost'>
-      <article class='article-card post-single' expr:data-post-id='data:view.postId' hidden='hidden' id='postFeedFallback'>
+      <article class='article-card post-single post-fallback-article' data-post-engagement-root='true' expr:data-post-id='data:view.postId' expr:data-post-url='data:blog.canonicalUrl' hidden='hidden' id='postFeedFallback'>
         <header class='single-header'>
           <nav aria-label='مسار التنقل' class='breadcrumb' data-i18n-aria='breadcrumb'><a href='/'><i class='fas fa-house'/> <span data-i18n='nav_home'>الرئيسية</span></a><span class='sep'>&#8250;</span><span class='authored-title' dir='auto' id='postFeedFallbackCrumb' lang=''/></nav>
           <h1 class='post-title' dir='auto' id='postFeedFallbackTitle' lang='' />
           <p class='single-excerpt' dir='auto' id='postFeedFallbackExcerpt' lang='' />
           <div class='post-meta single-meta'><i class='fas fa-calendar-alt'/> <time id='postFeedFallbackDate'/></div>
         </header>
+        <div class='post-interactions'>
+          <section aria-label='تفاعلات المقال' class='post-reactions' data-i18n-aria='post_likes' data-post-reactions='true' id='postFeedFallbackLikes'>
+            <h3><i class='fas fa-thumbs-up'/> <span data-i18n='like'>أعجبني</span></h3>
+            <button aria-describedby='postFeedFallbackLikeStatus' aria-pressed='false' class='post-like-button' data-post-like='true' id='postFeedFallbackLikeButton' type='button'><i class='fas fa-thumbs-up'/><span data-i18n='like'>Like</span></button>
+            <a class='post-comments-link' data-fallback-comments-link='true' data-i18n-aria='comments' href='#comments-section' hidden='hidden'><i aria-hidden='true' class='fas fa-comments'/><span data-i18n='comments'>التعليقات</span></a>
+            <span class='post-comments-state' data-fallback-comments-closed='true' data-i18n='comments_closed' hidden='hidden'>مغلقة</span>
+            <a class='post-feedback-link' data-fallback-feedback-link='true' href='#comments-section' hidden='hidden'><i aria-hidden='true' class='fas fa-comment-dots'/><span data-i18n='feedback_link'>أرسل ملاحظة أو اقترح تصحيحاً</span></a>
+            <p aria-live='polite' class='post-like-status' data-i18n='like_ready' data-post-like-status='true' id='postFeedFallbackLikeStatus'>يمكنك حفظ اختيارك محلياً في هذا المتصفح؛ لا يوجد عدّاد إعجابات عام.</p>
+          </section>
+          <div class='share-buttons'>
+            <span data-i18n='share'>شارك المقال:</span>
+            <button aria-label='Facebook' class='share-btn facebook' data-share='facebook' title='Facebook' type='button'><i class='fab fa-facebook-f'/></button>
+            <button aria-label='X' class='share-btn twitter' data-share='twitter' title='X' type='button'><i class='fab fa-x-twitter'/></button>
+            <button aria-label='WhatsApp' class='share-btn whatsapp' data-share='whatsapp' title='WhatsApp' type='button'><i class='fab fa-whatsapp'/></button>
+            <button aria-label='Telegram' class='share-btn telegram' data-share='telegram' title='Telegram' type='button'><i class='fab fa-telegram-plane'/></button>
+            <button aria-label='LinkedIn' class='share-btn linkedin' data-share='linkedin' title='LinkedIn' type='button'><i class='fab fa-linkedin-in'/></button>
+            <button aria-label='نسخ الرابط' class='share-btn copy' data-i18n-aria='copy_link' data-i18n-title='copy_link' data-share='copy' title='نسخ الرابط' type='button'><i class='fas fa-link'/></button>
+            <button aria-label='مشاركة' class='share-btn native' data-i18n-aria='share_action' data-i18n-title='share_action' data-share='native' title='مشاركة' type='button'><i class='fas fa-share-nodes'/></button>
+          </div>
+        </div>
         <div class='single-content'><div class='post-body' dir='auto' id='postFeedFallbackBody' lang='' /></div>
       </article>
     </b:if>
@@ -2417,7 +2447,7 @@ var I18N = {
   ar:{
     scroll_progress:'مؤشر التقدم والعودة للأعلى',quick_edit:'تعديل سريع',main_navigation:'التنقل الرئيسي',home_aria:'الصفحة الرئيسية لـ werlist99',device_preview:'معاينة العرض على الحاسوب والهاتف',side_menu:'القائمة الجانبية',close_menu:'إغلاق القائمة',pagination:'ترقيم الصفحات',breadcrumb:'مسار التنقل',decrease_font:'تصغير الخط',increase_font:'تكبير الخط',copy_link:'نسخ الرابط',print:'طباعة',post_likes:'تفاعلات المقال',share_action:'مشاركة',author_profile:'الملف الشخصي للكاتب',comment_permalink:'رابط التعليق',sidebar:'الشريط الجانبي',
     switch_language:'تغيير اللغة',publisher:'الناشر',nav_home:'الرئيسية',nav_projects:'مشاريعي',nav_posts:'مقالات',nav_about:'من أنا',nav_contact:'اتصل بنا',
-    projects:'مشاريعي على GitHub',learning_paths:'مسارات التعلّم',learning_paths_text:'اختار المسار اللي يناسبك، وتصفّح المقالات حسب الموضوع.',path_windows:'Windows والحاسوب',path_windows_text:'ابدأ بالأدلة ثم انتقل لحلول المشاكل.',path_developer:'أدوات المطوّرين',path_developer_text:'تعرّف على الأدلة والأدوات، ثم استكشف المشاريع.',path_productivity:'الإنتاجية',path_productivity_text:'جرّب النصائح واكتشف الأدوات اللي تسهّل عملك.',live_demo:'تجربة مباشرة',feedback_link:'أرسل ملاحظة أو اقترح تصحيحاً',stack:'التقنيات',links:'روابط مفيدة',latest:'آخر المقالات',related:'مقالات مشابهة',comments:'التعليقات',comments_closed:'مغلقة',like:'أعجبني',like_ready:'يمكنك حفظ اختيارك محلياً في هذا المتصفح؛ لا يوجد عدّاد إعجابات عام.',liked_local:'تم حفظ إعجابك في هذا المتصفح فقط.',like_setup:'الإعجاب محفوظ محلياً في هذا المتصفح فقط، ولا يغيّر عدّاداً عاماً.',
+    projects:'مشاريعي على GitHub',learning_paths:'مسارات التعلّم',learning_paths_text:'اختار المسار اللي يناسبك، وتصفّح المقالات حسب الموضوع.',path_windows:'Windows والحاسوب',path_windows_text:'ابدأ بالأدلة ثم انتقل لحلول المشاكل.',path_developer:'أدوات المطوّرين',path_developer_text:'تعرّف على الأدلة والأدوات، ثم استكشف المشاريع.',path_productivity:'الإنتاجية',path_productivity_text:'جرّب النصائح واكتشف الأدوات اللي تسهّل عملك.',live_demo:'تجربة مباشرة',feedback_link:'أرسل ملاحظة أو اقترح تصحيحاً',stack:'التقنيات',links:'روابط مفيدة',latest:'آخر المقالات',related:'مقالات مشابهة',comments:'التعليقات',comments_closed:'مغلقة',comments_disabled:'غير مفعّلة',like:'أعجبني',like_ready:'يمكنك حفظ اختيارك محلياً في هذا المتصفح؛ لا يوجد عدّاد إعجابات عام.',liked_local:'تم حفظ إعجابك في هذا المتصفح فقط.',like_setup:'الإعجاب محفوظ محلياً في هذا المتصفح فقط، ولا يغيّر عدّاداً عاماً.',
     about_text:'أشارك شروحات عملية لنظام Windows والحاسوب، وأدوات للمطوّرين ومشاريع مفتوحة المصدر.',role:'مطوّر ومدوّن تقني',more_about:'تعرف عليّ أكثر',
     follow:'تابعني',recent:'أحدث المقالات',cats:'التصنيفات',share:'شارك المقال:',read_more:'اقرأ المزيد',prev:'السابق',next:'التالي',back_home:'العودة للرئيسية',
     nf:'الصفحة غير موجودة',nf_text:'الرابط ربما تغيّر أو الصفحة لم تعد متاحة.',archive_text:'تصفح المقالات الموجودة في هذا القسم.',
@@ -2443,7 +2473,7 @@ var I18N = {
   en:{
     scroll_progress:'Scroll progress and back to top',quick_edit:'Quick edit',main_navigation:'Main navigation',home_aria:'werlist99 home',device_preview:'Preview desktop or mobile layout',side_menu:'Side menu',close_menu:'Close menu',pagination:'Pagination',breadcrumb:'Breadcrumb',decrease_font:'Decrease font size',increase_font:'Increase font size',copy_link:'Copy link',print:'Print',post_likes:'Post reactions',share_action:'Share',author_profile:'Author profile',comment_permalink:'Comment permalink',sidebar:'Sidebar',
     switch_language:'Switch language',nav_home:'Home',nav_projects:'Projects',nav_posts:'Articles',nav_about:'About',nav_contact:'Contact',
-    projects:'My GitHub Projects',learning_paths:'Learning paths',learning_paths_text:'Choose a goal and explore the articles by topic.',path_windows:'Windows & PC',path_windows_text:'Start with guides, then move on to troubleshooting.',path_developer:'Developer tools',path_developer_text:'Explore guides and tools, then browse the projects.',path_productivity:'Productivity',path_productivity_text:'Try practical tips and discover tools for your workflow.',live_demo:'Live demo',feedback_link:'Send feedback or suggest a correction',stack:'Tech Stack',links:'Useful Links',latest:'Latest Posts',related:'Related Posts',comments:'Comments',comments_closed:'Closed',like:'Like this post',like_ready:'Your choice is saved only in this browser; there is no public like counter.',liked_local:'Your like is saved only in this browser.',like_setup:'Likes are stored locally in this browser and do not change a public counter.',
+    projects:'My GitHub Projects',learning_paths:'Learning paths',learning_paths_text:'Choose a goal and explore the articles by topic.',path_windows:'Windows & PC',path_windows_text:'Start with guides, then move on to troubleshooting.',path_developer:'Developer tools',path_developer_text:'Explore guides and tools, then browse the projects.',path_productivity:'Productivity',path_productivity_text:'Try practical tips and discover tools for your workflow.',live_demo:'Live demo',feedback_link:'Send feedback or suggest a correction',stack:'Tech Stack',links:'Useful Links',latest:'Latest Posts',related:'Related Posts',comments:'Comments',comments_closed:'Closed',comments_disabled:'Disabled',like:'Like this post',like_ready:'Your choice is saved only in this browser; there is no public like counter.',liked_local:'Your like is saved only in this browser.',like_setup:'Likes are stored locally in this browser and do not change a public counter.',
     about_text:'Practical Windows and PC guides, developer tools, and open-source projects.',role:'Developer & tech blogger',more_about:'More about me',
     follow:'Follow Me',recent:'Latest Posts',cats:'Categories',share:'Share this post:',read_more:'Read more',prev:'Previous',next:'Next',back_home:'Back to home',
     nf:'Page not found',nf_text:'The link may have changed or this page is no longer available.',archive_text:'Browse the articles in this section.',
@@ -2508,6 +2538,7 @@ var I18N = {
     related: "Articles similaires",
     comments: "Commentaires",
     comments_closed: "Fermés",
+    comments_disabled: "Désactivés",
     like: "J’aime",
     like_ready: "Votre choix est enregistré uniquement dans ce navigateur ; il n’y a pas de compteur public.",
     liked_local: "Votre J’aime est enregistré uniquement dans ce navigateur.",
@@ -2700,8 +2731,54 @@ function trapSearchFocus(event){
 function changeFont(delta){var body=document.getElementById('postBody');if(!body)return;var current=parseInt(storageGet('postFontSize')||'100',10);current=Math.min(140,Math.max(80,current+delta));body.style.fontSize=current+'%';storageSet('postFontSize',String(current));}
 function restoreFont(){var body=document.getElementById('postBody');var size=parseInt(storageGet('postFontSize')||'100',10);if(body&&size>=80&&size<=140&&size!==100)body.style.fontSize=size+'%';}
 function setReadTime(){var body=document.getElementById('postBody');if(!body)return;var text=(body.textContent||'').trim();var words=text?text.split(/\s+/).length:0;var mins=Math.max(1,Math.round(words/(CURRENT_LANG==='ar'?180:220)));document.querySelectorAll('.read-time').forEach(function(el){el.innerHTML='<i class="fas fa-clock"></i> '+mins+' '+esc(msg('minutes'));});}
-function nativeShare(){var data={title:document.title,url:location.href};if(navigator.share)navigator.share(data).catch(function(){});else copyText(location.href).then(function(){notify(msg('copied'));}).catch(function(){notify(msg('copy_error'));});}
-function bindShare(){var url=encodeURIComponent(location.href),title=encodeURIComponent(document.title);var map={facebook:'https://www.facebook.com/sharer/sharer.php?u='+url,twitter:'https://twitter.com/intent/tweet?url='+url+'&text='+title,whatsapp:'https://api.whatsapp.com/send?text='+title+'%20'+url,telegram:'https://t.me/share/url?url='+url+'&text='+title,linkedin:'https://www.linkedin.com/sharing/share-offsite/?url='+url};document.querySelectorAll('[data-share]').forEach(function(button){button.addEventListener('click',function(){var type=button.getAttribute('data-share');if(type==='native'){nativeShare();return;}if(type==='copy'){copyText(location.href).then(function(){notify(msg('copied'));}).catch(function(){notify(msg('copy_error'));});return;}if(map[type])window.open(map[type],'_blank','noopener,noreferrer,width=760,height=620');});});}
+function canonicalPostUrl(root){
+  var value=root&&root.getAttribute('data-post-url');
+  if(!value){var canonical=document.querySelector('link[rel="canonical"]');value=canonical?canonical.getAttribute('href'):'';}
+  try{var url=new URL(value||location.href,location.href);if(url.protocol!=='http:'&&url.protocol!=='https:')throw new Error('Unsupported post URL');url.hash='';return url.href;}catch(e){return location.href.split('#')[0];}
+}
+function postShareTitle(root){var heading=root&&root.querySelector('.post-title');return heading&&heading.textContent.trim()?heading.textContent.trim():document.title;}
+function copyPostUrl(url){copyText(url).then(function(){notify(msg('copied'));}).catch(function(){notify(msg('copy_error'));});}
+function nativeShare(url,title){
+  var fallback=function(){copyPostUrl(url);};
+  if(!navigator.share){fallback();return;}
+  try{
+    Promise.resolve(navigator.share({title:title,url:url})).catch(function(error){if(error&&error.name==='AbortError')return;fallback();});
+  }catch(e){fallback();}
+}
+function bindPostEngagement(root){
+  if(!root||root.getAttribute('data-engagement-bound')==='true')return;
+  root.setAttribute('data-engagement-bound','true');
+  var likeButton=root.querySelector('[data-post-like]'),status=root.querySelector('[data-post-like-status]');
+  if(likeButton){
+    var key='werlist_like:'+location.pathname;
+    function isLiked(){try{return localStorage.getItem(key)==='1';}catch(e){return false;}}
+    function renderLike(){var liked=isLiked();likeButton.classList.toggle('is-liked',liked);likeButton.setAttribute('aria-pressed',liked?'true':'false');if(status)status.textContent=msg(liked?'liked_local':'like_ready');}
+    likeButton.addEventListener('click',function(){try{if(isLiked())localStorage.removeItem(key);else localStorage.setItem(key,'1');}catch(e){}renderLike();});
+    renderLike();
+  }
+  if(root.id==='postFeedFallback'){
+    var commentsTarget=document.getElementById('comments-section');
+    var commentsLink=root.querySelector('[data-fallback-comments-link]');
+    if(commentsTarget&&commentsTarget.querySelector('.comments')){
+      var canComment=!!commentsTarget.querySelector('.comment-form');
+      if(commentsLink)commentsLink.hidden=false;
+      var closedState=root.querySelector('[data-fallback-comments-closed]');
+      if(closedState&&!canComment)closedState.hidden=false;
+      var feedbackLink=root.querySelector('[data-fallback-feedback-link]');
+      if(feedbackLink&&canComment)feedbackLink.hidden=false;
+    }
+  }
+  root.querySelectorAll('[data-share]').forEach(function(button){
+    button.addEventListener('click',function(){
+      var type=button.getAttribute('data-share'),url=canonicalPostUrl(root),title=postShareTitle(root),encodedUrl=encodeURIComponent(url),encodedTitle=encodeURIComponent(title);
+      if(type==='native'){nativeShare(url,title);return;}
+      if(type==='copy'){copyPostUrl(url);return;}
+      var map={facebook:'https://www.facebook.com/sharer/sharer.php?u='+encodedUrl,twitter:'https://twitter.com/intent/tweet?url='+encodedUrl+'&text='+encodedTitle,whatsapp:'https://api.whatsapp.com/send?text='+encodedTitle+'%20'+encodedUrl,telegram:'https://t.me/share/url?url='+encodedUrl+'&text='+encodedTitle,linkedin:'https://www.linkedin.com/sharing/share-offsite/?url='+encodedUrl};
+      if(map[type])window.open(map[type],'_blank','noopener,noreferrer,width=760,height=620');
+    });
+  });
+}
+function initPostEngagement(){document.querySelectorAll('[data-post-engagement-root]').forEach(bindPostEngagement);}
 function buildTOC(){
   var body=document.getElementById('postBody'),list=document.getElementById('tocList'),box=document.getElementById('tocBox');
   var previousState=buildTOC._state;
@@ -3474,7 +3551,7 @@ function bindControls(){
     location.href=url.toString();
   });
   on('searchToggle','click',openSearch);on('searchClose','click',closeSearch);on('searchOverlay','click',function(event){if(event.target.id==='searchOverlay')closeSearch();});
-  on('fontDecrease','click',function(){changeFont(-10);});on('fontIncrease','click',function(){changeFont(10);});on('printPost','click',function(){window.print();});on('copyPostLink','click',function(){copyText(location.href).then(function(){notify(msg('copied'));}).catch(function(){notify(msg('copy_error'));});});
+  on('fontDecrease','click',function(){changeFont(-10);});on('fontIncrease','click',function(){changeFont(10);});on('printPost','click',function(){window.print();});on('copyPostLink','click',function(){copyPostUrl(canonicalPostUrl(document.querySelector('[data-post-engagement-root]')));});
   on('repoSearch','input',renderProjects);on('repoLanguage','change',renderProjects);on('repoSort','change',renderProjects);
   document.addEventListener('keydown',trapSearchFocus);document.addEventListener('click',function(event){var nav=document.getElementById('navbar'),drawer=document.getElementById('sideNav');if(nav&&!nav.contains(event.target)&&!(drawer&&drawer.contains(event.target)))closeMenu();});document.querySelectorAll('.nav-links a').forEach(function(link){link.addEventListener('click',closeMenu);});window.addEventListener('resize',function(){if(window.innerWidth>860)closeMenu();});
   initSideNav();
@@ -3498,7 +3575,8 @@ document.addEventListener('DOMContentLoaded',function(){
   idle(function(){loadHomePosts();loadArchiveFallback();loadStaticPageFallback();},{timeout:2500});
   initLoadMore();
   initReveal();initHeroTilt();initRipple();
-  if(document.getElementById('postBody')){buildTOC();addCopyButtons();setReadTime();bindShare();}
+  if(document.getElementById('postBody')){buildTOC();addCopyButtons();setReadTime();}
+  initPostEngagement();
   loadSinglePostFallback();
   idle(function(){
     loadFeed('/feeds/posts/default?alt=json-in-script&max-results=5&callback=showRecent',function(){var box=document.getElementById('recentPosts');if(box){box.setAttribute('aria-busy','false');box.innerHTML='<p class="section-subtitle">'+esc(msg('load_error'))+'</p>';}});
@@ -3508,29 +3586,6 @@ document.addEventListener('DOMContentLoaded',function(){
 //]]>
 </script>
 
-<script type='text/javascript'><![CDATA[
-(function(){
-  var box=document.getElementById('postLikes');
-  if(!box)return;
-  var button=document.getElementById('postLikeButton');
-  var status=document.getElementById('postLikeStatus');
-  if(!button)return;
-  box.hidden=false;
-  var key='werlist_like:'+location.pathname;
-  function isLiked(){try{return localStorage.getItem(key)==='1';}catch(e){return false;}}
-  function render(){
-    var liked=isLiked();
-    button.classList.toggle('is-liked',liked);
-    button.setAttribute('aria-pressed',String(liked));
-    if(status)status.textContent=msg(liked?'liked_local':'like_ready');
-  }
-  button.addEventListener('click',function(){
-    try{if(isLiked())localStorage.removeItem(key);else localStorage.setItem(key,'1');}catch(e){}
-    render();
-  });
-  render();
-})();
-]]></script>
 
 <!-- Plus UI Features - Lightbox + validated SafeLink -->
 <div aria-hidden='true' aria-label='معاينة الصورة' aria-modal='true' class='lightbox' data-i18n-aria='image_preview' id='lightbox' role='dialog'><button aria-label='إغلاق' class='lb-close' data-i18n-aria='close' id='lightboxClose' type='button'><i class='fas fa-xmark'/></button><figure><img alt='' id='lightboxImg' src=''/><figcaption id='lightboxCap'/></figure></div>
