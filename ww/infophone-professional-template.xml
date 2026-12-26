@@ -87,26 +87,26 @@
 
     <b:skin version='1.0.0'><![CDATA[
 /*
-<Group description='Couleurs de marque' selector='.site-header'>
-  <Variable name='brand.primary' description='Bleu principal' type='color' default='#0a2540' value='#0a2540'/>
-  <Variable name='brand.accent' description='Cyan accent' type='color' default='#00a3c4' value='#00a3c4'/>
-  <Variable name='brand.accent2' description='Vert technique' type='color' default='#06b6a4' value='#06b6a4'/>
+<Group description="Couleurs de marque" selector=".site-header">
+  <Variable name="brand.primary" description="Bleu principal" type="color" default="#0a2540" value="#0a2540"/>
+  <Variable name="brand.accent" description="Cyan accent" type="color" default="#00a3c4" value="#00a3c4"/>
+  <Variable name="brand.accent2" description="Vert technique" type="color" default="#06b6a4" value="#06b6a4"/>
 </Group>
-<Group description='Texte et arrière-plans' selector='body'>
-  <Variable name='body.bg' description='Fond de page' type='color' default='#f4f7fb' value='#f4f7fb'/>
-  <Variable name='body.text' description='Couleur de texte' type='color' default='#0f1b2d' value='#0f1b2d'/>
-  <Variable name='surface.color' description='Surfaces des cartes' type='color' default='#ffffff' value='#ffffff'/>
-  <Variable name='border.color' description='Couleur de bordure' type='color' default='#e1e8f1' value='#e1e8f1'/>
+<Group description="Texte et arrière-plans" selector="body">
+  <Variable name="body.bg" description="Fond de page" type="color" default="#f4f7fb" value="#f4f7fb"/>
+  <Variable name="body.text" description="Couleur de texte" type="color" default="#0f1b2d" value="#0f1b2d"/>
+  <Variable name="surface.color" description="Surfaces des cartes" type="color" default="#ffffff" value="#ffffff"/>
+  <Variable name="border.color" description="Couleur de bordure" type="color" default="#e1e8f1" value="#e1e8f1"/>
 </Group>
-<Group description='Typographie' selector='body'>
+<Group description="Typographie" selector="body">
   <Variable name="font.ui" description="Police de l’interface" type="string" default="'Inter', Tajawal, system-ui, sans-serif" value="'Inter', Tajawal, system-ui, sans-serif"/>
   <Variable name="font.head" description="Police des titres" type="string" default="'Space Grotesk', 'Inter', Tajawal, sans-serif" value="'Space Grotesk', 'Inter', Tajawal, sans-serif"/>
   <Variable name="font.ar" description="Police arabe" type="string" default="'Tajawal', Cairo, 'Inter', sans-serif" value="'Tajawal', Cairo, 'Inter', sans-serif"/>
-  <Variable name='body.font.size' description='Taille du texte' type='length' default='16px' value='16px' min='14px' max='20px'/>
+  <Variable name="body.font.size" description="Taille du texte" type="length" default="16px" value="16px" min="14px" max="20px"/>
 </Group>
-<Group description='Mise en page' selector='.container'>
-  <Variable name='layout.maxw' description='Largeur maximale' type='length' default='1200px' value='1200px' min='960px' max='1400px'/>
-  <Variable name='layout.radius' description='Arrondi des cartes' type='length' default='16px' value='16px' min='0px' max='28px'/>
+<Group description="Mise en page" selector=".container">
+  <Variable name="layout.maxw" description="Largeur maximale" type="length" default="1200px" value="1200px" min="960px" max="1400px"/>
+  <Variable name="layout.radius" description="Arrondi des cartes" type="length" default="16px" value="16px" min="0px" max="28px"/>
 </Group>
 */
 
@@ -488,7 +488,7 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
 
     <!-- ===================== TOPBAR ===================== -->
     <b:section class='topbar-section' id='topbar' maxwidgets='1' name='Barre supérieure' showaddelement='false'>
-      <b:widget id='HTMLTop' locked='false' title='Barre d’annonce' type='HTML' visible='true'>
+      <b:widget id='HTML1' locked='false' title='Barre d’annonce' type='HTML' visible='true'>
         <b:widget-settings>
           <b:widget-setting name='content'><![CDATA[
           <div class='container'>
@@ -549,7 +549,7 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
 
       <!-- ===================== NAV ===================== -->
       <b:section class='nav-section' id='nav' maxwidgets='1' name='Menu de navigation' showaddelement='false'>
-        <b:widget id='HTMLNav' locked='false' title='Navigation principale' type='HTML' visible='true'>
+        <b:widget id='HTML2' locked='false' title='Navigation principale' type='HTML' visible='true'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[
             <div class='container nav-inner'>
@@ -576,7 +576,7 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
 
     <!-- ===================== HOMEPAGE WIDGETS ===================== -->
     <b:section class='home-section' id='home' maxwidgets='8' name='Accueil (Hero + Pôles)' showaddelement='true'>
-      <b:widget id='HTMLHero' locked='false' title='Hero d’accueil' type='HTML' visible='true'>
+      <b:widget id='HTML3' locked='false' title='Hero d’accueil' type='HTML' visible='true'>
         <b:widget-settings>
           <b:widget-setting name='content'><![CDATA[
           <section class='hero'>
@@ -616,7 +616,7 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
         </b:includable>
       </b:widget>
 
-      <b:widget id='HTMLFeat' locked='false' title='Pôles d’expertise' type='HTML' visible='true'>
+      <b:widget id='HTML4' locked='false' title='Pôles d’expertise' type='HTML' visible='true'>
         <b:widget-settings>
           <b:widget-setting name='content'><![CDATA[
           <section class='section'>
@@ -942,7 +942,7 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
 
       <aside class='sidebar'>
         <b:section class='sidebar-section' id='sidebar' name='Barre latérale' showaddelement='true'>
-          <b:widget id='HTMLSearch' locked='false' title='Recherche' type='HTML' visible='true'>
+          <b:widget id='HTML5' locked='false' title='Recherche' type='HTML' visible='true'>
             <b:widget-settings>
               <b:widget-setting name='content'><![CDATA[
               <div class='widget'>
@@ -1041,7 +1041,7 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
             </b:includable>
           </b:widget>
 
-          <b:widget id='HTMLCta' locked='false' title='Contact et inscription' type='HTML' visible='true'>
+          <b:widget id='HTML6' locked='false' title='Contact et inscription' type='HTML' visible='true'>
             <b:widget-settings>
               <b:widget-setting name='content'><![CDATA[
               <div class='widget cta-card'>
@@ -1099,7 +1099,7 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
       <div class='container'>
         <div class='footer-grid'>
           <b:section class='footer-about-section' id='footabout' maxwidgets='1' name='À propos (footer)' showaddelement='false'>
-            <b:widget id='HTMLFootAbout' locked='false' title='À propos' type='HTML' visible='true'>
+            <b:widget id='HTML7' locked='false' title='À propos' type='HTML' visible='true'>
               <b:widget-settings>
                 <b:widget-setting name='content'><![CDATA[
                 <div class='footer-about'>
@@ -1119,7 +1119,7 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
           </b:section>
 
           <b:section class='footer-links-section' id='footlinks' maxwidgets='1' name='Liens utiles' showaddelement='false'>
-            <b:widget id='HTMLFootLinks' locked='false' title='Liens' type='HTML' visible='true'>
+            <b:widget id='HTML8' locked='false' title='Liens' type='HTML' visible='true'>
               <b:widget-settings>
                 <b:widget-setting name='content'><![CDATA[
                 <div>
@@ -1156,7 +1156,7 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
           </b:section>
 
           <b:section class='footer-contact-section' id='footcontact' maxwidgets='1' name='Contact (footer)' showaddelement='false'>
-            <b:widget id='HTMLFootContact' locked='false' title='Contact' type='HTML' visible='true'>
+            <b:widget id='HTML9' locked='false' title='Contact' type='HTML' visible='true'>
               <b:widget-settings>
                 <b:widget-setting name='content'><![CDATA[
                 <div>

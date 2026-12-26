@@ -44,32 +44,44 @@ Tous les changements notables de ce projet sont consignés dans ce fichier. Le f
 - Ajout des chemins de commentaires standard et threaded sans doublon de formulaire.
 - Ajout des fallbacks `dir="auto"`, image/description JSON-LD et navigation sans JavaScript.
 
+### Fixed after the reported Blogger save error
+
+- Enregistrement de l’erreur utilisateur `InvalidVariableException: Invalid variable declaration in page skin: This is not a valid type for a variable. Input:` avec `Input` vide sur la révision précédente `849db6f…f59`.
+- Uniformisation des attributs des quatre `<Group>` et treize `<Variable>` avec des guillemets doubles, soit 17 balises conformes et 44 attributs fautifs corrigés ; les apostrophes restent uniquement dans les valeurs de polices lorsque nécessaire.
+- Conservation des 13 variables et de leurs types valides : 7 `color`, 3 `string` et 3 `length`.
+- Remplacement des neuf IDs de widgets HTML non numériques par `HTML1` à `HTML9`, avec mise à jour des guides Layout Manager et configuration.
+- Validation comparative avec `blogger-hbs` 0.0.12 : 53 erreurs sur l’ancienne révision (44 de citation et 9 d’ID), puis aucune erreur sur la révision corrigée.
+- **Le nouvel essai dans Blogger reste à exécuter ; l’exception n’est pas déclarée résolue.**
+
 ### Validation
 
 - XML bien formé avec Python 3.11.2 / ElementTree.
-- 104 assertions statiques réussies, 0 échec sur le fichier final.
-- 17 widgets, 12 sections, 31 includables et 15 inclusions vérifiés.
+- 348 assertions statiques réussies, 0 échec sur le fichier corrigé.
+- Validateur tiers expérimental `blogger-hbs` 0.0.12 : succès, zéro erreur signalée ; ce n’est pas un validateur officiel Google.
+- 17 widgets, 12 sections, 31 includables et 15 inclusions locales vérifiés.
 - Neuf fragments HTML CDATA et deux structures JSON-LD contrôlés.
-- Deux blocs JavaScript CDATA validés avec Node.js 22.22.3.
-- 71 clés FR/AR/EN chacune, sans clé manquante.
-- Cinq tests unitaires de direction et trois tests de pré-peinture réussis.
-- SHA-256 final : `849db6f93c908fbea66cfcd76fadf7a1a98ea09e49c1e249c8561a1a7a299f59`.
+- Deux blocs JavaScript CDATA validés avec `node --check` et `vm.Script` sous Node.js 22.22.3.
+- 233 assertions JavaScript/i18n réussies, 0 échec.
+- 71 clés FR/AR/EN chacune, sans clé manquante ; 70 clés statiques utilisées toutes couvertes.
+- Sept tests unitaires de direction et quatre tests de pré-peinture réussis.
+- Taille : 91 673 octets.
+- SHA-256 final : `7c6cf54c935e755d358a07f3ca87c79a7adaa20013ddbda35b2481f55e607e66`.
 
 ### Security and isolation
 
 - Aucun Google Apps Script, backend externe, base de données externe ou API d’IA.
-- Aucune bibliothèque JavaScript tierce ajoutée.
-- Tous les livrables restent dans `ww/`.
+- Aucune bibliothèque JavaScript tierce ajoutée au template ; `blogger-hbs` est uniquement un outil de validation externe.
+- Tous les livrables restent dans `ww/` et dans la [PR #6](https://github.com/zougar99/xml/pull/6).
 - Aucun fichier WeRList99 modifié ou réutilisé.
 - Liens de partage externes avec `noopener,noreferrer`.
 
 ### Not performed
 
-- Aucun test d’installation ou de runtime sur Blogger.
-- Aucun envoi réel de commentaire, test navigateur complet, audit Lighthouse ou validation Rich Results.
-- Aucun commit, push, merge ou déploiement.
+- L’installation de l’ancienne révision a échoué dans Blogger avec l’exception documentée ; **la révision corrigée n’a pas encore été retestée dans Blogger**.
+- Aucun rendu runtime réussi, envoi réel de commentaire, test navigateur complet, audit Lighthouse ou validation Rich Results.
+- Aucun merge ou déploiement. Les révisions sont poussées sur `arena/4b62b0fa-xml` pour la PR #6.
 
 ## Versioning
 
-- **1.0.0** : première implémentation locale complète et validée statiquement.
-- Une version ultérieure ne devra être marquée comme runtime-validée qu’après exécution documentée de la recette RT-01 à RT-20 de `TEST-REPORT.md`.
+- **1.0.0** : première implémentation complète, validée statiquement, avec correctifs de compatibilité après la première erreur Blogger signalée.
+- Une version ultérieure ne devra être marquée comme runtime-validée qu’après exécution documentée de la recette RT-01 à RT-20 de `TEST-REPORT.md`, en commençant par la confirmation de disparition de l’`InvalidVariableException`.

@@ -12,32 +12,34 @@ Le fichier `b:template-skin` améliore seulement l’aperçu administrateur. Il 
 
 | Section ID | Nom affiché | Widgets initiaux | Modification recommandée |
 |---|---|---|---|
-| `topbar` | Barre supérieure | `HTMLTop` | Téléphone, WhatsApp, adresse |
+| `topbar` | Barre supérieure | `HTML1` | Téléphone, WhatsApp, adresse |
 | `header` | En-tête / Logo | `Header1` | Verrouillé ; marque et titre du blog |
-| `nav` | Menu de navigation | `HTMLNav` | Liens et libellés du menu |
-| `home` | Accueil (Hero + Pôles) | `HTMLHero`, `HTMLFeat` | Hero et quatre pôles ; 8 widgets max. |
+| `nav` | Menu de navigation | `HTML2` | Liens et libellés du menu |
+| `home` | Accueil (Hero + Pôles) | `HTML3`, `HTML4` | Hero et quatre pôles ; 8 widgets max. |
 | `main` | Contenu principal | `Blog1` | Articles natifs ; widget verrouillé |
-| `sidebar` | Barre latérale | `HTMLSearch`, `Label1`, `PopularPosts1`, `FeaturedPost1`, `HTMLCta` | Recherche, catégories, populaire, vedette, CTA |
+| `sidebar` | Barre latérale | `HTML5`, `Label1`, `PopularPosts1`, `FeaturedPost1`, `HTML6` | Recherche, catégories, populaire, vedette, CTA |
 | `postfooter` | Articles populaires (bas de page) | `PopularPosts2` | Trois articles populaires sur les posts |
-| `footabout` | À propos (footer) | `HTMLFootAbout` | Présentation et contacts sociaux confirmés |
-| `footlinks` | Liens utiles | `HTMLFootLinks` | Liens éditoriaux |
+| `footabout` | À propos (footer) | `HTML7` | Présentation et contacts sociaux confirmés |
+| `footlinks` | Liens utiles | `HTML8` | Liens éditoriaux |
 | `footcat` | Catégories (footer) | `Label2` | Labels natifs |
-| `footcontact` | Contact (footer) | `HTMLFootContact` | Téléphone, WhatsApp, adresse |
+| `footcontact` | Contact (footer) | `HTML9` | Téléphone, WhatsApp, adresse |
 | `attribution` | Attribution | `Attribution1` | Verrouillé ; crédit Blogger/thème |
 
 `Blog1`, `Header1` et `Attribution1` sont verrouillés pour éviter une suppression accidentelle. Les autres widgets sont déverrouillés. Les sections `home`, `main`, `sidebar` et `postfooter` autorisent l’ajout d’éléments ; les zones structurelles principales ont `showaddelement="false"`.
 
 ## 3. Modifier les widgets HTML
 
+Blogger exige des IDs numériques pour les widgets de type HTML. Les IDs `HTML1` à `HTML9` sont donc intentionnels ; utilisez leurs **titres affichés** et le tableau ci-dessus pour les identifier, sans les renommer en `HTMLNav`, `HTMLHero`, etc.
+
 Dans **Mise en page**, cliquez sur **Modifier** pour le widget concerné :
 
-- `HTMLTop` : barre d’annonce et coordonnées ;
-- `HTMLNav` : navigation principale ;
-- `HTMLHero` : titre, introduction, statistiques et compétences ;
-- `HTMLFeat` : quatre pôles ;
-- `HTMLSearch` : formulaire de recherche native ;
-- `HTMLCta` : appel à l’action latéral ;
-- `HTMLFootAbout`, `HTMLFootLinks`, `HTMLFootContact` : footer.
+- `HTML1` : barre d’annonce et coordonnées ;
+- `HTML2` : navigation principale ;
+- `HTML3` : titre, introduction, statistiques et compétences ;
+- `HTML4` : quatre pôles ;
+- `HTML5` : formulaire de recherche native ;
+- `HTML6` : appel à l’action latéral ;
+- `HTML7`, `HTML8`, `HTML9` : footer.
 
 Conseils :
 
@@ -105,8 +107,8 @@ Le composant reste lisible avec ou sans image : le titre est placé sous l’ima
 
 | Élément | Condition |
 |---|---|
-| Hero `HTMLHero` | `data:view.isHomepage` |
-| Quatre pôles `HTMLFeat` | `data:view.isHomepage` |
+| Hero `HTML3` | `data:view.isHomepage` |
+| Quatre pôles `HTML4` | `data:view.isHomepage` |
 | Cartes d’articles | `data:view.isMultipleItems` |
 | Article complet | Page individuelle, branche contraire des pages multiples |
 | Breadcrumb | Dans l’includable de l’article individuel |

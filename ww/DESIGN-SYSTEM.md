@@ -54,7 +54,7 @@ Couleurs fonctionnelles communes : avertissement `#f59e0b`, danger `#ef4444`, su
 
 ### 2.3 Variables Theme Designer
 
-Les déclarations se trouvent dans le commentaire de variables de `b:skin`, et non comme éléments XML libres.
+Les déclarations se trouvent dans le commentaire de variables de `b:skin`, et non comme éléments XML libres. Tous les attributs de `<Group>` et `<Variable>` utilisent des **guillemets doubles**, requis par le parseur de skin Blogger décrit dans les références de compatibilité. Les apostrophes présentes dans les piles de polices sont des caractères de valeur, pas des délimiteurs d’attribut. Les types `color`, `string` et `length` sont conservés.
 
 | Variable | Défaut | Usage |
 |---|---|---|
