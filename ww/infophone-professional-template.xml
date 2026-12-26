@@ -1,56 +1,26 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
-<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' b:version='2' class='v2' dir='ltr' lang='fr' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' b:version='2' class='v2' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale.language' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
   <head>
-    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type'/>
     <meta content='width=device-width, initial-scale=1, viewport-fit=cover' name='viewport'/>
-    <title><data:blog.pageTitle/></title>
-    <b:if cond='data:blog.metaDescription'>
-      <meta expr:content='data:blog.metaDescription' name='description'/>
-      <meta expr:content='data:blog.metaDescription' property='og:description'/>
-      <meta expr:content='data:blog.metaDescription' name='twitter:description'/>
-    <b:else/>
-      <meta content='INFOPHONE — Formation à la maintenance GSM et smartphones à Agadir : diagnostic, réparation, électronique et ressources techniques.' name='description'/>
-      <meta content='INFOPHONE — Formation à la maintenance GSM et smartphones à Agadir : diagnostic, réparation, électronique et ressources techniques.' property='og:description'/>
-      <meta content='INFOPHONE — Formation à la maintenance GSM et smartphones à Agadir : diagnostic, réparation, électronique et ressources techniques.' name='twitter:description'/>
-    </b:if>
-    <link expr:href='data:blog.canonicalUrl' rel='canonical'/>
-    <b:if cond='data:blog.postImageUrl'>
-      <link expr:href='data:blog.postImageUrl' rel='image_src'/>
-    </b:if>
     <meta content='#0a2540' id='meta-theme-color' name='theme-color'/>
-    <meta content='#0a2540' name='msapplication-navbutton-color'/>
-
-    <!-- Open Graph / Twitter -->
-    <meta expr:content='data:blog.title' property='og:site_name'/>
-    <meta expr:content='data:blog.pageTitle' property='og:title'/>
-    <meta expr:content='data:blog.pageTitle' name='twitter:title'/>
-    <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
-    <b:if cond='data:view.isPost'>
-      <meta content='article' property='og:type'/>
-    <b:else/>
-      <meta content='website' property='og:type'/>
+    <b:include data='blog' name='all-head-content'/>
+    <title><data:view.title.escaped/></title>
+    <b:if cond='not data:blog.metaDescription'>
+      <b:if cond='data:view.description'>
+        <meta expr:content='data:view.description.escaped' name='description'/>
+      <b:else/>
+        <meta content='INFOPHONE — Formation à la maintenance GSM et smartphones à Agadir : diagnostic, réparation, électronique et ressources techniques.' name='description'/>
+      </b:if>
     </b:if>
-    <meta content='fr_MA' property='og:locale'/>
-    <meta content='ar_MA' property='og:locale:alternate'/>
-    <meta content='en_US' property='og:locale:alternate'/>
-    <b:if cond='data:blog.postImageUrl'>
-      <meta expr:content='data:blog.postImageUrl' property='og:image'/>
-      <meta expr:content='data:blog.postImageUrl' name='twitter:image'/>
-    <b:else/>
-      <meta content='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzxUogeNuFgMtC5C0hSo7SJT_L4L-gZvVunqB45qKDlewjT5-OhdL7owRPnr8P2vb0pYx_4IeFzhZbsy91x7ZJE_vA1ovUAOClMaDY7bm1AoutqzUKt9Tp-mDfXIaJO6RMT-t0d5OBbs_GTH-Qhzd6g9HwnmGOwnIpwEcBEMT8Z6O_7NujHqWP1L9XvUk/w1200-h630-p-k-no-nu/White%20and%20Blue%20Modern%20Business%20Consultant%20Facebook%20Post%20(1).png' property='og:image'/>
-      <meta content='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzxUogeNuFgMtC5C0hSo7SJT_L4L-gZvVunqB45qKDlewjT5-OhdL7owRPnr8P2vb0pYx_4IeFzhZbsy91x7ZJE_vA1ovUAOClMaDY7bm1AoutqzUKt9Tp-mDfXIaJO6RMT-t0d5OBbs_GTH-Qhzd6g9HwnmGOwnIpwEcBEMT8Z6O_7NujHqWP1L9XvUk/w1200-h630-p-k-no-nu/White%20and%20Blue%20Modern%20Business%20Consultant%20Facebook%20Post%20(1).png' name='twitter:image'/>
-    </b:if>
-    <meta content='INFOPHONE — Formation GSM et smartphones à Agadir' property='og:image:alt'/>
-    <meta content='summary_large_image' name='twitter:card'/>
 
-    <!-- Organization structured data; post-level BlogPosting data lives in Blog1. -->
-    <script type='application/ld+json'><![CDATA[
+    <!-- Organization structured data. Data tags must stay outside CDATA so Blogger evaluates them. -->
+    <script type='application/ld+json'>
     {
       "@context":"https://schema.org",
       "@type":"EducationalOrganization",
-      "name":"<data:blog.title json='true'/>",
-      "url":"<data:blog.canonicalHomepageUrl json='true'/>",
+      "name":"<data:blog.title.jsonEscaped/>",
+      "url":"<data:blog.homepageUrl.canonical.jsonEscaped/>",
       "description":"Centre de formation à la maintenance GSM, smartphones et électronique à Agadir.",
       "image":"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzxUogeNuFgMtC5C0hSo7SJT_L4L-gZvVunqB45qKDlewjT5-OhdL7owRPnr8P2vb0pYx_4IeFzhZbsy91x7ZJE_vA1ovUAOClMaDY7bm1AoutqzUKt9Tp-mDfXIaJO6RMT-t0d5OBbs_GTH-Qhzd6g9HwnmGOwnIpwEcBEMT8Z6O_7NujHqWP1L9XvUk/w1200-h630-p-k-no-nu/White%20and%20Blue%20Modern%20Business%20Consultant%20Facebook%20Post%20(1).png",
       "logo":"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzxUogeNuFgMtC5C0hSo7SJT_L4L-gZvVunqB45qKDlewjT5-OhdL7owRPnr8P2vb0pYx_4IeFzhZbsy91x7ZJE_vA1ovUAOClMaDY7bm1AoutqzUKt9Tp-mDfXIaJO6RMT-t0d5OBbs_GTH-Qhzd6g9HwnmGOwnIpwEcBEMT8Z6O_7NujHqWP1L9XvUk/w1200-h630-p-k-no-nu/White%20and%20Blue%20Modern%20Business%20Consultant%20Facebook%20Post%20(1).png",
@@ -58,9 +28,7 @@
       "address":{"@type":"PostalAddress","streetAddress":"N°129, bloc D, Hay Dakhla","addressLocality":"Agadir","addressCountry":"MA"},
       "areaServed":{"@type":"City","name":"Agadir"}
     }
-    ]]></script>
-
-    <b:include data='blog' name='all-head-content'/>
+    </script>
 
     <link href='https://fonts.googleapis.com' rel='preconnect'/>
     <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
@@ -69,18 +37,22 @@
     <!-- Pre-paint: apply saved theme + language to avoid flash of unstyled content -->
     <script type='text/javascript'><![CDATA[
     (function(){
+      var root=document.documentElement;
+      var nativeLang=root.getAttribute('lang')||'fr';
+      var nativeDir=root.getAttribute('dir')==='rtl'?'rtl':'ltr';
       try{
         var t=localStorage.getItem('ip_theme');
         if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
-        document.documentElement.setAttribute('data-theme',t);
-        var l=localStorage.getItem('ip_lang')||'fr';
-        if(l!=='fr'&&l!=='ar'&&l!=='en'){l='fr';}
-        document.documentElement.setAttribute('lang',l);
-        document.documentElement.setAttribute('dir',(l==='ar')?'rtl':'ltr');
+        root.setAttribute('data-theme',t);
+        var nativeBase=nativeLang.toLowerCase().split('-')[0];
+        var l=localStorage.getItem('ip_lang');
+        if(l!=='fr'&&l!=='ar'&&l!=='en'){l=(nativeBase==='ar'||nativeBase==='en')?nativeBase:'fr';}
+        root.setAttribute('lang',l);
+        root.setAttribute('dir',(l==='ar')?'rtl':'ltr');
       }catch(e){
-        document.documentElement.setAttribute('data-theme','light');
-        document.documentElement.setAttribute('lang','fr');
-        document.documentElement.setAttribute('dir','ltr');
+        root.setAttribute('data-theme','light');
+        root.setAttribute('lang',nativeLang);
+        root.setAttribute('dir',nativeDir);
       }
     })();
     ]]></script>
@@ -89,11 +61,11 @@
 /*
 <Group description="Couleurs de marque" selector=".site-header">
   <Variable name="brand.primary" description="Bleu principal" type="color" default="#0a2540" value="#0a2540"/>
-  <Variable name="brand.accent" description="Cyan accent" type="color" default="#00a3c4" value="#00a3c4"/>
-  <Variable name="brand.accent2" description="Vert technique" type="color" default="#06b6a4" value="#06b6a4"/>
+  <Variable name="brand.accent" description="Cyan accent" type="color" default="#00738a" value="#00738a"/>
+  <Variable name="brand.accent2" description="Vert technique" type="color" default="#0f766e" value="#0f766e"/>
 </Group>
 <Group description="Texte et arrière-plans" selector="body">
-  <Variable name="body.bg" description="Fond de page" type="color" default="#f4f7fb" value="#f4f7fb"/>
+  <Variable name="body.background.color" description="Fond de page" type="color" default="#f4f7fb" value="#f4f7fb"/>
   <Variable name="body.text" description="Couleur de texte" type="color" default="#0f1b2d" value="#0f1b2d"/>
   <Variable name="surface.color" description="Surfaces des cartes" type="color" default="#ffffff" value="#ffffff"/>
   <Variable name="border.color" description="Couleur de bordure" type="color" default="#e1e8f1" value="#e1e8f1"/>
@@ -115,25 +87,31 @@
    Design system: engineering-inspired, light/dark, RTL-ready
    ============================================================ */
 :root{
-  --bg:$(body.bg);
+  --bg:$(body.background.color);
   --bg-grid:rgba(10,37,64,.04);
   --surface:$(surface.color);
   --surface-2:#eef3f9;
   --surface-3:#e4ebf4;
   --text:$(body.text);
   --text-soft:#46566c;
-  --muted:#7b8aa0;
+  --muted:#5b6a7d;
   --border:$(border.color);
   --primary:$(brand.primary);
   --primary-600:color-mix(in srgb,var(--primary) 82%,var(--accent));
   --primary-700:color-mix(in srgb,var(--primary) 90%,#000000);
   --accent:$(brand.accent);
-  --accent-strong:color-mix(in srgb,var(--accent) 88%,#000000);
+  --accent-strong:color-mix(in srgb,var(--accent) 82%,#000000);
   --accent-2:$(brand.accent2);
   --warn:#f59e0b;
-  --danger:#ef4444;
+  --danger:#b91c1c;
   --ok:#16a34a;
-  --ring:rgba(0,163,196,.35);
+  --on-accent:#ffffff;
+  --on-button:#ffffff;
+  --button-from:var(--primary-600);
+  --button-to:var(--accent-strong);
+  --brand-from:var(--primary-600);
+  --brand-to:var(--accent-strong);
+  --ring:rgba(0,115,138,.35);
   --radius:$(layout.radius);
   --radius-sm:10px;
   --shadow:0 14px 38px rgba(10,37,64,.10);
@@ -156,8 +134,15 @@
   --muted:#8294ab;
   --border:#1e2f49;
   --primary:#0d2c4d;
+  --primary-600:#164e63;
+  --primary-700:#0d2c4d;
   --accent:#22d3ee;
+  --accent-strong:var(--accent);
   --accent-2:#2dd4bf;
+  --danger:#fca5a5;
+  --on-accent:#0a1019;
+  --button-to:#0e7490;
+  --brand-to:#0e7490;
   --ring:rgba(34,211,238,.4);
   --shadow:0 14px 42px rgba(0,0,0,.45);
   --shadow-sm:0 6px 18px rgba(0,0,0,.35);
@@ -184,9 +169,12 @@ a{color:var(--accent-strong);text-decoration:none;transition:color .2s}
 a:hover{color:var(--accent)}
 img{max-width:100%;height:auto;display:block}
 .container{max-width:var(--maxw);margin-inline:auto;padding-inline:20px}
-.skip-link{position:absolute;inset-inline-start:-9999px;top:0;background:var(--accent);color:#fff;padding:10px 16px;z-index:999;border-radius:0 0 8px 0}
+.skip-link{position:absolute;inset-inline-start:-9999px;top:0;background:var(--accent);color:var(--on-accent);padding:10px 16px;z-index:999;border-radius:0 0 8px 8px}
 .skip-link:focus{inset-inline-start:0}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+main:focus{outline:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+main[tabindex]:focus-visible{outline:none}
 
 /* ---------- Eyebrow / badges ---------- */
 .eyebrow{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-strong);display:inline-flex;align-items:center;gap:8px;margin:0 0 12px}
@@ -197,7 +185,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;padding:12px 22px;border-radius:12px;cursor:pointer;border:1px solid transparent;transition:transform .15s ease,box-shadow .2s ease,background .2s;font-family:var(--font-ui)}
 .btn:hover{transform:translateY(-2px)}
-.btn-primary{background:linear-gradient(135deg,var(--primary-600),var(--accent-strong));color:#fff;box-shadow:0 10px 24px var(--ring)}
+.btn-primary{background:linear-gradient(135deg,var(--button-from),var(--button-to));color:var(--on-button);box-shadow:0 10px 24px var(--ring)}
 .btn-ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
 .btn-ghost:hover{border-color:var(--accent)}
 
@@ -214,7 +202,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .site-header{position:sticky;top:0;z-index:200;background:var(--surface);background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--border)}
 .header-inner{display:flex;align-items:center;gap:18px;justify-content:space-between;padding-block:12px}
 .brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--text)}
-.brand-logo{width:46px;height:46px;flex:0 0 auto;border-radius:12px;background:linear-gradient(135deg,var(--primary-600),var(--accent-strong));display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+.brand-logo{width:46px;height:46px;flex:0 0 auto;border-radius:12px;background:linear-gradient(135deg,var(--brand-from),var(--brand-to));display:grid;place-items:center;box-shadow:var(--shadow-sm)}
 .brand-logo svg{width:28px;height:28px}
 .brand-text{display:flex;flex-direction:column;line-height:1.15}
 .brand-name{font-family:var(--font-head);font-weight:700;font-size:1.22rem;color:var(--text);letter-spacing:.01em}
@@ -224,7 +212,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .icon-btn:hover{border-color:var(--accent);color:var(--accent-strong)}
 .lang-switch{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:3px}
 .lang-switch button{border:0;background:transparent;color:var(--text-soft);font-weight:600;font-family:var(--font-head);font-size:.8rem;padding:7px 10px;border-radius:8px;cursor:pointer;transition:.2s}
-.lang-switch button.active{background:var(--accent);color:#fff}
+.lang-switch button.active{background:var(--accent);color:var(--on-accent)}
 .menu-toggle{display:none}
 
 /* ---------- Nav ---------- */
@@ -250,7 +238,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .hero-stat .lbl{font-size:.8rem;color:var(--muted)}
 .hero-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:26px;box-shadow:var(--shadow);position:relative}
 .hero-card h3{font-size:1.05rem;margin-bottom:14px;display:flex;align-items:center;gap:9px}
-.hero-card .circuit{position:absolute;right:-10px;top:-10px;opacity:.5}
+.hero-card .circuit{position:absolute;inset-inline-end:-10px;top:-10px;opacity:.5}
 .hero-card ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
 .hero-card li{display:flex;gap:11px;align-items:flex-start;font-size:.94rem;color:var(--text-soft)}
 .hero-card li .chk{width:22px;height:22px;border-radius:7px;background:color-mix(in srgb,var(--accent-2) 18%,transparent);color:var(--accent-2);display:grid;place-items:center;flex:0 0 auto;font-size:.8rem;font-weight:700}
@@ -268,13 +256,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 [dir="rtl"] .feat-card::before{transform-origin:right}
 .feat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--border))}
 .feat-card:hover::before{transform:scaleX(1)}
-.feat-ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary-600),var(--accent-strong));color:#fff;margin-bottom:16px;font-size:1.4rem}
+.feat-ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--button-from),var(--button-to));color:var(--on-button);margin-bottom:16px;font-size:1.4rem}
 .feat-card h3{font-size:1.18rem;margin-bottom:9px}
 .feat-card p{color:var(--text-soft);font-size:.92rem;margin:0 0 14px}
 .feat-link{font-weight:600;font-size:.88rem;display:inline-flex;align-items:center;gap:6px}
 
 /* ---------- Layout ---------- */
-.site-layout{display:grid;grid-template-columns:1fr 340px;gap:34px;padding:46px 0 60px;align-items:start}
+.site-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:34px;padding-block:46px 60px;align-items:start}
 .content-section{min-width:0}
 
 /* ---------- Post feed / cards ---------- */
@@ -308,14 +296,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .post-meta-single b{color:var(--text-soft);font-weight:600}
 .post-hero{margin:0 0 22px;border-radius:14px;overflow:hidden;background:var(--surface-2)}
 .post-hero img{width:100%;max-height:460px;object-fit:cover}
-.post-body{font-size:1.04rem;line-height:1.85;color:var(--text)}
+.post-body{font-size:1.04rem;line-height:1.85;color:var(--text);min-width:0;overflow-wrap:anywhere}
+.post-body iframe,.post-body video,.post-body embed,.post-body object{max-width:100%}
 .post-body h2,.post-body h3{margin-top:1.6em;scroll-margin-top:90px}
 .post-body h2{padding-bottom:.3em;border-bottom:2px solid var(--border);font-size:1.5rem}
 .post-body h3{font-size:1.22rem}
 .post-body img{border-radius:12px;margin:18px 0;box-shadow:var(--shadow-sm)}
 .post-body pre{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:16px;overflow:auto;font-family:var(--font-mono);font-size:.88rem}
 .post-body blockquote{border-inline-start:4px solid var(--accent);margin:18px 0;padding:10px 18px;background:var(--surface-2);border-radius:12px;color:var(--text-soft);font-style:italic;overflow-wrap:anywhere}
-.post-body table{border-collapse:collapse;width:100%;margin:18px 0;font-size:.92rem}
+.post-body table{border-collapse:collapse;width:100%;max-width:100%;margin:18px 0;font-size:.92rem;display:block;overflow-x:auto}
 .post-body th,.post-body td{border:1px solid var(--border);padding:9px 12px;text-align:start}
 .post-body th{background:var(--surface-2)}
 .post-body ul,.post-body ol{padding-inline-start:22px}
@@ -336,7 +325,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .share-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;color:var(--text-soft);transition:.2s;cursor:pointer}
 .share-btn:hover{border-color:var(--accent);color:var(--accent-strong);transform:translateY(-2px)}
 .author-box{display:flex;gap:16px;align-items:center;background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:18px;margin-top:26px}
-.author-box .av{width:58px;height:58px;border-radius:14px;background:linear-gradient(135deg,var(--primary-600),var(--accent-strong));color:#fff;display:grid;place-items:center;font-family:var(--font-head);font-weight:700;font-size:1.3rem;flex:0 0 auto}
+.author-box .av{width:58px;height:58px;border-radius:14px;background:linear-gradient(135deg,var(--button-from),var(--button-to));color:var(--on-button);display:grid;place-items:center;font-family:var(--font-head);font-weight:700;font-size:1.3rem;flex:0 0 auto}
 .author-box .a-name{font-weight:700;color:var(--text)}
 .author-box .a-role{font-size:.85rem;color:var(--muted)}
 
@@ -366,14 +355,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .widget-title{font-size:1.02rem;margin:0 0 16px;display:flex;align-items:center;gap:9px;font-family:var(--font-head)}
 .widget-title::before{content:"";width:18px;height:3px;border-radius:3px;background:var(--accent)}
 .search-form{display:flex;gap:8px}
-.search-form input{flex:1;padding:11px 14px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:var(--font-ui);font-size:.92rem}
+.search-form input{flex:1;min-width:0;padding:11px 14px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:var(--font-ui);font-size:.92rem}
+.search-form button{flex:0 0 auto}
 .search-form input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
-.search-form button{border:0;background:linear-gradient(135deg,var(--primary-600),var(--accent-strong));color:#fff;border-radius:11px;padding:0 16px;cursor:pointer}
+.search-form button{border:0;background:linear-gradient(135deg,var(--button-from),var(--button-to));color:var(--on-button);border-radius:11px;padding:0 16px;cursor:pointer}
 .label-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .label-list a{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;border-radius:10px;background:var(--surface-2);color:var(--text-soft);font-weight:600;font-size:.9rem;transition:.2s}
-.label-list a:hover{background:var(--accent);color:#fff}
+.label-list a:hover{background:var(--accent);color:var(--on-accent)}
 .label-count{background:var(--surface-3);color:var(--text-soft);border-radius:999px;padding:2px 9px;font-size:.74rem}
-.label-list a:hover .label-count{background:rgba(255,255,255,.25);color:#fff}
+.label-list a:hover .label-count{background:var(--surface);color:var(--accent-strong)}
 .pop-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .pop-list li{display:flex;gap:12px;align-items:center}
 .pop-thumb{width:64px;height:48px;border-radius:9px;object-fit:cover;flex:0 0 auto;background:var(--surface-2)}
@@ -406,7 +396,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .footer-about p{color:#aac4d6;font-size:.92rem;margin:14px 0}
 .footer-social{display:flex;gap:10px;margin-top:14px}
 .footer-social a{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#fff;transition:.2s}
-.footer-social a:hover{background:var(--accent);color:#fff}
+.footer-social a:hover{background:var(--accent);color:var(--on-accent)}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding:18px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.84rem;color:#9fb9cc}
 .footer-bottom a{color:#cfe0ee}
 .footer-contact-line{display:block;padding:5px 0;color:#bcd6e6;font-size:.92rem}
@@ -414,7 +404,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .status-msg{font-weight:600}
 
 /* ---------- Back to top ---------- */
-.to-top{position:fixed;inset-inline-end:20px;bottom:20px;width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--primary-600),var(--accent-strong));color:#fff;border:0;display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s;z-index:300;box-shadow:var(--shadow)}
+.to-top{position:fixed;inset-inline-end:20px;bottom:20px;width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--button-from),var(--button-to));color:var(--on-button);border:0;display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s;z-index:300;box-shadow:var(--shadow)}
 .to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
 
 /* ---------- Pagination ---------- */
@@ -422,11 +412,47 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .pager a{padding:11px 20px;border-radius:11px;background:var(--surface);border:1px solid var(--border);font-weight:600;color:var(--text-soft)}
 .pager a:hover{border-color:var(--accent);color:var(--accent-strong)}
 
+/* ---------- Native Blogger components + resilience ---------- */
+.label-cloud{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.label-cloud .label-size{display:inline-flex;max-width:100%}
+.label-cloud .label-name{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:7px 11px;border:1px solid var(--border);border-radius:999px;background:var(--surface-2);color:var(--text-soft);font-weight:600;overflow-wrap:anywhere}
+.label-cloud .label-name:hover{border-color:var(--accent);color:var(--accent-strong)}
+.label-cloud .label-size-1{font-size:.76rem}
+.label-cloud .label-size-2{font-size:.84rem}
+.label-cloud .label-size-3{font-size:.92rem}
+.label-cloud .label-size-4{font-size:1rem}
+.label-cloud .label-size-5{font-size:1.08rem}
+.footer-grid .footer-label-cloud{display:flex;flex-wrap:wrap;gap:7px}
+.footer-grid .footer-label-cloud .label-size{display:inline-flex}
+.footer-grid .footer-label-cloud a{display:inline-flex;padding:5px 8px;border:1px solid rgba(255,255,255,.18);border-radius:999px}
+.blog-pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.blog-pager a{display:inline-block;padding:11px 20px;border-radius:11px;background:var(--surface);border:1px solid var(--border);font-weight:600;color:var(--text-soft)}
+.blog-pager a:hover{border-color:var(--accent);color:var(--accent-strong)}
+.no-posts-message,.status-msg-body{margin-top:22px;padding:22px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text-soft);overflow-wrap:anywhere}
+.comments .comment-block{min-width:0;flex:1}
+.comments .avatar-image-container{width:46px;height:46px;flex:0 0 auto;border-radius:12px;overflow:hidden;background:var(--surface-2)}
+.comments .avatar-image-container img{width:46px;height:46px;object-fit:cover}
+.comments .comment-author{font-weight:700;color:var(--text);overflow-wrap:anywhere}
+.comments .comment-author a{color:inherit}
+.comments .comment-body,.comments .comment-content{color:var(--text-soft);margin-top:4px;font-size:.95rem;unicode-bidi:plaintext;overflow-wrap:anywhere}
+.comments .comment-body.deleted{opacity:.65;font-style:italic}
+.comments .comment-timestamp{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+.comments .comment-timestamp a{color:var(--muted)}
+.comments .comment-footer,.comments .footer{margin-top:14px}
+.comments .comment-form{margin-top:18px;padding:18px;border:1px solid var(--border);border-radius:16px;background:var(--surface-2)}
+.comments .comment-form h4{margin:0 0 12px;font-size:1.05rem}
+.comments #comment-editor{display:block;width:100%;min-height:90px;border:0;border-radius:10px;background:var(--surface)}
+.comments .comment-actions a,.comments .comment-delete{color:var(--danger);font-size:.78rem}
+.comments .paging-control-container{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.comments .paging-control-container a{padding:7px 11px;border:1px solid var(--border);border-radius:9px;color:var(--text-soft)}
+.comments #comment-popup{max-width:100%}
+.comments iframe{max-width:100%}
+
 /* ---------- Responsive ---------- */
 @media (max-width:1024px){
   .hero-grid{grid-template-columns:1fr;gap:30px}
   .feat-grid{grid-template-columns:repeat(2,1fr)}
-  .site-layout{grid-template-columns:1fr}
+  .site-layout{grid-template-columns:minmax(0,1fr)}
   .sidebar{position:static;flex-direction:column}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
@@ -474,13 +500,47 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     <b:template-skin><![CDATA[
 body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
 .topbar-section,.header-section,.nav-section,.home-section,.content-section,.sidebar-section,.postfooter-section,.footer-about-section,.footer-links-section,.footer-cat-section,.footer-contact-section,.attribution-section{box-sizing:border-box;margin:10px;padding:14px;border:1px dashed #94a3b8;border-radius:10px;background:#fff}
-.header-section,.nav-section,.home-section{border-color:#00a3c4}
+.header-section,.nav-section,.home-section{border-color:#00738a}
 .content-section{min-height:180px}
 .sidebar-section{min-height:140px;background:#f8fafc}
 .footer-about-section,.footer-links-section,.footer-cat-section,.footer-contact-section{display:inline-block;vertical-align:top;width:22%;min-width:150px}
 .attribution-section{text-align:center}
 ]]></b:template-skin>
-    <noscript><style>.nav-list{display:flex!important}.menu-toggle,.lang-switch,#theme-toggle,.to-top,.post-share{display:none!important}</style></noscript>
+    <noscript><style>.nav-list{display:flex!important}.menu-toggle,.lang-switch,#theme-toggle,.to-top,.share-btn[data-share='copy']{display:none!important}</style></noscript>
+    <!-- Preserve Blogger's canonical/Open Graph renderer; add only complementary social metadata. -->
+    <b:defaultmarkups>
+      <b:defaultmarkup type='Common'>
+        <b:includable id='openGraphMetaData'>
+          <b:include name='super.openGraphMetaData'/>
+          <meta expr:content='data:blog.title.escaped' property='og:site_name'/>
+          <b:if cond='data:view.isSingleItem'>
+            <meta content='article' property='og:type'/>
+          <b:else/>
+            <meta content='website' property='og:type'/>
+          </b:if>
+          <meta expr:content='data:blog.localeUnderscoreDelimited' property='og:locale'/>
+          <meta expr:content='data:view.title.escaped' name='twitter:title'/>
+          <b:if cond='data:view.description'>
+            <meta expr:content='data:view.description.escaped' name='twitter:description'/>
+          <b:elseif cond='data:blog.metaDescription'/>
+            <meta expr:content='data:blog.metaDescription.escaped' name='twitter:description'/>
+          <b:else/>
+            <meta content='INFOPHONE — Formation à la maintenance GSM et smartphones à Agadir : diagnostic, réparation, électronique et ressources techniques.' name='twitter:description'/>
+          </b:if>
+          <b:if cond='data:view.featuredImage'>
+            <meta expr:content='resizeImage(data:view.featuredImage, 1200, &quot;1200:630&quot;)' name='twitter:image'/>
+            <meta expr:content='data:view.title.escaped' property='og:image:alt'/>
+            <meta expr:content='data:view.title.escaped' name='twitter:image:alt'/>
+          <b:elseif cond='not (data:widgets.Blog.first.posts any (p => p.featuredImage))'/>
+            <meta content='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzxUogeNuFgMtC5C0hSo7SJT_L4L-gZvVunqB45qKDlewjT5-OhdL7owRPnr8P2vb0pYx_4IeFzhZbsy91x7ZJE_vA1ovUAOClMaDY7bm1AoutqzUKt9Tp-mDfXIaJO6RMT-t0d5OBbs_GTH-Qhzd6g9HwnmGOwnIpwEcBEMT8Z6O_7NujHqWP1L9XvUk/w1200-h630-p-k-no-nu/White%20and%20Blue%20Modern%20Business%20Consultant%20Facebook%20Post%20(1).png' property='og:image'/>
+            <meta content='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzxUogeNuFgMtC5C0hSo7SJT_L4L-gZvVunqB45qKDlewjT5-OhdL7owRPnr8P2vb0pYx_4IeFzhZbsy91x7ZJE_vA1ovUAOClMaDY7bm1AoutqzUKt9Tp-mDfXIaJO6RMT-t0d5OBbs_GTH-Qhzd6g9HwnmGOwnIpwEcBEMT8Z6O_7NujHqWP1L9XvUk/w1200-h630-p-k-no-nu/White%20and%20Blue%20Modern%20Business%20Consultant%20Facebook%20Post%20(1).png' name='twitter:image'/>
+            <meta content='INFOPHONE — Formation GSM et smartphones à Agadir' property='og:image:alt'/>
+            <meta content='INFOPHONE — Formation GSM et smartphones à Agadir' name='twitter:image:alt'/>
+          </b:if>
+          <meta content='summary_large_image' name='twitter:card'/>
+        </b:includable>
+      </b:defaultmarkup>
+    </b:defaultmarkups>
   </head>
 
   <body>
@@ -539,10 +599,10 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
             <button type='button' data-lang='en' aria-pressed='false'>EN</button>
           </div>
           <button class='icon-btn' data-i18n-aria='theme_toggle' id='theme-toggle' type='button' aria-label='Changer de thème' aria-pressed='false'>
-            <span id='theme-ico'>🌙</span>
+            <span aria-hidden='true' id='theme-ico'>🌙</span>
           </button>
           <button aria-controls='primary-nav' aria-expanded='false' class='icon-btn menu-toggle' data-i18n-aria='menu_toggle' id='menu-toggle' type='button' aria-label='Ouvrir le menu'>
-            <span id='menu-ico'>☰</span>
+            <span aria-hidden='true' id='menu-ico'>☰</span>
           </button>
         </div>
       </div>
@@ -595,7 +655,7 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
                   <div class='hero-stat'><div class='num'>Agadir</div><div class='lbl' data-i18n='stat3'>Formation au centre</div></div>
                 </div>
               </div>
-              <aside class='hero-card'>
+              <div class='hero-card'>
                 <h3>🔧 <span data-i18n='hero_card_t'>Ce que vous maîtriserez</span></h3>
                 <ul>
                   <li><span class='chk'>✓</span> <span data-i18n='hero_c1'>Diagnostic avancé des pannes (multimètre, oscilloscope)</span></li>
@@ -604,7 +664,7 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
                   <li><span class='chk'>✓</span> <span data-i18n='hero_c4'>Flashage, déblocage &amp; logiciels</span></li>
                   <li><span class='chk'>✓</span> <span data-i18n='hero_c5'>Réparation PC portable &amp; périphériques</span></li>
                 </ul>
-              </aside>
+              </div>
             </div>
           </section>
           ]]></b:widget-setting>
@@ -665,7 +725,7 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
     </b:section>
 
     <!-- ===================== MAIN + SIDEBAR ===================== -->
-    <div class='container site-layout' id='main-content'>
+    <main class='container site-layout' id='main-content' tabindex='-1'>
       <b:section class='content-section' id='main' name='Contenu principal' showaddelement='true'>
         <b:widget id='Blog1' locked='true' title='Articles du blog' type='Blog' version='2' visible='true'>
           <b:widget-settings>
@@ -674,18 +734,24 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
             <b:widget-setting name='showLabels'>true</b:widget-setting>
             <b:widget-setting name='showCommentLink'>true</b:widget-setting>
             <b:widget-setting name='showShareButtons'>true</b:widget-setting>
-            <b:widget-setting name='showReactions'>false</b:widget-setting>
-            <b:widget-setting name='showBacklinks'>false</b:widget-setting>
           </b:widget-settings>
           <b:includable id='main' var='this'>
-            <div expr:class='data:view.isSingleItem ? &quot;post-feed post-feed-single&quot; : &quot;post-feed&quot;'>
-              <b:loop values='data:posts' var='post'>
-                <b:include data='post' name='post'/>
-              </b:loop>
-            </div>
-            <b:include cond='data:view.isMultipleItems' name='nextprev'/>
+            <b:include name='noContentPlaceholder'/>
+            <b:if cond='not data:posts.empty'>
+              <div expr:class='data:view.isSingleItem ? &quot;post-feed post-feed-single&quot; : &quot;post-feed&quot;'>
+                <b:loop values='data:posts' var='post'>
+                  <b:include data='post' name='post'/>
+                </b:loop>
+              </div>
+              <!-- Match native Blog main: pagination only on multiple-item views. -->
+              <b:if cond='data:view.isMultipleItems'>
+                <nav data-i18n-aria='pagination' aria-label='Pagination'>
+                  <b:include name='postPagination'/>
+                </nav>
+              </b:if>
+              <b:include name='status-message'/>
+            </b:if>
             <b:include name='feedLinks'/>
-            <b:include name='status-message'/>
           </b:includable>
 
           <b:includable id='breadcrumb' var='post'>
@@ -711,7 +777,7 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
                   </a>
                 </b:if>
                 <div class='post-card-body'>
-                  <b:if cond='data:post.labels'>
+                  <b:if cond='data:post.labels and data:widgets.Blog.first.allBylineItems.labels'>
                     <div class='post-labels'>
                       <b:loop values='data:post.labels' var='label'>
                         <a class='lbl' expr:href='data:label.url'><data:label.name/></a>
@@ -721,11 +787,11 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
                   <h2 class='post-title entry-title' data-auto-dir='true' dir='auto'>
                     <a expr:href='data:post.url'><data:post.title/></a>
                   </h2>
-                  <div class='post-snippet' data-auto-dir='true' dir='auto'><data:post.snippet/></div>
+                  <div class='post-snippet' data-auto-dir='true' dir='auto'><data:post.snippets.short/></div>
                   <div class='post-meta'>
-                    <span><data:post.date/></span>
-                    <span class='dot'></span>
-                    <span><data:post.author.name/></span>
+                    <b:if cond='data:widgets.Blog.first.allBylineItems.timestamp'><span><data:post.date/></span></b:if>
+                    <b:if cond='data:widgets.Blog.first.allBylineItems.timestamp and data:widgets.Blog.first.allBylineItems.author'><span class='dot' aria-hidden='true'></span></b:if>
+                    <b:if cond='data:widgets.Blog.first.allBylineItems.author'><span><data:post.author.name/></span></b:if>
                   </div>
                   <a class='read-more' expr:href='data:post.url' data-i18n='read_more'>Lire la suite →</a>
                 </div>
@@ -733,27 +799,9 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
             <b:else/>
               <article class='post-single hentry'>
                 <b:include data='post' name='breadcrumb'/>
-                <b:if cond='data:view.isPost'>
-                  <b:with value='data:blog.postImageUrl ?: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzxUogeNuFgMtC5C0hSo7SJT_L4L-gZvVunqB45qKDlewjT5-OhdL7owRPnr8P2vb0pYx_4IeFzhZbsy91x7ZJE_vA1ovUAOClMaDY7bm1AoutqzUKt9Tp-mDfXIaJO6RMT-t0d5OBbs_GTH-Qhzd6g9HwnmGOwnIpwEcBEMT8Z6O_7NujHqWP1L9XvUk/w1200-h630-p-k-no-nu/White%20and%20Blue%20Modern%20Business%20Consultant%20Facebook%20Post%20(1).png"' var='schemaImage'>
-                    <b:with value='data:blog.metaDescription ?: data:post.snippet' var='schemaDescription'>
-                      <script type='application/ld+json'><![CDATA[
-                      {
-                        "@context":"https://schema.org",
-                        "@type":"BlogPosting",
-                        "mainEntityOfPage":{"@type":"WebPage","@id":"<data:post.url.canonical json='true'/>"},
-                        "headline":"<data:post.title json='true'/>",
-                        "description":"<data:schemaDescription json='true'/>",
-                        "image":"<data:schemaImage json='true'/>",
-                        "datePublished":"<data:post.date.iso8601 json='true'/>",
-                        "author":{"@type":"Person","name":"<data:post.author.name json='true'/>"},
-                        "publisher":{"@type":"Organization","name":"<data:blog.title json='true'/>","logo":{"@type":"ImageObject","url":"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzxUogeNuFgMtC5C0hSo7SJT_L4L-gZvVunqB45qKDlewjT5-OhdL7owRPnr8P2vb0pYx_4IeFzhZbsy91x7ZJE_vA1ovUAOClMaDY7bm1AoutqzUKt9Tp-mDfXIaJO6RMT-t0d5OBbs_GTH-Qhzd6g9HwnmGOwnIpwEcBEMT8Z6O_7NujHqWP1L9XvUk/w1200-h630-p-k-no-nu/White%20and%20Blue%20Modern%20Business%20Consultant%20Facebook%20Post%20(1).png"}}
-                      }
-                      ]]></script>
-                    </b:with>
-                  </b:with>
-                </b:if>
+                <b:include cond='data:view.isPost' data='post' name='postMetadataJSON'/>
                 <header class='post-header'>
-                  <b:if cond='data:post.labels'>
+                  <b:if cond='data:post.labels and data:widgets.Blog.first.allBylineItems.labels'>
                     <div class='post-labels'>
                       <b:loop values='data:post.labels' var='label'>
                         <a class='lbl' expr:href='data:label.url'><data:label.name/></a>
@@ -762,10 +810,10 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
                   </b:if>
                   <h1 class='post-title entry-title' data-auto-dir='true' dir='auto'><data:post.title/></h1>
                   <div class='post-meta-single'>
-                    <span>📅 <b><data:post.date/></b></span>
-                    <span>✍️ <b><data:post.author.name/></b></span>
-                    <b:if cond='data:post.allowComments'>
-                      <a expr:href='data:post.commentsUrl'><span>💬 <data:post.numberOfComments/></span></a>
+                    <b:if cond='data:widgets.Blog.first.allBylineItems.timestamp'><span>📅 <b><data:post.date/></b></span></b:if>
+                    <b:if cond='data:widgets.Blog.first.allBylineItems.author'><span>✍️ <b><data:post.author.name/></b></span></b:if>
+                    <b:if cond='data:post.allowComments and data:widgets.Blog.first.allBylineItems.comments'>
+                      <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'><span>💬 <data:post.numberOfComments/></span></a>
                     </b:if>
                   </div>
                 </header>
@@ -778,7 +826,7 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
 
                 <div class='post-body entry-content' data-auto-dir='true' dir='auto' expr:id='&quot;post-body-&quot; + data:post.id'><data:post.body/></div>
 
-                <b:if cond='data:post.labels'>
+                <b:if cond='data:post.labels and data:widgets.Blog.first.allBylineItems.labels'>
                   <div class='post-tags'>
                     <span class='tag-lbl' data-i18n='tags_lbl'>Étiquettes :</span>
                     <b:loop values='data:post.labels' var='label'>
@@ -787,154 +835,55 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
                   </div>
                 </b:if>
 
-                <div class='post-share'>
-                  <span class='share-lbl' data-i18n='share_lbl'>Partager :</span>
-                  <button class='share-btn' data-share='facebook' expr:data-url='data:post.url' data-i18n-aria='share_facebook' type='button' aria-label='Facebook'>f</button>
-                  <button class='share-btn' data-share='twitter' expr:data-url='data:post.url' data-i18n-aria='share_twitter' type='button' aria-label='X'>𝕏</button>
-                  <button class='share-btn' data-share='whatsapp' expr:data-url='data:post.url' data-i18n-aria='share_whatsapp' type='button' aria-label='WhatsApp'>➤</button>
-                  <button class='share-btn' data-share='copy' expr:data-url='data:post.url' data-i18n-aria='share_copy' type='button' aria-label='Copier'>⧉</button>
-                </div>
-
-                <div class='author-box'>
-                  <span class='av'>IP</span>
-                  <div>
-                    <div class='a-name'><data:post.author.name/></div>
-                    <b:if cond='data:post.author.aboutMe'>
-                      <div class='a-role'><data:post.author.aboutMe/></div>
-                    <b:else/>
-                      <div class='a-role'>INFOPHONE · Agadir</div>
+                <b:if cond='data:widgets.Blog.first.allBylineItems.share'>
+                  <div class='post-share'>
+                    <span class='share-lbl' data-i18n='share_lbl'>Partager :</span>
+                    <b:if cond='data:post.shareUrl'>
+                      <a class='share-btn' data-share='facebook' expr:href='appendParams(data:post.shareUrl, { target: &quot;facebook&quot; })' data-i18n-aria='share_facebook' aria-label='Facebook' rel='noopener noreferrer nofollow' target='_blank'>f</a>
+                      <a class='share-btn' data-share='twitter' expr:href='appendParams(data:post.shareUrl, { target: &quot;twitter&quot; })' data-i18n-aria='share_twitter' aria-label='X' rel='noopener noreferrer nofollow' target='_blank'>𝕏</a>
                     </b:if>
+                    <a class='share-btn' data-share='whatsapp' expr:href='params(&quot;https://wa.me/&quot;, { text: (data:post.title + &quot; &quot; + data:post.url.canonical) })' data-i18n-aria='share_whatsapp' aria-label='WhatsApp' rel='noopener noreferrer nofollow' target='_blank'>➤</a>
+                    <button class='share-btn' data-share='copy' expr:data-url='data:post.url.canonical' data-i18n-aria='share_copy' type='button' aria-label='Copier'>⧉</button>
+                    <span class='sr-only' id='share-feedback' role='status' aria-live='polite' aria-atomic='true'></span>
                   </div>
-                </div>
+                </b:if>
+
+                <b:if cond='data:widgets.Blog.first.allBylineItems.author'>
+                  <div class='author-box'>
+                    <span class='av' aria-hidden='true'>IP</span>
+                    <div>
+                      <div class='a-name'><data:post.author.name/></div>
+                      <b:if cond='data:post.author.aboutMe'>
+                        <div class='a-role'><data:post.author.aboutMe/></div>
+                      <b:else/>
+                        <div class='a-role'>INFOPHONE · Agadir</div>
+                      </b:if>
+                    </div>
+                  </div>
+                </b:if>
 
                 <b:include data='post' name='commentPicker'/>
               </article>
             </b:if>
           </b:includable>
 
-          <b:includable id='commentPicker' var='post'>
-            <b:if cond='data:post.allowComments'>
-              <b:if cond='data:post.showThreadedComments'>
-                <b:include data='post' name='threadedComments'/>
-              <b:else/>
-                <b:include data='post' name='comments'/>
-                <b:include data='post' name='comment-form'/>
-              </b:if>
-            </b:if>
-          </b:includable>
-
-          <b:includable id='threadedComments' var='post'>
-            <section class='comments threaded' expr:data-num-comments='data:post.numberOfComments' id='comments'>
-              <h3><data:messages.comments/> (<data:post.numberOfComments/>)</h3>
-              <div class='comments-content'>
-                <b:if cond='data:post.embedCommentForm'>
-                  <b:include data='post' name='threadedCommentJs'/>
-                </b:if>
-                <div id='comment-holder'><data:post.commentHtml/></div>
-              </div>
-              <b:if cond='data:post.allowNewComments'>
-                <b:include data='post' name='comment-form'/>
-              <b:else/>
-                <p class='comments-closed'><data:post.noNewCommentsText/></p>
-              </b:if>
-            </section>
-          </b:includable>
-
-          <b:includable id='threadedCommentJs' var='post'>
-            <script async='async' expr:src='data:post.commentSrc' type='text/javascript'></script>
-            <b:template-script inline='true' name='threaded_comments'/>
-            <script type='text/javascript'>
-              blogger.widgets.blog.initThreadedComments(
-                  <data:post.commentJso/>,
-                  <data:post.commentMsgs/>,
-                  <data:post.commentConfig/>);
-            </script>
-          </b:includable>
-
-          <b:includable id='comments' var='post'>
-            <b:if cond='data:post.allowComments'>
-              <section class='comments' id='comments'>
-                <h3><data:messages.comments/> (<data:post.numberOfComments/>)</h3>
-                <b:if cond='data:post.comments'>
-                <b:loop values='data:post.comments' var='comment'>
-                  <article class='comment' expr:id='&quot;comment-&quot; + data:comment.id'>
-                    <b:if cond='data:comment.authorAvatarSrc'>
-                      <img class='comment-avatar' expr:alt='data:comment.author' expr:src='data:comment.authorAvatarSrc' loading='lazy'/>
-                    <b:else/>
-                      <span class='comment-avatar comment-avatar-fallback' aria-hidden='true'>👤</span>
-                    </b:if>
-                    <div class='comment-main'>
-                      <div class='comment-byline'>
-                        <span class='comment-author'><data:comment.author/></span>
-                        <a class='comment-date' expr:href='data:comment.url'><data:comment.timestamp/></a>
-                      </div>
-                      <div class='comment-content' data-auto-dir='true' dir='auto'><data:comment.body/></div>
-                      <b:if cond='data:comment.deleteUrl'>
-                        <a class='comment-delete' expr:href='data:comment.deleteUrl' data-i18n='comment_delete'>Supprimer</a>
-                      </b:if>
-                    </div>
-                  </article>
-                </b:loop>
-                </b:if>
-              </section>
-            </b:if>
-          </b:includable>
-
-          <b:includable id='comment-form' var='post'>
-            <b:if cond='data:post.allowNewComments'>
-              <div class='comment-form-wrap' id='comment-form'>
-                <h3><data:messages.postAComment/></h3>
-                <b:if cond='data:post.embedCommentForm'>
-                  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
-                  <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'></iframe>
-                  <data:post.cmtfpIframe/>
-                  <script type='text/javascript'>
-                    BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
-                  </script>
-                <b:else/>
-                  <a class='btn btn-primary' expr:href='data:post.commentFormIframeSrc' data-i18n='post_comment'>Poster un commentaire</a>
-                </b:if>
-              </div>
-            <b:else/>
-              <b:if cond='data:post.allowComments'>
-                <p class='comments-closed'><data:post.noNewCommentsText/></p>
-              </b:if>
-            </b:if>
-          </b:includable>
-
-          <b:includable id='nextprev'>
-            <b:if cond='data:newerPageUrl or data:olderPageUrl'>
-              <nav class='pager' data-i18n-aria='pagination' aria-label='Pagination'>
-                <span>
-                  <b:if cond='data:newerPageUrl'>
-                    <a expr:href='data:newerPageUrl'>← <data:messages.newerPosts/></a>
-                  </b:if>
-                </span>
-                <span>
-                  <b:if cond='data:olderPageUrl'>
-                    <a expr:href='data:olderPageUrl'><data:messages.olderPosts/> →</a>
-                  </b:if>
-                </span>
-              </nav>
-            </b:if>
-          </b:includable>
-
-          <b:includable id='feedLinks'>
-            <b:if cond='data:feedLinks'>
-              <div class='feed-links'>
-                <span data-i18n='feed_lbl'>Flux :</span>
-                <b:loop values='data:feedLinks' var='f'>
-                  <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' rel='noopener' target='_blank'><data:f.name/></a>
-                </b:loop>
-              </div>
-            </b:if>
+          <b:includable id='feedLinksBody' var='links'>
+            <b:comment render='false'>Native feedLinks chooses blog feeds or per-post comment feeds.</b:comment>
+            <div class='feed-links'>
+              <span data-i18n='feed_lbl'>Flux :</span>
+              <b:loop values='data:links' var='f'>
+                <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' rel='noopener noreferrer' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+              </b:loop>
+            </div>
           </b:includable>
 
           <b:includable id='status-message'>
-            <b:if cond='data:blog.searchLabel'>
-              <div class='status-msg'><data:blog.searchLabel.name/></div>
-            <b:elseif cond='data:blog.pageType == &quot;archive&quot;'/>
-              <div class='status-msg'><data:blog.pageName/></div>
+            <b:if cond='data:view.isLabelSearch'>
+              <div class='status-msg'><data:view.search.label/></div>
+            <b:elseif cond='data:view.isSearch and data:view.search.query'/>
+              <div class='status-msg'><data:view.search.resultsMessage/></div>
+            <b:elseif cond='data:view.isArchive'/>
+              <div class='status-msg'><data:view.archive.rangeMessage/></div>
             </b:if>
           </b:includable>
         </b:widget>
@@ -962,25 +911,44 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
           <b:widget id='Label1' locked='false' title='Catégories' type='Label' version='2' visible='true'>
             <b:widget-settings>
               <b:widget-setting name='display'>LIST</b:widget-setting>
+              <b:widget-setting name='showType'>ALL</b:widget-setting>
               <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
               <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
             </b:widget-settings>
             <b:includable id='title'>
               <h2 class='widget-title'><data:title/></h2>
             </b:includable>
-            <b:includable id='main'>
+            <b:includable id='main' var='this'>
               <div class='widget'>
                 <b:include name='title'/>
-                <ul class='label-list'>
-                  <b:loop values='data:labels' var='label'>
-                    <li>
-                      <a expr:href='data:label.url'>
-                        <span class='label-name'><data:label.name/></span>
-                        <span class='label-count'><data:label.count/></span>
-                      </a>
-                    </li>
-                  </b:loop>
-                </ul>
+                <div expr:class='data:this.display + &quot;-label-widget-content&quot;'>
+                  <b:include cond='data:this.display == &quot;cloud&quot;' name='cloud'/>
+                  <b:include cond='data:this.display != &quot;cloud&quot;' name='list'/>
+                </div>
+              </div>
+            </b:includable>
+            <b:includable id='list'>
+              <ul class='label-list'>
+                <b:loop values='data:labels' var='label'>
+                  <li>
+                    <a expr:href='data:label.url'>
+                      <span class='label-name'><data:label.name/></span>
+                      <b:if cond='data:this.showFreqNumbers'><span class='label-count'><data:label.count/></span></b:if>
+                    </a>
+                  </li>
+                </b:loop>
+              </ul>
+            </b:includable>
+            <b:includable id='cloud'>
+              <div class='label-cloud'>
+                <b:loop values='data:labels' var='label'>
+                  <span expr:class='&quot;label-size label-size-&quot; + data:label.cssSize'>
+                    <a class='label-name' expr:href='data:label.url'>
+                      <data:label.name/>
+                      <b:if cond='data:this.showFreqNumbers'><span class='label-count'><data:label.count/></span></b:if>
+                    </a>
+                  </span>
+                </b:loop>
               </div>
             </b:includable>
           </b:widget>
@@ -995,23 +963,27 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
             <b:includable id='title'>
               <h2 class='widget-title'><data:title/></h2>
             </b:includable>
-            <b:includable id='main'>
-              <div class='widget'>
-                <b:include name='title'/>
-                <ul class='pop-list'>
-                  <b:loop values='data:posts' var='post'>
-                    <li>
-                      <b:if cond='data:post.featuredImage'>
-                        <img class='pop-thumb' expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/>
-                      </b:if>
-                      <div>
-                        <a class='pop-title' data-auto-dir='true' dir='auto' expr:href='data:post.url'><data:post.title/></a>
-                        <div class='pop-meta'><data:post.date/></div>
-                      </div>
-                    </li>
-                  </b:loop>
-                </ul>
-              </div>
+            <b:includable id='main' var='this'>
+              <b:if cond='data:posts any (p => p.id != data:view.postId)'>
+                <div class='widget'>
+                  <b:include name='title'/>
+                  <ul class='pop-list'>
+                    <b:loop values='data:posts where (p => p.id != data:view.postId)' var='post'>
+                      <li>
+                        <b:if cond='data:this.postDisplay.showFeaturedImage and data:post.featuredImage'>
+                          <img class='pop-thumb' expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/>
+                        </b:if>
+                        <div>
+                          <b:if cond='data:this.postDisplay.showTitle'><a class='pop-title' data-auto-dir='true' dir='auto' expr:href='data:post.url'><data:post.title/></a></b:if>
+                          <b:if cond='data:this.postDisplay.showDate'><div class='pop-meta'><data:post.date/></div></b:if>
+                          <b:if cond='data:this.postDisplay.showAuthor'><div class='pop-meta'><data:post.author.name/></div></b:if>
+                          <b:if cond='data:this.postDisplay.showSnippet'><div class='pop-snippet'><data:post.snippets.short/></div></b:if>
+                        </div>
+                      </li>
+                    </b:loop>
+                  </ul>
+                </div>
+              </b:if>
             </b:includable>
           </b:widget>
 
@@ -1026,18 +998,25 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
             <b:includable id='title'>
               <h2 class='widget-title'><data:title/></h2>
             </b:includable>
-            <b:includable id='main'>
-              <div class='widget'>
-                <b:include name='title'/>
-                <b:if cond='data:post'>
-                  <a class='featured-link' expr:href='data:post.url'>
-                    <b:if cond='data:post.featuredImage'>
-                      <img expr:alt='data:post.title' expr:src='data:post.featuredImage'/>
-                    </b:if>
-                    <span class='featured-title' data-auto-dir='true' dir='auto'><data:post.title/></span>
-                  </a>
-                </b:if>
-              </div>
+            <b:includable id='main' var='this'>
+              <b:if cond='data:posts any (p => p.id != data:view.postId)'>
+                <div class='widget'>
+                  <b:include name='title'/>
+                  <b:loop values='data:posts where (p => p.id != data:view.postId)' var='post'>
+                    <article class='featured-post'>
+                      <b:if cond='data:this.postDisplay.showFeaturedImage and data:post.featuredImage'>
+                        <a class='featured-image' expr:href='data:post.url'><img expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/></a>
+                      </b:if>
+                      <b:if cond='data:this.postDisplay.showTitle and data:post.title != &quot;&quot;'>
+                        <a class='featured-link' expr:href='data:post.url'><span class='featured-title' data-auto-dir='true' dir='auto'><data:post.title/></span></a>
+                      </b:if>
+                      <b:if cond='data:this.postDisplay.showDate'><div class='post-meta'><data:post.date/></div></b:if>
+                      <b:if cond='data:this.postDisplay.showAuthor'><div class='post-meta'><data:post.author.name/></div></b:if>
+                      <b:if cond='data:this.postDisplay.showSnippet'><div class='post-snippet' data-auto-dir='true' dir='auto'><data:post.snippets.short/></div></b:if>
+                    </article>
+                  </b:loop>
+                </div>
+              </b:if>
             </b:includable>
           </b:widget>
 
@@ -1057,7 +1036,7 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
           </b:widget>
         </b:section>
       </aside>
-    </div>
+    </main>
 
     <!-- ===================== POST FOOTER (popular) ===================== -->
     <div class='container'>
@@ -1072,22 +1051,27 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
           <b:includable id='title'>
             <h2 class='widget-title' style='margin:0 0 18px'><data:title/></h2>
           </b:includable>
-          <b:includable id='main'>
+          <b:includable id='main' var='this'>
             <b:if cond='data:view.isPost'>
-              <b:include name='title'/>
-              <div class='related-grid'>
-                <b:loop values='data:posts' var='post'>
-                  <article class='post-card'>
-                    <b:if cond='data:post.featuredImage'>
-                      <a class='post-thumb' expr:href='data:post.url'><img expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/></a>
-                    </b:if>
-                    <div class='post-card-body'>
-                      <h2 class='post-title' data-auto-dir='true' dir='auto' style='font-size:1.02rem'><a expr:href='data:post.url'><data:post.title/></a></h2>
-                      <div class='post-meta'><span><data:post.date/></span></div>
-                    </div>
-                  </article>
-                </b:loop>
-              </div>
+              <b:if cond='data:posts any (p => p.id != data:view.postId)'>
+                <b:include name='title'/>
+                <div class='related-grid'>
+                  <!-- Popular posts, excluding the current article; not a semantic-relatedness algorithm. -->
+                  <b:loop values='data:posts where (p => p.id != data:view.postId)' var='post'>
+                    <article class='post-card'>
+                      <b:if cond='data:this.postDisplay.showFeaturedImage and data:post.featuredImage'>
+                        <a class='post-thumb' expr:href='data:post.url'><img expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/></a>
+                      </b:if>
+                      <div class='post-card-body'>
+                        <b:if cond='data:this.postDisplay.showTitle'><h2 class='post-title' data-auto-dir='true' dir='auto' style='font-size:1.02rem'><a expr:href='data:post.url'><data:post.title/></a></h2></b:if>
+                        <b:if cond='data:this.postDisplay.showDate'><div class='post-meta'><span><data:post.date/></span></div></b:if>
+                        <b:if cond='data:this.postDisplay.showAuthor'><div class='post-meta'><data:post.author.name/></div></b:if>
+                        <b:if cond='data:this.postDisplay.showSnippet'><div class='post-snippet'><data:post.snippets.short/></div></b:if>
+                      </div>
+                    </article>
+                  </b:loop>
+                </div>
+              </b:if>
             </b:if>
           </b:includable>
         </b:widget>
@@ -1141,15 +1125,24 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
             <b:widget id='Label2' locked='false' title='Catégories' type='Label' version='2' visible='true'>
               <b:widget-settings>
                 <b:widget-setting name='display'>LIST</b:widget-setting>
+                <b:widget-setting name='showType'>ALL</b:widget-setting>
                 <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
                 <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
               </b:widget-settings>
-              <b:includable id='main'>
+              <b:includable id='main' var='this'>
                 <div>
                   <h4 data-i18n='f_cat'>Catégories</h4>
-                  <b:loop values='data:labels' var='label'>
-                    <a expr:href='data:label.url'><data:label.name/></a>
-                  </b:loop>
+                  <div expr:class='data:this.display == &quot;cloud&quot; ? &quot;label-cloud footer-label-cloud&quot; : &quot;footer-label-list&quot;'>
+                    <b:loop values='data:labels' var='label'>
+                      <b:if cond='data:this.display == &quot;cloud&quot;'>
+                        <span expr:class='&quot;label-size label-size-&quot; + data:label.cssSize'>
+                          <a expr:href='data:label.url'><data:label.name/><b:if cond='data:this.showFreqNumbers'> (<data:label.count/>)</b:if></a>
+                        </span>
+                      <b:else/>
+                        <a expr:href='data:label.url'><data:label.name/><b:if cond='data:this.showFreqNumbers'> (<data:label.count/>)</b:if></a>
+                      </b:if>
+                    </b:loop>
+                  </div>
                 </div>
               </b:includable>
             </b:widget>
@@ -1215,8 +1208,8 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
           f3_t:"Bibliothèque Technique", f3_d:"Tutoriels, astuces et retours d’atelier : consultez les ressources techniques publiées par le centre.", f3_l:"Lire",
           f4_t:"Centre d’Outils Électronique", f4_d:"Station de soudure, multimètre, oscilloscope, alimentation : le bon outil, bien utilisé.", f4_l:"Équiper",
           w_search:"Recherche", search_placeholder:"Rechercher…", search_label:"Rechercher", read_more:"Lire la suite →", tags_lbl:"Étiquettes :", share_lbl:"Partager :",
-          share_facebook:"Partager sur Facebook", share_twitter:"Partager sur X", share_whatsapp:"Partager sur WhatsApp", share_copy:"Copier le lien",
-          breadcrumb:"Fil d’Ariane", pagination:"Pagination", feed_lbl:"Flux :", post_comment:"Poster un commentaire", comment_delete:"Supprimer", back_to_top:"Retour en haut", toc_title:"Sommaire",
+          share_facebook:"Partager sur Facebook", share_twitter:"Partager sur X", share_whatsapp:"Partager sur WhatsApp", share_copy:"Copier le lien", share_copied:"Lien copié.", share_copy_failed:"Copie impossible. Sélectionnez l’adresse depuis la barre du navigateur.",
+          breadcrumb:"Fil d’Ariane", pagination:"Pagination", feed_lbl:"Flux :", back_to_top:"Retour en haut", toc_title:"Sommaire",
           cta_t:"Parlons de votre formation", cta_d:"Contactez le centre pour connaître les programmes, les horaires et les modalités d’inscription.", cta_b:"Demander des informations via WhatsApp",
           f_about:"INFOPHONE Formation", f_about_d:"Centre de formation à la maintenance GSM, smartphones et électronique à Agadir. Consultez les articles pour les programmes et contactez le centre pour les inscriptions.",
           f_links:"Liens utiles", f_cat:"Catégories", f_contact:"Contact", f_rights:"Tous droits réservés.", powered_by:"Propulsé par"
@@ -1236,8 +1229,8 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
           f3_t:"المكتبة التقنية", f3_d:"دروس ونصائح وتجارب ورشة: اطلع على الموارد التقنية التي ينشرها المركز.", f3_l:"اقرأ",
           f4_t:"مركز أدوات الإلكترونيات", f4_d:"محطة لحام، مولتي متر، مذبذب ومصدر طاقة: الأداة المناسبة والاستعمال الصحيح.", f4_l:"تعرف على الأدوات",
           w_search:"بحث", search_placeholder:"ابحث…", search_label:"بحث", read_more:"اقرأ المزيد ←", tags_lbl:"الوسوم:", share_lbl:"مشاركة:",
-          share_facebook:"المشاركة على فيسبوك", share_twitter:"المشاركة على X", share_whatsapp:"المشاركة على واتساب", share_copy:"نسخ الرابط",
-          breadcrumb:"مسار التنقل", pagination:"ترقيم الصفحات", feed_lbl:"التغذية:", post_comment:"أضف تعليقاً", comment_delete:"حذف", back_to_top:"العودة إلى الأعلى", toc_title:"الفهرس",
+          share_facebook:"المشاركة على فيسبوك", share_twitter:"المشاركة على X", share_whatsapp:"المشاركة على واتساب", share_copy:"نسخ الرابط", share_copied:"تم نسخ الرابط.", share_copy_failed:"تعذر النسخ. حدد العنوان من شريط المتصفح.",
+          breadcrumb:"مسار التنقل", pagination:"ترقيم الصفحات", feed_lbl:"التغذية:", back_to_top:"العودة إلى الأعلى", toc_title:"الفهرس",
           cta_t:"لنتحدث عن تكوينك", cta_d:"اتصل بالمركز لمعرفة البرامج والأوقات وشروط التسجيل.", cta_b:"اطلب المعلومات عبر واتساب",
           f_about:"تكوين INFOPHONE", f_about_d:"مركز تكوين في صيانة GSM والهواتف الذكية والإلكترونيات بأكادير. اطلع على المقالات لمعرفة البرامج واتصل بالمركز للتسجيل.",
           f_links:"روابط مفيدة", f_cat:"التصنيفات", f_contact:"اتصل بنا", f_rights:"جميع الحقوق محفوظة.", powered_by:"مشغّل بواسطة"
@@ -1257,8 +1250,8 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
           f3_t:"Technical Library", f3_d:"Tutorials, tips and workshop notes: browse the technical resources published by the center.", f3_l:"Read",
           f4_t:"Electronics Tools Center", f4_d:"Soldering station, multimeter, oscilloscope and power supply: the right tool, used correctly.", f4_l:"View tools",
           w_search:"Search", search_placeholder:"Search…", search_label:"Search", read_more:"Read more →", tags_lbl:"Tags:", share_lbl:"Share:",
-          share_facebook:"Share on Facebook", share_twitter:"Share on X", share_whatsapp:"Share on WhatsApp", share_copy:"Copy link",
-          breadcrumb:"Breadcrumb", pagination:"Pagination", feed_lbl:"Feeds:", post_comment:"Post a comment", comment_delete:"Delete", back_to_top:"Back to top", toc_title:"Contents",
+          share_facebook:"Share on Facebook", share_twitter:"Share on X", share_whatsapp:"Share on WhatsApp", share_copy:"Copy link", share_copied:"Link copied.", share_copy_failed:"Copy failed. Select the address from the browser bar.",
+          breadcrumb:"Breadcrumb", pagination:"Pagination", feed_lbl:"Feeds:", back_to_top:"Back to top", toc_title:"Contents",
           cta_t:"Let’s discuss your training", cta_d:"Contact the center for programs, schedules and registration details.", cta_b:"Request information via WhatsApp",
           f_about:"INFOPHONE Training", f_about_d:"GSM, smartphone and electronics maintenance training center in Agadir. Read the articles for programs and contact the center for registration.",
           f_links:"Useful links", f_cat:"Categories", f_contact:"Contact", f_rights:"All rights reserved.", powered_by:"Powered by"
@@ -1336,8 +1329,12 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
         langBtns[l].addEventListener("click",function(){applyLang(this.getAttribute("data-lang"));});
       }
 
-      var savedLang = "fr";
-      try{savedLang = localStorage.getItem("ip_lang") || "fr";}catch(e){}
+      var savedLang = null;
+      try{savedLang = localStorage.getItem("ip_lang");}catch(e){}
+      if(savedLang !== "fr" && savedLang !== "ar" && savedLang !== "en"){
+        var nativeLang = (html.getAttribute("lang") || "fr").toLowerCase().split("-")[0];
+        savedLang = (nativeLang === "ar" || nativeLang === "en") ? nativeLang : "fr";
+      }
       applyLang(savedLang);
       applyTheme(html.getAttribute("data-theme") || "light");
       applyAutoDirection();
@@ -1358,7 +1355,12 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
       if(menuBtn && navList){
         menuBtn.addEventListener("click",function(){setMenu(!navList.classList.contains("open"));});
         navList.addEventListener("click",function(event){if(event.target.closest("a")) setMenu(false);});
-        document.addEventListener("keydown",function(event){if(event.key === "Escape") setMenu(false);});
+        document.addEventListener("keydown",function(event){
+          if(event.key === "Escape" && navList.classList.contains("open")){
+            setMenu(false);
+            menuBtn.focus();
+          }
+        });
         window.addEventListener("resize",function(){if(window.innerWidth > 760) setMenu(false);});
       }
 
@@ -1384,25 +1386,21 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
         return ok;
       }
       function copyFeedback(button,ok){
+        var feedback = document.getElementById("share-feedback");
+        if(feedback) feedback.textContent = I18N[currentLang][ok ? "share_copied" : "share_copy_failed"];
         if(!button.getAttribute("data-original-label")) button.setAttribute("data-original-label",button.textContent);
         button.textContent = ok ? "✓" : "!";
         window.setTimeout(function(){button.textContent = button.getAttribute("data-original-label");},1600);
       }
-      var shareBtns = document.querySelectorAll("[data-share]");
-      for(var s=0;s<shareBtns.length;s++){
-        shareBtns[s].addEventListener("click",function(){
-          var type = this.getAttribute("data-share");
-          var url = this.getAttribute("data-url") || location.href;
-          var title = document.title;
-          if(type === "facebook") window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url),"_blank","noopener,noreferrer");
-          else if(type === "twitter") window.open("https://twitter.com/intent/tweet?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(title),"_blank","noopener,noreferrer");
-          else if(type === "whatsapp") window.open("https://wa.me/?text=" + encodeURIComponent(title + " " + url),"_blank","noopener,noreferrer");
-          else if(type === "copy"){
-            var button = this;
-            if(navigator.clipboard && window.isSecureContext){
-              navigator.clipboard.writeText(url).then(function(){copyFeedback(button,true);},function(){copyFeedback(button,fallbackCopy(url));});
-            }else copyFeedback(button,fallbackCopy(url));
-          }
+      /* Social anchors work without JavaScript; only clipboard needs enhancement. */
+      var copyBtn = document.querySelector("[data-share='copy']");
+      if(copyBtn){
+        copyBtn.addEventListener("click",function(){
+          var button = this;
+          var url = button.getAttribute("data-url") || location.href;
+          if(navigator.clipboard && window.isSecureContext){
+            navigator.clipboard.writeText(url).then(function(){copyFeedback(button,true);},function(){copyFeedback(button,fallbackCopy(url));});
+          }else copyFeedback(button,fallbackCopy(url));
         });
       }
 
@@ -1428,12 +1426,29 @@ body{background:#eef3f9;color:#0f1b2d;font-family:Inter,Arial,sans-serif}
         heading.textContent = I18N[currentLang].toc_title;
         toc.appendChild(heading);
         var list = document.createElement("ol");
+        var idCounts = Object.create(null);
+        var idNodes = document.querySelectorAll("[id]");
+        for(var n=0;n<idNodes.length;n++){
+          var existingId = idNodes[n].id;
+          idCounts[existingId] = (idCounts[existingId] || 0) + 1;
+        }
         for(var k=0;k<heads.length;k++){
-          if(!heads[k].id) heads[k].id = "section-" + (k+1);
+          var baseId = heads[k].id || ((body.id || "post") + "-section-" + (k+1));
+          var headingId = baseId;
+          var suffix = 2;
+          while(idCounts[headingId] > (heads[k].id === headingId ? 1 : 0)){
+            headingId = baseId + "-" + suffix;
+            suffix++;
+          }
+          if(heads[k].id !== headingId){
+            if(heads[k].id) idCounts[heads[k].id]--;
+            heads[k].id = headingId;
+            idCounts[headingId] = (idCounts[headingId] || 0) + 1;
+          }
           var item = document.createElement("li");
           if(heads[k].tagName.toLowerCase() === "h3") item.className = "toc-level-3";
           var link = document.createElement("a");
-          link.href = "#" + heads[k].id;
+          link.setAttribute("href","#" + encodeURIComponent(heads[k].id));
           link.textContent = heads[k].textContent;
           item.appendChild(link);
           list.appendChild(item);

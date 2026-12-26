@@ -58,8 +58,8 @@ Widget Blog natif et verrouillé. Il fournit :
 - les cartes sur les pages multiples ;
 - l’article complet sur une page individuelle ;
 - les labels, dates, auteurs, URLs et corps d’articles ;
-- la pagination et les flux ;
-- les commentaires standard ou threaded selon Blogger.
+- la pagination native uniquement sur les vues multiples non vides, et les flux via `feedLinks` ;
+- les commentaires standard ou threaded par délégation à `commentPicker`, sans renderer local.
 
 Ne le remplacez pas par du HTML copié depuis le site public. Les réglages Blogger sont déclarés pour la compatibilité, mais le balisage personnalisé contrôle la présentation : certains interrupteurs génériques peuvent ne pas modifier tous les éléments personnalisés. Pour changer la structure des articles, modifiez les `b:includable` de `Blog1` dans une copie du XML.
 
@@ -71,7 +71,9 @@ Réglages initiaux :
 - nombres d’articles affichés ;
 - tri `ALPHA`.
 
-Les labels et URLs viennent de Blogger. Pour renommer une catégorie, modifiez le label dans les articles, pas uniquement son titre dans le widget.
+Les labels et URLs viennent de Blogger via `data:labels`. Les deux widgets utilisent `main var='this'` et le réglage natif `showFreqNumbers`. Pour renommer une catégorie, modifiez le label dans les articles, pas uniquement son titre dans le widget.
+
+Le réglage Layout est `LIST` ou `CLOUD` en majuscules ; le runtime natif compare `list`/`cloud` en minuscules. Testez **Label1 et Label2 dans les deux modes**, avec et sans nombres d’articles. Ce pattern est source-confirmé, mais pas encore validé par un rendu Blogger du candidat.
 
 ### 4.3 `PopularPosts1` et `PopularPosts2`
 
@@ -82,9 +84,9 @@ Les labels et URLs viennent de Blogger. Pour renommer une catégorie, modifiez l
 | Extraits | Non | Non |
 | Période | `ALL_TIME` | `ALL_TIME` |
 
-La sélection et le classement sont ceux du widget natif Blogger. `PopularPosts2` est limité à `data:view.isPost` et ne constitue pas un moteur de recommandations par similarité.
+La sélection et le classement sont ceux du widget natif Blogger. `PopularPosts1`, `PopularPosts2` et `FeaturedPost1` excluent `data:view.postId` avec le motif natif `data:posts where (p => p.id != data:view.postId)`. `PopularPosts2` est en outre limité à `data:view.isPost` et ne constitue pas un moteur de recommandations par similarité.
 
-Si la liste est vide, vérifiez les statistiques/autorisations du widget Popular Posts et sa configuration dans Layout.
+Chacun de ces trois rendus possède une garde `data:posts any (p => p.id != data:view.postId)` : titre, liste et grille sont masqués si l’exclusion ne laisse aucun article. Sur un post, cela peut réduire le nombre affiché à N−1. Si une liste attendue est vide, vérifiez les statistiques/autorisations et la configuration dans Layout.
 
 ### 4.4 `FeaturedPost1`
 
@@ -97,7 +99,7 @@ Configuration initiale :
 
 Pour choisir un article précis, ouvrez le widget dans Layout, sélectionnez l’article dans l’interface Blogger et désactivez le mode « article le plus récent ». Évitez d’inventer un ID dans le XML.
 
-Le composant reste lisible avec ou sans image : le titre est placé sous l’image plutôt que dans un overlay qui pourrait masquer le contenu.
+Le composant reste lisible avec ou sans image : le titre est placé sous l’image plutôt que dans un overlay. Comme pour PopularPosts, l’article courant est exclu et tout le contenu personnalisé est masqué si le filtre ne laisse aucun article.
 
 ### 4.5 `Header1` et `Attribution1`
 
@@ -113,9 +115,9 @@ Le composant reste lisible avec ou sans image : le titre est placé sous l’ima
 | Article complet | Page individuelle, branche contraire des pages multiples |
 | Breadcrumb | Dans l’includable de l’article individuel |
 | `PopularPosts2` | `data:view.isPost` |
-| Pagination | `data:view.isMultipleItems` |
-| Commentaires | Article/page individuel avec commentaires autorisés |
-| Threaded comments | `data:post.showThreadedComments` |
+| Pagination | `not data:posts.empty` et `data:view.isMultipleItems` |
+| Commentaires | `commentPicker` natif avec `data='post'` sur la branche individuelle ; affichage selon Blogger |
+| Flux | `feedLinks` natif, présentation locale dans `feedLinksBody var='links'` |
 
 Le Hero ne doit donc pas apparaître sur les labels, recherches ou archives, même si ceux-ci utilisent une vue de type index dans certaines versions de Blogger.
 

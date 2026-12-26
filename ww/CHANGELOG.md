@@ -1,87 +1,70 @@
 # Changelog — INFOPHONE Professional
 
-Tous les changements notables de ce projet sont consignés dans ce fichier. Le format suit les principes de [Keep a Changelog](https://keepachangelog.com/) et le versionnage sémantique.
+Le format suit les principes de [Keep a Changelog](https://keepachangelog.com/). Le thème demeure en version XML `1.0.0` ; les lignes ci-dessous décrivent des checkpoints de travail, pas des déploiements.
 
 ## [1.0.0] — 2026-12-26
 
 ### Added
 
-- Nouveau template Blogger XML autonome v2 / Layouts v3 dans `ww/infophone-professional-template.xml`.
-- Identité visuelle premium pour une académie technique GSM : palettes claire/sombre, grille, cartes, Hero et quatre pôles.
-- Homepage avec Formation Center, GSM Knowledge Base, Technical Library et Electronics Tools Center.
-- Widget Blog natif avec cartes sur pages multiples, article pleine largeur, labels, auteur, date, image, pagination et flux.
-- Article avancé : breadcrumb, tags, partage, auteur, sommaire automatique et métadonnées.
-- Commentaires Blogger standard et threaded avec formulaire natif.
-- Sidebar avec recherche, Label, PopularPosts, FeaturedPost et CTA.
-- Footer en quatre zones, attribution et retour en haut.
-- Interface FR/AR/EN avec 71 clés par langue et préférence `localStorage`.
-- Français comme langue initiale ; contenu des articles conservé dans sa langue d’origine.
-- Neuf zones `dir="auto"`, heuristique FR/AR et propriétés CSS logiques pour RTL.
-- Fallback `<noscript>` pour la navigation et le masquage des commandes dynamiques inactives.
-- Treize variables Theme Designer et aperçu administrateur `b:template-skin`.
-- Métadonnées canonical/Open Graph/Twitter, JSON-LD Organization et BlogPosting avec fallbacks image/description.
-- Accessibilité de base : skip link, focus visible, ARIA, boutons typés, alt dynamique et `prefers-reduced-motion`.
-- Six documents de projet : README, design system, Layout Manager, configuration, tests et changelog.
+- Template Blogger autonome XML v2 / Layouts v3 dans `infophone-professional-template.xml`.
+- Identité technique responsive, palettes claire/sombre, Hero, quatre pôles, cartes d’articles, sidebar et footer.
+- Widgets natifs Blog, Label, PopularPosts et FeaturedPost ; neuf widgets HTML `HTML1`–`HTML9`.
+- Article avec breadcrumb, bylines configurables, image native, tags, partage, carte auteur, sommaire et commentaires délégués.
+- Interface FR/AR/EN avec 71 clés par langue, préférence locale et neuf zones `dir="auto"`.
+- Treize variables Theme Designer, aperçu Layout Manager et fallback `<noscript>`.
+- Head natif `all-head-content`, JSON-LD Organization local et métadonnées article via `postMetadataJSON`.
+- Six documents de projet et conservation de l’ancien HTML rendu dans `reference/infophone-rendered-source.html`.
 
 ### Content
 
-- Conservation de l’ancienne source comme `reference/infophone-rendered-source.html` ; identification explicite comme HTML rendu, pas XML original.
-- Utilisation des labels réels `FORMATION REPARATION TELEPHONE PORTABLE` et `MAINTENANCE GSM`.
+- Utilisation des deux labels attestés dans la référence : `FORMATION REPARATION TELEPHONE PORTABLE` et `MAINTENANCE GSM`.
 - Conservation des coordonnées confirmées : téléphone/WhatsApp `+212702607060` et adresse à Hay Dakhla, Agadir.
-- Utilisation de l’image sociale Blogger présente dans la référence comme valeur par défaut.
-- Aucun article, média, commentaire ou URL existant modifié ; aucune URL d’article codée en dur dans le thème.
-- Retrait des coordonnées e-mail/sociales et affirmations commerciales non confirmées trouvées dans le brouillon initial.
+- Aucune URL d’article codée en dur ; aucun article, commentaire, label ou média importé, réécrit ou supprimé.
+- Coordonnées e-mail/sociales non confirmées et affirmations commerciales non vérifiées retirées.
 
-### Fixed during static implementation
+### Fixed — candidat courant
 
-- Correction des fermetures `b:if`/`b:else` et d’un `</b:nav>` invalide.
-- Déplacement du JSON-LD BlogPosting dans le contexte du widget Blog.
-- Suppression des données `post` invalides dans le `<head>`.
-- Placement des variables Theme Designer dans `b:skin` et liaison de leurs valeurs au CSS.
-- Correction des contextes `b:include data=` et des données natives de commentaires.
-- Correction de la grille afin qu’un article individuel occupe une seule colonne.
-- Correction du Featured Post sans image et des liens PopularPosts/FeaturedPost.
-- Ajout des chemins de commentaires standard et threaded sans doublon de formulaire.
-- Ajout des fallbacks `dir="auto"`, image/description JSON-LD et navigation sans JavaScript.
+- Correction de l’ancien conflit de direction : la racine utilise désormais `data:blog.locale.language` et `data:blog.languageDirection`. Une préférence FR/AR/EN valide reste prioritaire ; sans préférence, AR/EN natifs sont repris et les autres langues utilisent FR. Les erreurs de stockage/média restaurent le `lang`/`dir` natif au lieu de forcer FR/LTR.
+- Pagination `postPagination` entourée de `not data:posts.empty` et `data:view.isMultipleItems`, conformément au `main` Blog natif consulté ; suppression du commentaire qui annonçait à tort des liens sur les vues individuelles.
+- Gardes non vides sur FeaturedPost et les deux PopularPosts après exclusion de l’article courant, afin d’éviter titres/listes/grilles vides.
+- Fragments du sommaire encodés avec `encodeURIComponent` et compteur d’IDs `Object.create(null)` ; tests de collisions avec des IDs hors article, accents, deux-points, `%`, `__proto__` et `constructor`.
+- Rétablissement de la meta statique `theme-color` nécessaire aux mises à jour JavaScript, avec assertion dédiée.
+- Renforcement des contrôles de liens : cibles vides/`javascript:`, chemins relatifs ambigus, fragments, ARIA et `noopener` sur les nouveaux onglets.
+- Délégation des commentaires à `commentPicker`, des flux à `feedLinks`/`feedLinksBody`, de la pagination et du placeholder vide aux includables natifs ; suppression des anciens renderers et alias locaux non prouvés.
+- Partage Facebook/X avec `appendParams` et WhatsApp avec l’opérateur `params` parenthésé. Leur résolution et leur encodage runtime restent à tester.
+- Palette et premiers plans ajustés ; 100 calculs de contraste statiques passent sur les combinaisons contrôlées.
+- Correction des déclarations skin et des IDs HTML signalés lors de l’ancien échec Blogger : guillemets doubles sur les 17 balises `<Group>`/`<Variable>` et IDs `HTML1`–`HTML9`.
 
-### Fixed after the reported Blogger save error
+### Validation du candidat courant
 
-- Enregistrement de l’erreur utilisateur `InvalidVariableException: Invalid variable declaration in page skin: This is not a valid type for a variable. Input:` avec `Input` vide sur la révision précédente `849db6f…f59`.
-- Uniformisation des attributs des quatre `<Group>` et treize `<Variable>` avec des guillemets doubles, soit 17 balises conformes et 44 attributs fautifs corrigés ; les apostrophes restent uniquement dans les valeurs de polices lorsque nécessaire.
-- Conservation des 13 variables et de leurs types valides : 7 `color`, 3 `string` et 3 `length`.
-- Remplacement des neuf IDs de widgets HTML non numériques par `HTML1` à `HTML9`, avec mise à jour des guides Layout Manager et configuration.
-- Validation comparative avec `blogger-hbs` 0.0.12 : 53 erreurs sur l’ancienne révision (44 de citation et 9 d’ID), puis aucune erreur sur la révision corrigée.
-- **Le nouvel essai dans Blogger reste à exécuter ; l’exception n’est pas déclarée résolue.**
+- **95 949 octets**, SHA-256 `0b03c3a67626c8ec7693b3d659d80a85f30a5673449341b81613d76ece58d740`.
+- **172/172 assertions statiques**, **430/430 assertions JavaScript/i18n/DOM** et **100/100 contrôles de contraste**.
+- 17 widgets, 12 sections, 28 includables et 16 appels `b:include` explicites : 9 locaux, 6 natifs et 1 `super`.
+- ElementTree, 13 blocs CDATA, deux extraits JavaScript, `node --check`, fragments HTML et références statiques : succès.
+- `blogger-hbs` 0.0.12 : succès sans erreur ni avertissement ; `git diff --check` : succès.
+- 71 clés FR/AR/EN, 68 hooks de balisage et 71 clés statiques/dynamiques utilisées.
 
-### Validation
+Ces résultats sont des contrôles statiques et des fixtures jsdom. Ils ne constituent ni une installation Blogger ni une validation navigateur.
 
-- XML bien formé avec Python 3.11.2 / ElementTree.
-- 348 assertions statiques réussies, 0 échec sur le fichier corrigé.
-- Validateur tiers expérimental `blogger-hbs` 0.0.12 : succès, zéro erreur signalée ; ce n’est pas un validateur officiel Google.
-- 17 widgets, 12 sections, 31 includables et 15 inclusions locales vérifiés.
-- Neuf fragments HTML CDATA et deux structures JSON-LD contrôlés.
-- Deux blocs JavaScript CDATA validés avec `node --check` et `vm.Script` sous Node.js 22.22.3.
-- 233 assertions JavaScript/i18n réussies, 0 échec.
-- 71 clés FR/AR/EN chacune, sans clé manquante ; 70 clés statiques utilisées toutes couvertes.
-- Sept tests unitaires de direction et quatre tests de pré-peinture réussis.
-- Taille : 91 673 octets.
-- SHA-256 final : `7c6cf54c935e755d358a07f3ca87c79a7adaa20013ddbda35b2481f55e607e66`.
+### Checkpoints historiques — ne pas utiliser comme validation courante
+
+- `3f7a27e` : première implémentation du template et des six documents.
+- `c6a5557` : checkpoint commité de 91 673 octets, SHA-256 `7c6cf54c935e755d358a07f3ca87c79a7adaa20013ddbda35b2481f55e607e66`, avec à l’époque 348 contrôles statiques et 233 contrôles JavaScript. Ces compteurs et ce hash décrivent uniquement ce commit, pas le candidat courant.
+- L’ancienne révision `849db6f…f59` a produit dans Blogger une `InvalidVariableException` avec `Input:` vide. Les corrections statiques associées sont conservées, mais leur efficacité dans Blogger n’est pas confirmée.
 
 ### Security and isolation
 
-- Aucun Google Apps Script, backend externe, base de données externe ou API d’IA.
-- Aucune bibliothèque JavaScript tierce ajoutée au template ; `blogger-hbs` est uniquement un outil de validation externe.
-- Tous les livrables restent dans `ww/` et dans la [PR #6](https://github.com/zougar99/xml/pull/6).
-- Aucun fichier WeRList99 modifié ou réutilisé.
+- Aucun Apps Script, Firebase, backend personnel ou framework JavaScript ajouté au thème.
+- `blogger-hbs` et jsdom sont uniquement des outils de test externes, non embarqués.
+- Livrables limités à `ww/` ; aucun fichier WeRList99 modifié ou réutilisé.
 - Liens de partage externes avec `noopener,noreferrer`.
 
 ### Not performed
 
-- L’installation de l’ancienne révision a échoué dans Blogger avec l’exception documentée ; **la révision corrigée n’a pas encore été retestée dans Blogger**.
-- Aucun rendu runtime réussi, envoi réel de commentaire, test navigateur complet, audit Lighthouse ou validation Rich Results.
-- Aucun merge ou déploiement. Les révisions sont poussées sur `arena/4b62b0fa-xml` pour la PR #6.
+- Le candidat courant n’a pas été installé dans Blogger ; l’`InvalidVariableException` n’est donc pas déclarée résolue.
+- RT-01 à RT-20 n’ont pas été exécutés : aucun rendu Blogger/réel navigateur, commentaire, partage, crawl, Rich Results, Lighthouse ou lecteur d’écran validé.
+- Aucun merge ou déploiement. Le travail est destiné à la branche `arena/4b62b0fa-xml` et à la PR #6.
 
 ## Versioning
 
-- **1.0.0** : première implémentation complète, validée statiquement, avec correctifs de compatibilité après la première erreur Blogger signalée.
-- Une version ultérieure ne devra être marquée comme runtime-validée qu’après exécution documentée de la recette RT-01 à RT-20 de `TEST-REPORT.md`, en commençant par la confirmation de disparition de l’`InvalidVariableException`.
+Ne pas marquer une version comme « runtime-validée » avant d’avoir consigné les résultats RT-01 à RT-20 de [TEST-REPORT.md](TEST-REPORT.md), en commençant par l’installation du fichier au hash courant et la recherche de l’erreur Blogger exacte.

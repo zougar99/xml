@@ -3,7 +3,7 @@
 - **Version :** 1.0.0
 - **Date :** 2026-12-26
 - **Site cible :** https://formationmaintenancegsm-infophone.blogspot.com/
-- **Langue initiale de l’interface :** français
+- **Langue initiale de l’interface :** langue native du blog si elle est FR, AR ou EN ; repli français sinon
 - **État :** correctif de compatibilité validé statiquement ; **nouvel essai dans Blogger requis après l’erreur signalée sur la révision précédente ; aucun déploiement**.
 
 ## 1. Objet du projet
@@ -38,7 +38,7 @@ Aucun XML original INFOPHONE exploitable n’a été trouvé. Le nouveau thème 
 - `data:posts`, `data:post.body`, `data:post.title` et `data:post.url` pour les articles ;
 - `data:post.labels` et `data:label.url` pour les catégories ;
 - les widgets natifs Blog, Label, PopularPosts et FeaturedPost ;
-- les formulaires de commentaires Blogger standard et threaded.
+- le `commentPicker` natif pour déléguer les commentaires et formulaires Blogger standard ou threaded.
 
 **Aucune URL d’article n’est codée en dur dans le template. Aucun article, commentaire, label ou média n’a été importé, réécrit ou supprimé.** L’installation d’un thème ne constitue pas une sauvegarde des articles : faites une sauvegarde Blogger séparée avant toute manipulation.
 
@@ -55,17 +55,17 @@ Les coordonnées conservées sont celles trouvées dans la référence : **07 02
 
 - Hero et quatre pôles : Formation Center, GSM Knowledge Base, Technical Library et Electronics Tools Center.
 - Cartes d’articles pour les pages multiples et mise en page pleine largeur pour un article individuel.
-- Image native `featuredImage`, labels, auteur, date, extrait, pagination et flux.
-- Article avec breadcrumb, métadonnées, tags, partage, auteur, sommaire automatique et commentaires.
-- Commentaires Blogger standard et threaded, avec le formulaire natif.
+- Images natives `featuredImage`, labels, bylines configurables, extraits, pagination et flux Blog/article.
+- Article avec breadcrumb, métadonnées natives, tags, partage, carte auteur conditionnelle, sommaire automatique et commentaires.
+- Commentaires Blogger standard ou threaded et formulaire délégués au `commentPicker` natif.
 - Sidebar : recherche, labels, articles populaires, article en vedette et contact.
 - Footer en quatre zones, attribution et retour en haut.
 - Interface FR/AR/EN avec 71 clés par langue et préférence locale.
 - Thème clair/sombre avec préférence locale et respect du système lors de la première visite.
-- `dir="auto"` sur neuf zones de contenu, détection FR/AR par JavaScript et propriétés CSS logiques.
+- `lang`/`dir` racine natifs (`data:blog.locale.language` et `data:blog.languageDirection`), priorité à la préférence FR/AR/EN enregistrée, repli français pour les autres langues natives, `dir="auto"` sur neuf zones de contenu et propriétés CSS logiques.
 - Fallback `<noscript>` pour garder la navigation et le contenu accessibles.
 - Variables Theme Designer et aperçu Layout Manager dans `b:template-skin`.
-- Métadonnées Open Graph/Twitter, JSON-LD Organization et BlogPosting avec valeurs de repli.
+- Head natif via `all-head-content`, métadonnées article via `postMetadataJSON`, surcharge Open Graph qui appelle `super.openGraphMetaData` avant les balises complémentaires, et JSON-LD Organization local ; le HTML servi reste à inspecter.
 
 ## 5. Installation
 
@@ -81,16 +81,17 @@ Les coordonnées conservées sont celles trouvées dans la référence : **07 02
 
 ## 6. Validation et limites
 
-Validation du fichier corrigé :
+Validation du candidat actuel :
 
-- SHA-256 : `7c6cf54c935e755d358a07f3ca87c79a7adaa20013ddbda35b2481f55e607e66` ;
-- taille : 91 673 octets ;
-- **348 assertions statiques réussies, 0 échec** ;
-- validateur tiers `blogger-hbs` 0.0.12 : **succès, aucune erreur signalée** ;
-- **233 assertions JavaScript/i18n réussies, 0 échec** ;
+- SHA-256 : `0b03c3a67626c8ec7693b3d659d80a85f30a5673449341b81613d76ece58d740` ;
+- taille : 95 949 octets ;
+- **172 assertions statiques réussies, 0 échec** ;
+- validateur tiers `blogger-hbs` 0.0.12 : **succès, aucune erreur ni avertissement signalé** ;
+- **430 assertions JavaScript/i18n/DOM ciblées réussies, 0 échec** avec jsdom ;
+- **100 contrôles de contraste statiques réussis, 0 échec** sur les combinaisons vérifiées ;
 - deux blocs JavaScript CDATA validés avec `node --check` sous Node.js 22.22.3 ;
 - 71 clés FR, 71 clés AR et 71 clés EN, sans clé manquante ;
-- sept cas unitaires de direction et quatre cas de préférences pré-peinture réussis.
+- ElementTree, 13 blocs CDATA et `git diff --check` réussis.
 
 ### Incident Blogger et correctif en attente de retest
 
@@ -104,7 +105,9 @@ Le validateur tiers a relevé sur cette ancienne révision **53 erreurs** : 44 a
 
 Ces contrôles ne remplacent pas l’acceptation du fichier par les serveurs Blogger, le rendu réel des articles, l’envoi d’un commentaire ou les outils SEO. Les limites et le protocole de test runtime sont détaillés dans [TEST-REPORT.md](TEST-REPORT.md).
 
-Le switch FR/AR/EN traduit **l’interface du thème**, pas les articles. Il ne crée ni URLs séparées par langue ni balises `hreflang`. Le contenu arabe reste dans sa langue d’origine et reçoit une direction RTL automatique ; les articles mixtes peuvent nécessiter un balisage `dir` manuel.
+Le switch FR/AR/EN traduit **l’interface du thème**, pas les articles. Sans préférence valide, une langue native AR ou EN (y compris une variante régionale) initialise l’interface dans cette langue ; FR et les autres langues natives utilisent le repli français. Une préférence `ip_lang` valide reste prioritaire. Si le stockage ou l’API média échoue, le script de pré-peinture restaure le `lang`/`dir` natif rendu par Blogger. Sans JavaScript, la racine conserve les expressions natives et les neuf zones de contenu gardent `dir="auto"`.
+
+Il ne crée ni URLs séparées par langue ni balises `hreflang`. Le contenu arabe reste dans sa langue d’origine et reçoit une direction RTL automatique ; les articles mixtes peuvent nécessiter un balisage `dir` manuel. La pagination native n’est appelée que sur les vues à plusieurs articles et les listes PopularPosts/FeaturedPost sont masquées si le filtre ne laisse aucun article.
 
 ## 7. Dépendances et isolation
 
