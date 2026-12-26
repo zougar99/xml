@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-12-26T14:28:37.905342+00:00",
+  "candidate": {
+    "bytes": 246384,
+    "sha256": "56b766536b5b5508817888faa02113c9bb66ca78bea574c8a8ecba662735353e"
+  },
+  "localVerification": "PASS",
+  "targetAcceptance": "NOT PERFORMED — authorized Blogger staging and RT-01–RT-20 remain required",
+  "failures": [],
+  "suites": {
+    "static": {
+      "passed": 191,
+      "failed": 0
+    },
+    "contrast": {
+      "passed": 402,
+      "failed": 0,
+      "lowestMargin": {
+        "theme": "dark",
+        "pair": "muted on surface-3",
+        "foreground": "#8294ab",
+        "background": "#1b2c47",
+        "ratio": 4.522,
+        "required": 4.5,
+        "pass": true
+      }
+    },
+    "browser": {
+      "passed": 391,
+      "failed": 0,
+      "chromium": "141.0.7390.0",
+      "axe": "4.11.0",
+      "axeStates": 13,
+      "axeViolations": 0,
+      "incompleteOccurrences": {
+        "aria-valid-attr-value": 12,
+        "color-contrast": 695
+      },
+      "incompleteCategories": {
+        "closed-command-dialog-aria": 12,
+        "nontext-or-short": 182,
+        "gradient": 260,
+        "pseudo-element": 210,
+        "overlap": 43
+      },
+      "incompleteMeaning": "Review categories only; not axe passes or WCAG certification.",
+      "skipped": [
+        {
+          "name": "no-js-mobile-axe",
+          "reason": "axe injection requires script execution and destroyed the no-JS evaluation context; computational no-JS checks passed, manual accessibility review remains"
+        }
+      ],
+      "limitations": [
+        "Local fixture with native-style wrappers; not rendered by Blogger servers.",
+        "Feeds and native post/label/popular/featured data are explicit representatives.",
+        "commentPicker, moderation, Blogger acceptance, production metadata and real publications are not tested.",
+        "No WhatsApp message is sent and no external request is allowed.",
+        "axe and layout checks are not a WCAG certification, screen-reader test, Lighthouse run or Core Web Vitals measurement.",
+        "Fixture byte/gzip sizes are local diagnostics, not production network or Core Web Vitals measurements."
+      ]
+    },
+    "dom": {
+      "passed": 153,
+      "runtime": "v22.22.3"
+    },
+    "legacyDom": {
+      "passed": 52,
+      "runtime": "v22.22.3"
+    }
+  },
+  "performanceDiagnostics": {
+    "individualScriptsGzipBytes": 30513,
+    "skinGzipBytes": 10830,
+    "fixture": {
+      "bytes": 217243,
+      "gzipBytes": 51698,
+      "sha256": "b2c48f21e52c597df478ce91f463bfe919a206dee0b6f33be16ba224c4745fe0",
+      "note": "Local wrapped fixture diagnostic only; not a Blogger response or production transfer measurement."
+    },
+    "coreWebVitalsMeasured": false
+  },
+  "reportSha256": {
+    "static": "e211cb8515b755686146add8c0c6309b17b3810eddf65c8c0371d03218cecb35",
+    "contrast": "b1a9ca5deb88f6e652de380dd5dae53d30ae66bfe8480c95f962f4ac411d8999",
+    "browser": "d4744933dd4e6f8870a0191c7a290bd75d240856529b63505e9d9c5efa716045",
+    "dom": "5216a8a6c12739ee265589447318d3cd37503fc8a07998b2c089f2509dea9595",
+    "legacyDom": "219d48afad5d10f24b515b0db3197ce24c7f39a09cfd10cc1d91679260077a95"
+  }
+}
