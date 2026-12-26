@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>WeRList99 — TOC Test Suite</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#e7ecf6;background:#0a1020;font-synthesis:none;--panel:#131d32;--panel2:#182541;--line:#2b3a59;--muted:#9baccc;--text:#e7ecf6;--blue:#8aa6ff;--green:#34d399;--red:#fb7185;--amber:#fbbf24;--gray:#94a3b8}
+*{box-sizing:border-box}body{margin:0;min-width:320px;background:radial-gradient(1200px 500px at 10% -10%,#25365f 0,transparent 58%),#0a1020;color:var(--text);line-height:1.5}button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:#1a2946;padding:.6rem .85rem;cursor:pointer}button:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}a{color:#b8c7ff}.shell{width:min(1480px,100% - 32px);margin:0 auto;padding:24px 0 56px}.hero{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#1d2b4c,#101a2e 72%);box-shadow:0 20px 70px #0004}.eyebrow{margin:0 0 6px;color:#a9bbff;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:800}.hero h1{margin:0;font-size:clamp(1.8rem,4vw,3rem);line-height:1.1}.hero p{max-width:72ch;color:var(--muted);margin:.75rem 0 0}.source-chip{flex:0 0 auto;max-width:370px;padding:12px 14px;border:1px solid #42577f;border-radius:12px;background:#0b1426;font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}.source-chip strong{display:block;color:var(--text);margin-bottom:4px}.metrics{display:grid;grid-template-columns:repeat(8,minmax(90px,1fr));gap:10px;margin:16px 0}.metric{min-height:92px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:flex;flex-direction:column;justify-content:space-between}.metric span{color:var(--muted);font-size:.76rem}.metric strong{font-size:1.65rem;line-height:1.1}.metric.pass strong{color:var(--green)}.metric.fail strong{color:var(--red)}.metric.notrun strong{color:var(--amber)}.metric.skipped strong{color:var(--gray)}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#101a2d}.toolbar .primary{background:#455eaa;border-color:#7189d8;font-weight:800}.toolbar .danger{border-color:#7f3444;background:#351a27}.toolbar-status{margin-left:auto;color:var(--muted);font-size:.83rem}.environment{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.env-item{padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#10192b;min-width:0}.env-item span{display:block;color:var(--muted);font-size:.72rem}.env-item strong{display:block;font-size:.82rem;overflow-wrap:anywhere}.main-grid{display:grid;grid-template-columns:minmax(280px,.86fr) minmax(0,1.45fr);gap:16px;align-items:start;margin-top:16px}.panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border-bottom:1px solid var(--line);background:#17233b}.panel-head h2{font-size:1.05rem;margin:0}.panel-head p{color:var(--muted);margin:3px 0 0;font-size:.77rem}.panel-content{padding:14px}.preview-frame{min-height:260px;max-height:65vh;overflow:auto;border:1px dashed #52658b;border-radius:12px;padding:14px;background:#0d1627}.preview-empty{color:var(--muted);font-size:.9rem}.test-toc{border:1px solid #52658b;border-radius:10px;padding:12px;margin-bottom:18px;background:#121f37}.test-toc summary{font-weight:750;color:#aebeff;cursor:pointer}.test-toc-list{display:flex;flex-direction:column;gap:4px;margin-top:10px}.test-toc-list a{display:block;padding:4px 8px;border-left:2px solid #405273;color:#c6d2ef;text-decoration:none}.test-toc-list a.active{color:#fff;border-color:#96aaff;background:#25365a;font-weight:750}.test-post{max-width:66ch;margin:auto}.test-section{padding:10px 0;border-bottom:1px dashed #53617b;scroll-margin-top:0}.test-section h2,.test-section h3{margin:0 0 12px;line-height:1.35}.test-section p{margin:8px 0}.case-list{display:flex;flex-direction:column;gap:10px}.case-card{border:1px solid var(--line);border-radius:13px;background:#111b2d;overflow:hidden}.case-main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 13px}.case-id{color:#9fb4ff;font-size:.69rem;font-weight:850;letter-spacing:.08em}.case-title{margin:2px 0 0;font-size:.9rem;font-weight:750}.case-subtitle{margin:3px 0 0;color:var(--muted);font-size:.73rem}.case-actions{display:flex;align-items:center;gap:7px}.case-run{font-size:.78rem;padding:.45rem .65rem}.status-pill{display:inline-flex;align-items:center;justify-content:center;min-width:82px;border-radius:999px;padding:3px 9px;font-size:.68rem;font-weight:850;letter-spacing:.04em;background:#293348;color:#c2cad8}.status-PASS{background:#0e3c34;color:#71f0c2}.status-FAIL{background:#4a1e2b;color:#ff9eac}.status-NOT-RUN{background:#3e3218;color:#ffe08b}.status-SKIPPED{background:#30394b;color:#bdc7d8}.status-RUNNING{background:#253a70;color:#c9d7ff}.case-detail{padding:10px 13px 13px;border-top:1px solid #283752;background:#0e1728;font-size:.78rem}.case-detail[hidden]{display:none}.assertions{list-style:none;padding:0;margin:0;display:grid;gap:6px}.assertion{padding:7px 9px;border-radius:8px;background:#152239;border-left:3px solid #54627c;overflow-wrap:anywhere}.assertion.pass{border-color:var(--green)}.assertion.fail{border-color:var(--red);background:#2b1723}.assertion.info{border-color:var(--blue)}.assertion small{display:block;color:var(--muted);margin-top:2px;white-space:pre-wrap}.manual-actions{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}.manual-actions button{font-size:.73rem;padding:.4rem .6rem}.notice{padding:12px 14px;border:1px solid #65552a;border-radius:12px;background:#292414;color:#ffe8a2;font-size:.83rem;margin:14px 0}.known-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.known{padding:12px;border:1px solid var(--line);border-radius:12px;background:#111b2d}.known h3{font-size:.82rem;margin:0 0 4px}.known p{color:var(--muted);font-size:.76rem;margin:0}.console-panel{margin-top:16px}.console-list{max-height:240px;overflow:auto;display:grid;gap:6px}.console-entry{border-left:3px solid var(--red);background:#2a1722;padding:8px 10px;border-radius:7px;font:12px/1.45 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.console-empty{color:var(--muted);font-size:.82rem}.footer-note{margin-top:20px;color:var(--muted);font-size:.76rem;text-align:center}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}
+@media(max-width:1050px){.metrics{grid-template-columns:repeat(4,minmax(90px,1fr))}.main-grid{grid-template-columns:1fr}.preview-frame{max-height:52vh}}
+@media(max-width:650px){.shell{width:min(100% - 20px,1480px);padding-top:10px}.hero{display:block;padding:17px;border-radius:15px}.source-chip{margin-top:15px;max-width:none}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.metric{min-height:78px;padding:10px}.metric strong{font-size:1.35rem}.toolbar{padding:10px}.toolbar-status{width:100%;margin:0}.environment{grid-template-columns:repeat(2,minmax(0,1fr))}.case-main{grid-template-columns:1fr}.case-actions{justify-content:space-between}.known-grid{grid-template-columns:1fr}.panel-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Offline regression dashboard · no production content</p>
+      <h1>WeRList99 — TOC Test Suite</h1>
+      <p>Browser tests for the current Blogger <code>buildTOC()</code>. This page embeds the template function and exercises it in isolated test scenarios. A browser pass is not Blogger compiler or staging validation.</p>
+    </div>
+    <div class="source-chip"><strong>Embedded source SHA-256</strong><code id="fingerprint">43b2ef3b159b17264d50fb11649b361f252d8ee4bd215ea1bd104aa0260b58d1</code><span>Compare with the repository XML using the verification steps in <code>TOC-TEST-GUIDE.md</code>.</span></div>
+  </header>
+
+  <section class="metrics" aria-label="Test counters">
+    <div class="metric pass"><span>Passed</span><strong id="count-pass">0</strong></div>
+    <div class="metric fail"><span>Failed</span><strong id="count-fail">0</strong></div>
+    <div class="metric notrun"><span>Not run</span><strong id="count-notrun">30</strong></div>
+    <div class="metric skipped"><span>Skipped</span><strong id="count-skipped">0</strong></div>
+    <div class="metric"><span>Baseline cases</span><strong>24</strong></div>
+    <div class="metric"><span>Supplemental cases</span><strong>6</strong></div>
+    <div class="metric"><span>Browser runs</span><strong id="count-runs">0</strong></div>
+    <div class="metric"><span>Console errors</span><strong id="count-errors">0</strong></div>
+  </section>
+
+  <nav class="toolbar" aria-label="Test suite actions">
+    <button class="primary" id="run-all" type="button">Run all tests</button>
+    <button id="export-json" type="button">Export results as JSON</button>
+    <button id="copy-report" type="button">Copy report</button>
+    <button class="danger" id="reset-env" type="button">Reset test environment</button>
+    <span id="toolbar-status" class="toolbar-status" role="status" aria-live="polite">Ready · no browser test has run.</span>
+  </nav>
+
+  <section class="environment" aria-label="Browser and viewport information">
+    <div class="env-item"><span>Browser / user agent</span><strong id="env-agent">Loading…</strong></div>
+    <div class="env-item"><span>Viewport</span><strong id="env-viewport">Loading…</strong></div>
+    <div class="env-item"><span>Device pixel ratio</span><strong id="env-dpr">Loading…</strong></div>
+    <div class="env-item"><span>Orientation / run time</span><strong id="env-orientation">Loading…</strong></div>
+  </section>
+
+  <div class="main-grid">
+    <section class="panel" aria-labelledby="preview-title">
+      <div class="panel-head"><div><h2 id="preview-title">Preview</h2><p>The active isolated test scenario appears here while it runs.</p></div><span id="preview-state" class="status-pill status-NOT-RUN">NOT RUN</span></div>
+      <div class="panel-content">
+        <div id="test-stage" class="preview-frame" aria-live="polite"><p class="preview-empty">No test scenario mounted. Run a case to populate this preview.</p></div>
+        <p class="case-subtitle">The stage is disposable. Each case cleans its previous TOC listeners and DOM before setup.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="cases-title">
+      <div class="panel-head"><div><h2 id="cases-title">Regression cases</h2><p>24 inherited matrix cases + 6 supplemental runtime probes.</p></div><span id="case-count" class="status-pill status-NOT-RUN">30 cases</span></div>
+      <div class="panel-content"><div id="case-list" class="case-list"></div></div>
+    </section>
+  </div>
+
+  <section class="panel console-panel" aria-labelledby="console-title">
+    <div class="panel-head"><div><h2 id="console-title">Captured browser errors</h2><p>Captures window errors, unhandled rejections, and console.error calls. It does not suppress them.</p></div><span id="console-state" class="status-pill status-PASS">0 errors</span></div>
+    <div class="panel-content"><div id="console-list" class="console-list"><p class="console-empty">No captured errors.</p></div></div>
+  </section>
+
+  <aside class="notice"><strong>Known limitations are intentionally visible.</strong> The existing legacy heuristic can suppress generated TOC for ordinary in-page lists; contradictory ownership markers and no-event layout shifts are tested as safety expectations, not auto-fixed. Performance results have no invented timing threshold. Blogger compatibility remains NOT RUN.</aside>
+  <section class="known-grid" aria-label="Known test boundaries">
+    <article class="known"><h3>Mock ≠ browser</h3><p>The Node suite simulates geometry, DOM mutation, events, and frame scheduling. It cannot establish actual layout, fragment scrolling, computed style, or keyboard behavior.</p></article>
+    <article class="known"><h3>Browser ≠ Blogger</h3><p>This offline page cannot compile the Blogger XML, render post data, validate a staging template, or authorize deployment.</p></article>
+    <article class="known"><h3>No network / no fixes</h3><p>No external scripts, fonts, images, dependencies, or fetches are used. Failures are reported as-is and do not edit production code.</p></article>
+  </section>
+  <p class="footer-note">Offline test artifact · no site upload · no automatic repair · reset before changing viewport.</p>
+</div>
+
+<!-- Exact UTF-8 source from werlist99 personl.xml; SHA-256 is shown above. -->
+<script id="embedded-buildtoc">
+function buildTOC(){
+  var body=document.getElementById('postBody'),list=document.getElementById('tocList'),box=document.getElementById('tocBox');
+  var previousState=buildTOC._state;
+  if(previousState&&typeof previousState.cleanup==='function'){try{previousState.cleanup();}catch(e){}}
+  buildTOC._state=null;
+  var previousObserver=buildTOC._observer||(previousState&&previousState.box&&previousState.box._tocObserver)||(box&&box._tocObserver);
+  if(previousObserver){try{previousObserver.disconnect();}catch(e){}}
+  if(previousState&&previousState.box)previousState.box._tocObserver=null;
+  if(box)box._tocObserver=null;
+  buildTOC._observer=null;
+
+  var manualSelector='[data-manual-toc="true"],.manual-toc';
+  function isManualNode(node){
+    if(!node||node.nodeType!==1)return false;
+    if(node.getAttribute('data-manual-toc')==='true')return true;
+    var classes=typeof node.className==='string'?node.className:(node.getAttribute('class')||'');
+    return/(?:^|\s)manual-toc(?:\s|$)/.test(classes);
+  }
+  function containsManual(node){return isManualNode(node)||(node&&node.querySelector&&!!node.querySelector(manualSelector));}
+  function isDetails(node){return!!node&&String(node.tagName||'').toUpperCase()==='DETAILS';}
+  function showTOC(){
+    if(!box)return;
+    box.hidden=false;
+    if(isDetails(box))box.open=true;
+    if(box.getAttribute&&box.getAttribute('aria-hidden')==='true'&&box.removeAttribute)box.removeAttribute('aria-hidden');
+  }
+  function hideTOC(){if(box){box.hidden=true;if(isDetails(box))box.open=false;}}
+  function hasUnmarkedElementDescendant(node){
+    var children=node&&node.childNodes;
+    if(!children)return false;
+    for(var i=0;i<children.length;i++){
+      var child=children[i];
+      if(child.nodeType!==1)continue;
+      if(isManualNode(child)||child.getAttribute('data-toc-generated')!=='true'||hasUnmarkedElementDescendant(child))return true;
+    }
+    return false;
+  }
+  function removeGeneratedNodes(){
+    if(!list||!list.querySelectorAll)return;
+    var generated=list.querySelectorAll('[data-toc-generated="true"]');
+    Array.prototype.forEach.call(generated,function(node){
+      if(!node||!node.parentNode||isManualNode(node))return;
+      if(hasUnmarkedElementDescendant(node))return;
+      node.parentNode.removeChild(node);
+    });
+  }
+  function hasUnknownChildNodes(container,isKnownElement){
+    var children=container&&container.childNodes;
+    if(!children)return false;
+    for(var i=0;i<children.length;i++){
+      var child=children[i];
+      if(child.nodeType===3&&!/\S/.test(child.nodeValue||''))continue;
+      if(child.nodeType===1&&isKnownElement&&isKnownElement(child))continue;
+      return true;
+    }
+    return false;
+  }
+  function hasUnknownBoxContent(){
+    var summarySeen=false;
+    return hasUnknownChildNodes(box,function(child){
+      if(child===list)return true;
+      if(String(child.tagName||'').toUpperCase()!=='SUMMARY')return false;
+      if(summarySeen)return false;
+      summarySeen=true;
+      if(child.querySelectorAll&&child.querySelectorAll('a,ul,ol,nav').length)return false;
+      return true;
+    });
+  }
+  function isHeading(node){return!!node&&/^(H2|H3)$/.test(node.tagName);}
+  function normalizeLegacyLabel(value){
+    return String(value||'').replace(/\s+/g,' ').trim().toLowerCase()
+      .replace(/^\d+(?:[.-]\d+)*(?:[.)\s:–—-]+|$)/,'')
+      .replace(/[.,:;!?(){}\[\]"'“”‘’—–-]/g,' ')
+      .replace(/\s+/g,' ').trim();
+  }
+  function resolveLegacyTarget(href){
+    if(!href||href.charAt(0)!=='#'||href.length<2)return null;
+    var id;
+    try{id=decodeURIComponent(href.slice(1));}catch(e){return null;}
+    if(!id)return null;
+    var nodes=document.querySelectorAll('[id]'),target=null,count=0;
+    Array.prototype.forEach.call(nodes,function(candidate){
+      if(candidate.getAttribute('id')===id){target=candidate;count++;}
+    });
+    if(count!==1||!target||!isHeading(target)||isInsideManualTOC(target))return null;
+    var current=target,insideBody=false;
+    while(current){if(current===body){insideBody=true;break;}current=current.parentElement;}
+    return insideBody?target:null;
+  }
+  function hasInPageLinkList(node){
+    if(!node||!node.querySelectorAll)return false;
+    var selector=/^(UL|OL|NAV)$/.test(node.tagName)?'a[href^="#"]':'ul a[href^="#"],ol a[href^="#"],nav a[href^="#"]';
+    var links=node.querySelectorAll(selector),seen=Object.create(null),targets=Object.create(null),count=0,valid=true;
+    Array.prototype.forEach.call(links,function(link){
+      var href=link.getAttribute('href')||'';
+      if(href.length<2||href.charAt(0)!=='#'||seen[href])return;
+      seen[href]=true;
+      var target=resolveLegacyTarget(href);
+      if(!target){valid=false;return;}
+      var targetId=target.getAttribute('id')||'';
+      if(!targetId||targets[targetId]){valid=false;return;}
+      var label=normalizeLegacyLabel(link.textContent||''),headingLabel=normalizeLegacyLabel(target.textContent||'');
+      if(!label||!headingLabel||label!==headingLabel){valid=false;return;}
+      targets[targetId]=true;
+      count++;
+    });
+    return valid&&count>=2;
+  }
+  function hasLegacyManualTOC(headings){
+    var titlePattern=/^(?:table of contents|contents|table des matières|sommaire|فهرس(?: المقال| المحتوى)?|قائمة المحتويات|المحتويات)$/i;
+    for(var i=0;i<headings.length;i++){
+      var title=(headings[i].textContent||'').replace(/\s+/g,' ').trim();
+      if(!titlePattern.test(title))continue;
+      var cursor=headings[i];
+      while(cursor&&cursor!==body){
+        var sibling=cursor.nextElementSibling;
+        while(sibling){
+          if(isHeading(sibling)||(sibling.querySelector&&sibling.querySelector('h2,h3')))break;
+          if(hasInPageLinkList(sibling))return true;
+          sibling=sibling.nextElementSibling;
+        }
+        cursor=cursor.parentElement;
+      }
+    }
+    return false;
+  }
+  function isInsideManualTOC(node){
+    while(node){if(isManualNode(node))return true;if(node===body)break;node=node.parentElement;}
+    return false;
+  }
+
+  removeGeneratedNodes();
+  var manualInsideBox=containsManual(box)||containsManual(list);
+  var unknownListContent=hasUnknownChildNodes(list,null);
+  var unknownBoxContent=hasUnknownBoxContent();
+  if(manualInsideBox||unknownListContent||unknownBoxContent){showTOC();return;}
+  if(!body||!list||!box){hideTOC();return;}
+  if(containsManual(body)){hideTOC();return;}
+  var allHeadings=Array.prototype.slice.call(body.querySelectorAll('h2,h3'));
+  if(hasLegacyManualTOC(allHeadings)){hideTOC();return;}
+  var headings=allHeadings.filter(function(heading){return!isInsideManualTOC(heading);});
+  if(!headings.length){hideTOC();return;}
+
+  /* Keep non-heading IDs separate from heading IDs. Raw ID strings are intentional: do not trim legacy anchors. */
+  var nonHeadingIds=Object.create(null),headingIds=Object.create(null),otherHeadingIds=Object.create(null),assignedHeadingIds=Object.create(null);
+  Array.prototype.forEach.call(document.querySelectorAll('[id]'),function(node){
+    var id=node.getAttribute('id');if(id===null||id==='')return;
+    if(isHeading(node)){if(headings.indexOf(node)!==-1)headingIds[id]=true;else otherHeadingIds[id]=true;}
+    else nonHeadingIds[id]=true;
+  });
+  headings.forEach(function(heading,index){
+    var oldId=heading.getAttribute('id');
+    if(oldId!==null&&oldId!==''&&!nonHeadingIds[oldId]&&!otherHeadingIds[oldId]&&!assignedHeadingIds[oldId]){
+      assignedHeadingIds[oldId]=true;
+      return;
+    }
+    /* Non-heading IDs keep priority. The first eligible heading keeps a duplicate ID; later or colliding headings get deterministic replacements. Duplicate fragments were already ambiguous and may now resolve to the preserved target. */
+    var base='section-'+(index+1),candidate=base,suffix=2;
+    while(nonHeadingIds[candidate]||headingIds[candidate]||otherHeadingIds[candidate]||assignedHeadingIds[candidate])candidate=base+'-'+suffix++;
+    heading.setAttribute('id',candidate);
+    headingIds[candidate]=true;
+    assignedHeadingIds[candidate]=true;
+  });
+
+  function fragmentHref(id){
+    try{return'#'+encodeURIComponent(id).replace(/[!'()*]/g,function(character){return'%'+character.charCodeAt(0).toString(16).toUpperCase();});}
+    catch(e){return'#'+id;}
+  }
+  var links=[];
+  headings.forEach(function(heading){
+    var link=document.createElement('a');
+    if(heading.tagName==='H3')link.className='lvl-3';
+    link.setAttribute('href',fragmentHref(heading.getAttribute('id')||''));
+    link.setAttribute('data-toc-generated','true');
+    link.textContent=heading.textContent||'';
+    list.appendChild(link);
+    links.push(link);
+  });
+  box.hidden=false;
+
+  var currentActiveLink=null;
+  function updateActiveLink(){
+    var viewportHeight=window.innerHeight||(document.documentElement&&document.documentElement.clientHeight)||0;
+    var activationLine=viewportHeight*.22,activeIndex=-1,firstVisible=-1;
+    headings.forEach(function(heading,index){
+      if(!heading.getBoundingClientRect)return;
+      var rect=heading.getBoundingClientRect();
+      if(firstVisible===-1&&rect.bottom>0&&rect.top<viewportHeight)firstVisible=index;
+      if(rect.top<=activationLine)activeIndex=index;
+    });
+    if(activeIndex===-1)activeIndex=firstVisible;
+    var nextActiveLink=activeIndex>=0?links[activeIndex]:null;
+    if(nextActiveLink===currentActiveLink)return;
+    if(currentActiveLink){currentActiveLink.classList.remove('active');currentActiveLink.removeAttribute('aria-current');}
+    if(nextActiveLink){nextActiveLink.classList.add('active');nextActiveLink.setAttribute('aria-current','location');}
+    currentActiveLink=nextActiveLink;
+  }
+
+  var pendingFrame=null,pendingKind=null,destroyed=false,scrollOptions={passive:true};
+  var state={box:box,cleanup:null};
+  function cancelPendingFrame(){
+    if(pendingFrame===null)return;
+    if(pendingKind==='raf'&&typeof window.cancelAnimationFrame==='function')window.cancelAnimationFrame(pendingFrame);
+    else if(pendingKind==='timeout'&&typeof window.clearTimeout==='function')window.clearTimeout(pendingFrame);
+    pendingFrame=null;pendingKind=null;
+  }
+  function runActiveUpdate(){pendingFrame=null;pendingKind=null;if(!destroyed)updateActiveLink();}
+  function scheduleActiveUpdate(){
+    if(destroyed||pendingFrame!==null)return;
+    if(typeof window.requestAnimationFrame==='function'){
+      try{pendingKind='raf';pendingFrame=window.requestAnimationFrame(runActiveUpdate);return;}catch(e){pendingFrame=null;pendingKind=null;}
+    }
+    if(typeof window.setTimeout==='function'){
+      try{pendingKind='timeout';pendingFrame=window.setTimeout(runActiveUpdate,16);return;}catch(e){pendingFrame=null;pendingKind=null;}
+    }
+    updateActiveLink();
+  }
+  function cleanup(){
+    if(destroyed)return;
+    destroyed=true;
+    cancelPendingFrame();
+    if(typeof window.removeEventListener==='function'){
+      window.removeEventListener('scroll',scheduleActiveUpdate,scrollOptions);
+      window.removeEventListener('resize',scheduleActiveUpdate,false);
+      window.removeEventListener('hashchange',scheduleActiveUpdate,false);
+      window.removeEventListener('pageshow',scheduleActiveUpdate,false);
+    }
+    if(buildTOC._state===state)buildTOC._state=null;
+  }
+  state.cleanup=cleanup;
+  buildTOC._state=state;
+  if(typeof window.addEventListener==='function'){
+    window.addEventListener('scroll',scheduleActiveUpdate,scrollOptions);
+    window.addEventListener('resize',scheduleActiveUpdate,false);
+    window.addEventListener('hashchange',scheduleActiveUpdate,false);
+    window.addEventListener('pageshow',scheduleActiveUpdate,false);
+  }
+  scheduleActiveUpdate();
+}
+</script>
+<script id="dashboard-runtime">
+(function(){
+  'use strict';
+  var $=function(selector,root){return(root||document).querySelector(selector);};
+  var stage=$('#test-stage'),caseList=$('#case-list'),capturedErrors=[],caseStates=new Map(),browserRuns=0,isRunning=false;
+  var initialPath=window.location.pathname+window.location.search;
+  var trackedTypes=['scroll','resize','hashchange','pageshow'];
+  var trackedListeners={scroll:[],resize:[],hashchange:[],pageshow:[]};
+  var pendingFrames=new Map(),cancelledFrames=0,requestedFrames=0;
+  var nativeAdd=window.addEventListener.bind(window),nativeRemove=window.removeEventListener.bind(window);
+  var nativeRAF=typeof window.requestAnimationFrame==='function'?window.requestAnimationFrame.bind(window):null;
+  var nativeCancel=typeof window.cancelAnimationFrame==='function'?window.cancelAnimationFrame.bind(window):null;
+  var originalConsoleError=console.error.bind(console);
+
+  function captureError(kind,message,details){
+    capturedErrors.push({time:new Date().toISOString(),kind:kind,message:String(message||''),details:String(details||'')});
+    updateErrorPanel();
+  }
+  nativeAdd('error',function(event){captureError('window.error',event.message||event.type,event.filename?event.filename+':'+event.lineno+':'+event.colno:'');});
+  nativeAdd('unhandledrejection',function(event){captureError('unhandledrejection',event.reason&&event.reason.message||event.reason,'');});
+  console.error=function(){var args=Array.prototype.slice.call(arguments);captureError('console.error',args.map(function(value){return typeof value==='string'?value:String(value);}).join(' '),'');originalConsoleError.apply(console,args);};
+
+  function captureFlag(options){return typeof options==='boolean'?options:!!(options&&options.capture);}
+  window.addEventListener=function(type,handler,options){
+    if(trackedTypes.indexOf(type)!==-1){var rows=trackedListeners[type];var exists=rows.some(function(row){return row.handler===handler&&row.capture===captureFlag(options);});if(!exists)rows.push({handler:handler,options:options,capture:captureFlag(options)});}
+    return nativeAdd(type,handler,options);
+  };
+  window.removeEventListener=function(type,handler,options){
+    if(trackedTypes.indexOf(type)!==-1){var rows=trackedListeners[type],capture=captureFlag(options),index=rows.findIndex(function(row){return row.handler===handler&&row.capture===capture;});if(index!==-1)rows.splice(index,1);}
+    return nativeRemove(type,handler,options);
+  };
+  if(nativeRAF){
+    window.requestAnimationFrame=function(callback){var id;requestedFrames++;id=nativeRAF(function(time){pendingFrames.delete(id);callback(time);});pendingFrames.set(id,true);return id;};
+    window.cancelAnimationFrame=function(id){if(pendingFrames.has(id))cancelledFrames++;pendingFrames.delete(id);return nativeCancel?id&&nativeCancel(id):undefined;};
+  }
+
+  function afterFrame(count){count=count||1;return new Promise(function(resolve){function tick(){count--;if(count<=0)resolve();else if(nativeRAF)nativeRAF(tick);else window.setTimeout(tick,16);}if(nativeRAF)nativeRAF(tick);else window.setTimeout(tick,16);});}
+  function afterDelay(ms){return new Promise(function(resolve){window.setTimeout(resolve,ms);});}
+  function textValue(value){if(value===null)return'null';if(value===undefined)return'undefined';if(typeof value==='string')return value;if(typeof value==='number'||typeof value==='boolean')return String(value);try{return JSON.stringify(value);}catch(e){return Object.prototype.toString.call(value);}}
+  function makeContext(definition){return{
+    assertions:[],notes:[],failures:0,
+    check:function(condition,label,expected,actual){var passed=!!condition;this.assertions.push({status:passed?'PASS':'FAIL',label:label,expected:textValue(expected),actual:textValue(actual)});if(!passed)this.failures++;return passed;},
+    note:function(label,value){this.notes.push({label:label,value:textValue(value)});}
+  };}
+  function skipTest(message){var error=new Error(message);error.skipTest=true;throw error;}
+  function currentEnvironment(){
+    var orientation=(screen.orientation&&screen.orientation.type)||((window.innerWidth>=window.innerHeight)?'landscape':'portrait');
+    return{userAgent:navigator.userAgent||'unknown',platform:navigator.platform||'unknown',language:navigator.language||'unknown',viewport:{width:window.innerWidth,height:window.innerHeight},devicePixelRatio:window.devicePixelRatio||1,orientation:orientation,href:window.location.href};
+  }
+  function updateEnvironment(){var env=currentEnvironment();$('#env-agent').textContent=env.userAgent;$('#env-viewport').textContent=env.viewport.width+' × '+env.viewport.height;$('#env-dpr').textContent=String(env.devicePixelRatio);$('#env-orientation').textContent=env.orientation+' · '+new Date().toLocaleTimeString();}
+  function updateErrorPanel(){
+    $('#count-errors').textContent=String(capturedErrors.length);
+    $('#console-state').textContent=capturedErrors.length?capturedErrors.length+' errors':'0 errors';
+    $('#console-state').className='status-pill '+(capturedErrors.length?'status-FAIL':'status-PASS');
+    var list=$('#console-list');list.replaceChildren();
+    if(!capturedErrors.length){var empty=document.createElement('p');empty.className='console-empty';empty.textContent='No captured errors.';list.appendChild(empty);return;}
+    capturedErrors.slice(-100).forEach(function(error){var row=document.createElement('div');row.className='console-entry';row.textContent='['+error.kind+'] '+error.time+'\n'+error.message+(error.details?'\n'+error.details:'');list.appendChild(row);});
+  }
+  function setPreviewStatus(status){var node=$('#preview-state');node.textContent=status;node.className='status-pill status-'+status.replace(/\s/g,'-').toUpperCase();}
+  function statusCounts(){var counts={PASS:0,FAIL:0,'NOT RUN':0,SKIPPED:0};ALL_CASES.forEach(function(def){var state=caseStates.get(def.id);if(state&&counts[state.status]!==undefined)counts[state.status]++;});return counts;}
+  function updateCounters(){var counts=statusCounts();$('#count-pass').textContent=counts.PASS;$('#count-fail').textContent=counts.FAIL;$('#count-notrun').textContent=counts['NOT RUN'];$('#count-skipped').textContent=counts.SKIPPED;$('#count-runs').textContent=String(browserRuns);}
+  function statusClass(status){return'status-pill status-'+status.replace(/\s/g,'-').toUpperCase();}
+  function appendManualControls(def,detail){
+    var note=document.createElement('p');note.className='assertion info';
+    note.textContent=def.id==='S3'?'Manual procedure: Tab to the first TOC link, Tab through the links, Shift+Tab back, then press Enter. Confirm native fragment navigation and exactly one aria-current="location".':'Manual/static procedure: use the repository/guide check; a file:// browser page cannot read or prove repository preservation.';
+    detail.appendChild(note);
+    var manualActions=document.createElement('div');manualActions.className='manual-actions';
+    [['PASS','Mark manual check PASS'],['FAIL','Mark manual check FAIL'],['SKIPPED','Mark SKIPPED']].forEach(function(option){
+      var button=document.createElement('button');button.type='button';button.textContent=option[1];button.setAttribute('data-result',option[0]);
+      button.addEventListener('click',function(){var state=caseStates.get(def.id);state.status=option[0];state.message='User-recorded manual result; attach external notes to the JSON report.';state.assertions=[{status:option[0]==='PASS'?'PASS':option[0]==='FAIL'?'FAIL':'INFO',label:option[1],expected:'manual evidence',actual:'user recorded'}];renderState(def);});
+      manualActions.appendChild(button);
+    });
+    detail.appendChild(manualActions);
+  }
+  function renderState(def){
+    var state=caseStates.get(def.id),card=$('[data-case="'+def.id+'"]');if(!card)return;
+    var pill=$('.case-status',card);pill.textContent=state.status;pill.className=statusClass(state.status);
+    var detail=$('.case-detail',card);detail.replaceChildren();
+    if(state.duration!==null){var duration=document.createElement('p');duration.className='case-subtitle';duration.textContent='Execution duration: '+state.duration.toFixed(2)+' ms';detail.appendChild(duration);}
+    if(state.message){var message=document.createElement('p');message.className='assertion info';message.textContent=state.message;detail.appendChild(message);}
+    (state.assertions||[]).forEach(function(assertion){var row=document.createElement('div');row.className='assertion '+(assertion.status==='PASS'?'pass':assertion.status==='FAIL'?'fail':'info');row.textContent=assertion.status+' · '+assertion.label;if(assertion.expected!==undefined){var meta=document.createElement('small');meta.textContent='Expected: '+assertion.expected+'\nActual: '+assertion.actual;row.appendChild(meta);}detail.appendChild(row);});
+    (state.notes||[]).forEach(function(note){var row=document.createElement('div');row.className='assertion info';row.textContent=note.label;var meta=document.createElement('small');meta.textContent=note.value;row.appendChild(meta);detail.appendChild(row);});
+    if(def.manual){appendManualControls(def,detail);var actions=$('.manual-actions',detail);if(actions){actions.querySelectorAll('button[data-result]').forEach(function(button){button.disabled=isRunning;});}}
+    updateCounters();
+  }
+  function addDefinition(def){caseStates.set(def.id,{status:'NOT RUN',assertions:[],notes:[],duration:null,message:def.blocked?'Requires actual Blogger validation.':def.manual?'Manual action required; not run automatically.':''});ALL_CASES.push(def);}
+  var ALL_CASES=[];
+
+  function matchingTOCLinks(){var list=document.getElementById('tocList');return list?Array.prototype.slice.call(list.querySelectorAll('a')):[];}
+  function cleanupScenario(){
+    if(window.buildTOC&&window.buildTOC._state&&typeof window.buildTOC._state.cleanup==='function'){try{window.buildTOC._state.cleanup();}catch(error){captureError('cleanup',error.message,'');}}
+    if(window.buildTOC)window.buildTOC._state=null;
+    if(stage)stage.replaceChildren();
+  }
+  function restoreLocationAndScroll(){
+    try{if(window.location.hash)window.history.replaceState(window.history.state,'',initialPath);}catch(error){try{window.location.hash='';}catch(ignore){}}
+    try{window.scrollTo(0,0);}catch(ignore){}
+  }
+  function resetScenario(){cleanupScenario();restoreLocationAndScroll();setPreviewStatus('NOT RUN');}
+  function mountScenario(items,options){
+    options=options||{};resetScenario();
+    var box=document.createElement('details');box.id='tocBox';box.className='test-toc';box.hidden=options.boxHidden!==false;
+    var summary=document.createElement('summary');summary.textContent=options.summary||'Table of contents';box.appendChild(summary);
+    var list=document.createElement('nav');list.id='tocList';list.className='test-toc-list';list.setAttribute('aria-label','Article table of contents');box.appendChild(list);
+    if(options.manualBox){var manualBox=document.createElement('div');manualBox.className='manual-toc';manualBox.setAttribute('data-manual-toc','true');var boxLink=document.createElement('a');boxLink.href='#manual-box-target';boxLink.textContent='Manual TOC in box';boxLink.setAttribute('data-author','preserve');manualBox.appendChild(boxLink);box.appendChild(manualBox);}
+    var body=document.createElement('article');body.id='postBody';body.className='test-post';
+    if(options.beforeBody)body.appendChild(options.beforeBody);
+    if(options.bodyText){var bodyText=document.createElement('p');bodyText.textContent=options.bodyText;body.appendChild(bodyText);}
+    var headings=[];
+    (items||[]).forEach(function(item,index){
+      var section=document.createElement('section');section.className='test-section';section.style.minHeight=(item.height||options.defaultHeight||420)+'px';
+      var heading=document.createElement(item.tag||'h2');if(item.id!==undefined)heading.id=item.id;else heading.id='toc-fixture-'+index;heading.textContent=item.text||('Fixture heading '+(index+1));section.appendChild(heading);
+      if(item.paragraph){var paragraph=document.createElement('p');paragraph.textContent=item.paragraph;section.appendChild(paragraph);}
+      body.appendChild(section);headings.push(heading);
+    });
+    if(options.manualArticle){var manual=document.createElement('nav');manual.setAttribute('data-manual-toc','true');var manualLink=document.createElement('a');manualLink.href=options.manualHref||'#toc-fixture-0';manualLink.className='manual-article-link';manualLink.setAttribute('aria-current','page');manualLink.setAttribute('data-author','preserve');manualLink.textContent='Manual article TOC';manual.appendChild(manualLink);body.appendChild(manual);}
+    if(options.afterBody)body.appendChild(options.afterBody);
+    stage.replaceChildren(box,body);setPreviewStatus('RUNNING');
+    return{box:box,summary:summary,list:list,body:body,headings:headings};
+  }
+  function activeIndex(s){var links=Array.prototype.slice.call(s.list.querySelectorAll('a'));return links.findIndex(function(link){return link.classList.contains('active')&&link.getAttribute('aria-current')==='location';});}
+  function expectedGeometryIndex(headings){var vh=window.innerHeight||(document.documentElement&&document.documentElement.clientHeight)||0,line=vh*.22,index=-1,firstVisible=-1;headings.forEach(function(heading,i){var rect=heading.getBoundingClientRect();if(firstVisible===-1&&rect.bottom>0&&rect.top<vh)firstVisible=i;if(rect.top<=line)index=i;});return index<0?firstVisible:index;}
+  async function scrollHeadingTo(heading,offset){var top=Math.max(0,window.scrollY+heading.getBoundingClientRect().top-offset);window.scrollTo(0,top);window.dispatchEvent(new Event('scroll'));await afterFrame(2);}
+  function addTest(id,title,description,run,options){options=options||{};addDefinition({id:id,title:title,description:description,run:run,manual:!!options.manual,blocked:!!options.blocked,supplemental:!!options.supplemental,known:!!options.known});}
+
+  addTest('01','Empty article','Empty postBody; generated box should be hidden.',async function(t){var s=mountScenario([]);window.buildTOC();await afterFrame(2);t.check(s.box.hidden,'Empty generated TOC is hidden',true,s.box.hidden);t.check(getComputedStyle(s.box).display==='none','Hidden box has computed display:none','none',getComputedStyle(s.box).display);t.check(matchingTOCLinks().length===0,'No links are created',0,matchingTOCLinks().length);});
+  addTest('02','No headings','Non-empty body text without H2/H3 should not create TOC links.',async function(t){var s=mountScenario([],{bodyText:'Article body without outline'});window.buildTOC();await afterFrame(1);t.check(s.body.textContent.indexOf('Article body without outline')!==-1,'Body content remains',true,s.body.textContent);t.check(matchingTOCLinks().length===0,'No links are created',0,matchingTOCLinks().length);t.check(s.box.hidden,'Generated box is hidden',true,s.box.hidden);});
+  addTest('03','One heading','A single eligible heading produces one native TOC link.',async function(t){var s=mountScenario([{id:'single-topic',text:'Single heading'}]);window.buildTOC();await afterFrame(2);var links=matchingTOCLinks();t.check(links.length===1,'One heading yields one link',1,links.length);t.check(links[0]&&links[0].getAttribute('href')==='#single-topic','Link targets the heading','#single-topic',links[0]&&links[0].getAttribute('href'));});
+  addTest('04','Nested H2/H3 headings','H3 entries retain the nested-level class and heading text.',async function(t){var s=mountScenario([{tag:'h2',id:'parent-topic',text:'Parent'},{tag:'h3',id:'child-topic',text:'Child'}]);window.buildTOC();await afterFrame(2);var links=matchingTOCLinks();t.check(links.length===2,'Both heading levels are included',2,links.length);t.check(links[1].classList.contains('lvl-3'),'H3 gets lvl-3','true',links[1].className);t.check(links[1].textContent==='Child','Text is copied as text','Child',links[1].textContent);});
+  addTest('05','Explicit manual TOC in article','Separate manual article navigation remains and only the generated box hides.',async function(t){var s=mountScenario([{id:'article-heading',text:'Heading'}],{manualArticle:true});var manual=s.body.querySelector('.manual-article-link'),attrs=manual.getAttribute('href')+'|'+manual.getAttribute('aria-current')+'|'+manual.getAttribute('data-author');window.buildTOC();await afterFrame(1);t.check(s.box.hidden,'Generated box hides when separate manual TOC exists',true,s.box.hidden);t.check(manual.isConnected&&manual.parentElement.parentElement===s.body,'Manual navigation remains in article','connected',manual.isConnected);t.check(attrs===manual.getAttribute('href')+'|'+manual.getAttribute('aria-current')+'|'+manual.getAttribute('data-author'),'Manual link attributes stay unchanged',attrs,manual.getAttribute('href')+'|'+manual.getAttribute('aria-current')+'|'+manual.getAttribute('data-author'));});
+  addTest('06','Manual markers in tocList and tocBox','Both supported locations preserve manual links and keep the containing box available.',async function(t){var s=mountScenario([{id:'would-generate',text:'Candidate'}]);s.list.setAttribute('data-manual-toc','true');s.box.setAttribute('aria-hidden','true');var manual=document.createElement('a');manual.href='#manual-list-target';manual.setAttribute('aria-current','page');manual.setAttribute('data-author','keep');manual.textContent='Manual list link';var stale=document.createElement('a');stale.href='#stale';stale.setAttribute('data-toc-generated','true');s.list.append(stale,manual);var before=[manual.getAttribute('href'),manual.getAttribute('aria-current'),manual.getAttribute('data-author')].join('|');window.buildTOC();await afterFrame(1);t.check(stale.parentNode===null,'Owned stale link is removed',null,stale.parentNode);t.check(manual.parentNode===s.list,'Manual list link remains',true,manual.parentNode===s.list);t.check(!s.box.hidden&&s.box.open,'Manual list box is visible and open',true,!s.box.hidden&&s.box.open);t.check(s.box.getAttribute('aria-hidden')!=='true','Container is not aria-hidden','not true',s.box.getAttribute('aria-hidden'));t.check(before===[manual.getAttribute('href'),manual.getAttribute('aria-current'),manual.getAttribute('data-author')].join('|'),'Manual link attributes are unchanged',before,[manual.getAttribute('href'),manual.getAttribute('aria-current'),manual.getAttribute('data-author')].join('|'));var b=mountScenario([{id:'tocbox-candidate',text:'Candidate'}],{manualBox:true});window.buildTOC();await afterFrame(1);t.check(b.box.querySelector('.manual-toc')!==null,'Manual marker inside tocBox is retained',true,!!b.box.querySelector('.manual-toc'));t.check(!b.box.hidden&&b.box.open,'Manual tocBox remains visible/open',true,!b.box.hidden&&b.box.open);t.check(matchingTOCLinks().length===0,'Automatic links are suppressed beside manual box TOC',0,matchingTOCLinks().length);});
+  addTest('07','Ordinary Table of Contents title','A plain matching title with no manual links should not suppress auto generation.',async function(t){var s=mountScenario([{id:'ordinary-toc-title',text:'Table of Contents'},{id:'ordinary-chapter',text:'Chapter'}]);window.buildTOC();await afterFrame(1);t.check(matchingTOCLinks().length===2,'Ordinary title does not suppress generated links',2,matchingTOCLinks().length);t.check(!s.box.hidden,'Generated TOC is visible',false,s.box.hidden);});
+  addTest('08','Legacy heuristic false-positive probe','Ordinary Contents heading plus unrelated in-page links should not hide the generated TOC.',async function(t){var s=mountScenario([{id:'contents-heading',text:'Contents'},{id:'ordinary-chapter',text:'Ordinary chapter'}]);var unrelated=document.createElement('ul');var a=document.createElement('a');a.href='#unrelated-a';a.textContent='Unrelated A';var b=document.createElement('a');b.href='#unrelated-b';b.textContent='Unrelated B';unrelated.append(a,b);s.body.insertBefore(unrelated,s.headings[1].parentElement);window.buildTOC();await afterFrame(1);t.check(matchingTOCLinks().length===2,'Unrelated links must not suppress auto TOC',2,matchingTOCLinks().length);t.check(!s.box.hidden,'Auto TOC remains visible',false,s.box.hidden);},{known:true});
+  addTest('09','Unmarked legacy links','Unmarked links remain untouched and suppress duplicate automatic generation.',async function(t){var s=mountScenario([{id:'legacy-heading',text:'Heading'}]);var one=document.createElement('a');one.href='#legacy-one';one.setAttribute('title','keep-one');one.textContent='Old link 1';var two=document.createElement('a');two.href='#legacy-two';two.textContent='Old link 2';s.list.append(one,two);window.buildTOC();await afterFrame(1);t.check(one.parentNode===s.list&&two.parentNode===s.list,'Unmarked links remain in place',true,one.parentNode===s.list&&two.parentNode===s.list);t.check(one.getAttribute('title')==='keep-one','Unmarked attributes are preserved','keep-one',one.getAttribute('title'));t.check(matchingTOCLinks().length===2,'No duplicate links are generated',2,matchingTOCLinks().length);});
+  addTest('10','Mixed, nested, and conflicting ownership','Generated-only cleanup, unmarked descendants, and contradictory markers are reported separately.',async function(t){var s=mountScenario([{id:'ownership-target',text:'Target'}]);var old=document.createElement('a');old.href='#old';old.setAttribute('data-toc-generated','true');old.textContent='Stale generated';var manual=document.createElement('a');manual.href='#manual';manual.setAttribute('data-author','preserve');manual.setAttribute('aria-current','page');manual.textContent='Unmarked manual';s.list.append(old,manual);window.buildTOC();await afterFrame(1);t.check(old.parentNode===null,'Marked generated node is removed',null,old.parentNode);t.check(manual.parentNode===s.list,'Unmarked node is preserved',true,manual.parentNode===s.list);t.check(manual.getAttribute('aria-current')==='page','Manual state is unchanged','page',manual.getAttribute('aria-current'));var nested=mountScenario([{id:'nested-target',text:'Target'}]);var outer=document.createElement('div');outer.setAttribute('data-toc-generated','true');var inner=document.createElement('nav');inner.setAttribute('data-manual-toc','true');var innerLink=document.createElement('a');innerLink.href='#nested-target';innerLink.textContent='Manual nested navigation';inner.appendChild(innerLink);outer.appendChild(inner);nested.list.appendChild(outer);window.buildTOC();await afterFrame(1);t.check(outer.parentNode===nested.list&&inner.isConnected,'Manual-only descendant prevents ancestor removal',true,outer.parentNode===nested.list&&inner.isConnected);var conflict=mountScenario([{id:'conflicting-target',text:'Target'}]);var wrapper=document.createElement('div');wrapper.setAttribute('data-toc-generated','true');var contradictory=document.createElement('a');contradictory.href='#conflicting-target';contradictory.setAttribute('data-manual-toc','true');contradictory.setAttribute('data-toc-generated','true');contradictory.textContent='Manual with conflicting ownership';wrapper.appendChild(contradictory);conflict.list.appendChild(wrapper);window.buildTOC();await afterFrame(1);t.check(wrapper.parentNode===conflict.list&&contradictory.isConnected,'Conflicting ownership markers must not delete manual node',true,wrapper.parentNode===conflict.list&&contradictory.isConnected);},{known:true});
+  addTest('11','Duplicate heading IDs','First duplicate stays; later duplicate receives a new fragment target.',async function(t){var s=mountScenario([{id:'duplicate',text:'First'},{id:'duplicate',text:'Second'}]);window.buildTOC();await afterFrame(1);var links=matchingTOCLinks();t.check(s.headings[0].id==='duplicate','First duplicate retains original id','duplicate',s.headings[0].id);t.check(s.headings[1].id!=='duplicate','Second duplicate is reassigned','not duplicate',s.headings[1].id);t.check(links[1].getAttribute('href')==='#'+encodeURIComponent(s.headings[1].id),'Link uses reassigned id','#'+encodeURIComponent(s.headings[1].id),links[1].getAttribute('href'));});
+  addTest('12','Heading / non-heading ID collision','Non-heading ID wins and heading link points at a replacement.',async function(t){var s=mountScenario([{id:'shared-id',text:'Heading'}]);var other=document.createElement('div');other.id='shared-id';other.textContent='Existing non-heading anchor';s.body.insertBefore(other,s.headings[0].parentElement);window.buildTOC();await afterFrame(1);t.check(other.id==='shared-id','Existing non-heading id is preserved','shared-id',other.id);t.check(s.headings[0].id!=='shared-id','Conflicting heading is reassigned','not shared-id',s.headings[0].id);t.check(matchingTOCLinks()[0].getAttribute('href')==='#'+encodeURIComponent(s.headings[0].id),'Generated href follows heading id','#'+encodeURIComponent(s.headings[0].id),matchingTOCLinks()[0].getAttribute('href'));});
+  addTest('13','Unique anchors remain stable','Unique existing heading IDs are not rewritten.',async function(t){var s=mountScenario([{id:'unique-anchor-a',text:'A'},{id:'unique-anchor-b',text:'B'}]);window.buildTOC();await afterFrame(1);t.check(s.headings[0].id==='unique-anchor-a'&&s.headings[1].id==='unique-anchor-b','Unique ids are preserved','unique-anchor-a, unique-anchor-b',s.headings.map(function(h){return h.id;}).join(', '));});
+  addTest('14','Actual and pre-existing fragment navigation','Tests a native anchor activation and an existing fragment hash before TOC initialization.',async function(t){var id="id with/&?#!'()*";var s=mountScenario([{id:id,text:'Special target'},{id:'after-special',text:'After'}]);window.buildTOC();await afterFrame(1);var link=matchingTOCLinks()[0];t.check(link.getAttribute('href')==='#id%20with%2F%26%3F%23%21%27%28%29%2A','Special fragment is encoded','#id%20with%2F%26%3F%23%21%27%28%29%2A',link.getAttribute('href'));var previous=window.location.hash;link.click();await afterFrame(2);var decoded='';try{decoded=decodeURIComponent(window.location.hash.slice(1));}catch(error){decoded='decode error: '+error.message;}t.check(decoded===id,'Native click changes the fragment to the special target',id,decoded);t.check(document.getElementById(id)===s.headings[0],'Special target remains in document',true,document.getElementById(id)===s.headings[0]);restoreLocationAndScroll();var initial=mountScenario([{id:'initial-deep-link',text:'Initial target'}]);window.location.hash='initial-deep-link';var initialHash=window.location.hash;t.check(initialHash==='#initial-deep-link','A pre-existing fragment is present before initialization','#initial-deep-link',initialHash);window.buildTOC();await afterFrame(1);t.check(window.location.hash===initialHash,'Initialization preserves the pre-existing fragment',initialHash,window.location.hash);t.check(initial.headings[0].id==='initial-deep-link'&&document.getElementById('initial-deep-link')===initial.headings[0],'Initial fragment resolves to the fixture target',true,document.getElementById('initial-deep-link')===initial.headings[0]);t.check(matchingTOCLinks()[0].getAttribute('href')==='#initial-deep-link','Generated TOC retains native deep-link href','#initial-deep-link',matchingTOCLinks()[0].getAttribute('href'));restoreLocationAndScroll();});
+  addTest('15','Multilingual and HTML-sensitive heading text','Arabic, French, English and markup-looking text stay literal text.',async function(t){var texts=['العربية مرحبا','Français — été','English <img src=x onerror=alert(1)> & more'];var s=mountScenario(texts.map(function(text,i){return{id:'lang-'+i,text:text};}));window.buildTOC();await afterFrame(1);var links=matchingTOCLinks();t.check(links.length===3,'Three language headings generate three links',3,links.length);texts.forEach(function(text,i){t.check(links[i].textContent===text,'Heading '+(i+1)+' is textContent',text,links[i].textContent);t.check(links[i].children.length===0,'No markup elements are parsed from heading text',0,links[i].children.length);});});
+  addTest('16','Repeated initialization','Rebuilding yields one generated link per heading and no duplicate listeners.',async function(t){var s=mountScenario([{id:'repeat-a',text:'A'},{id:'repeat-b',text:'B'}]);window.buildTOC();await afterFrame(1);window.buildTOC();await afterFrame(1);t.check(matchingTOCLinks().length===2,'Repeated initialization creates no duplicate links',2,matchingTOCLinks().length);trackedTypes.forEach(function(type){t.check(trackedListeners[type].length===1,'Exactly one '+type+' handler remains',1,trackedListeners[type].length);});});
+  addTest('17','Listener cleanup and pending-frame cancellation','Scroll listener is passive; reinitialization cancels a pending frame and early return removes handlers.',async function(t){var s=mountScenario([{id:'cleanup-a',text:'A'}]);var disconnects=0;window.buildTOC._observer={disconnect:function(){disconnects++;}};s.box._tocObserver=window.buildTOC._observer;window.buildTOC();var before=cancelledFrames;for(var i=0;i<6;i++)window.dispatchEvent(new Event('scroll'));var scroll=trackedListeners.scroll[trackedListeners.scroll.length-1];t.check(scroll&&scroll.options&&scroll.options.passive===true,'Scroll handler uses passive:true',true,scroll&&scroll.options&&scroll.options.passive);window.buildTOC();t.check(cancelledFrames>before,'Reinitialization cancels a pending RAF',true,cancelledFrames>before);t.check(disconnects===1,'Legacy observer disconnects once',1,disconnects);trackedTypes.forEach(function(type){t.check(trackedListeners[type].length===1,'One '+type+' handler remains after rebuild',1,trackedListeners[type].length);});stage.removeChild(s.body);var cancelBeforeReturn=cancelledFrames;window.buildTOC();t.check(cancelledFrames>=cancelBeforeReturn,'Early return cleans pending work',true,cancelledFrames>=cancelBeforeReturn);trackedTypes.forEach(function(type){t.check(trackedListeners[type].length===0,'Early return leaves no '+type+' listener',0,trackedListeners[type].length);});});
+  addTest('18','22% activation and multiple intersecting headings','Selects the last heading above the viewport activation line.',async function(t){var s=mountScenario([{id:'active-a',text:'A',height:260},{id:'active-b',text:'B',height:260},{id:'active-c',text:'C',height:260},{id:'active-d',text:'D',height:260}]);window.buildTOC();await afterFrame(2);await scrollHeadingTo(s.headings[2],window.innerHeight*.22-10);var idx=activeIndex(s);t.check(idx===2,'Heading at the activation line becomes active',2,idx);t.check(matchingTOCLinks().filter(function(link){return link.getAttribute('aria-current')==='location';}).length===1,'Exactly one active aria-current exists',1,matchingTOCLinks().filter(function(link){return link.getAttribute('aria-current')==='location';}).length);});
+  addTest('19','Forward/back/rapid scroll, short/long sections, resize, hash and pageshow','Checks current geometry after scroll bursts and lifecycle events, with IO unavailable.',async function(t){var descriptor=Object.getOwnPropertyDescriptor(window,'IntersectionObserver');var couldDisable=false;try{Object.defineProperty(window,'IntersectionObserver',{value:undefined,configurable:true,writable:true});couldDisable=window.IntersectionObserver===undefined;}catch(error){couldDisable=false;}if(!couldDisable)skipTest('Could not temporarily disable IntersectionObserver in this browser.');try{var s=mountScenario([{id:'flow-a',text:'Short A',height:140},{id:'flow-b',tag:'h3',text:'Long B',height:760},{id:'flow-c',text:'Short C',height:150},{id:'flow-d',text:'Long D',height:820}]);window.buildTOC();await afterFrame(2);t.check(matchingTOCLinks().length===4,'Short and long sections all produce anchors',4,matchingTOCLinks().length);await scrollHeadingTo(s.headings[1],window.innerHeight*.22-8);t.check(activeIndex(s)===1,'Forward scroll selects B',1,activeIndex(s));window.scrollTo(0,Math.max(0,window.scrollY+s.headings[3].getBoundingClientRect().top-window.innerHeight*.22));window.scrollTo(0,Math.max(0,window.scrollY+s.headings[2].getBoundingClientRect().top-window.innerHeight*.22));window.dispatchEvent(new Event('scroll'));await afterFrame(2);t.check(activeIndex(s)===2,'Rapid multiple scrolls use latest geometry',2,activeIndex(s));await scrollHeadingTo(s.headings[0],window.innerHeight*.22-8);t.check(activeIndex(s)===0,'Backward scroll returns to first section',0,activeIndex(s));window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event('hashchange'));window.dispatchEvent(new Event('pageshow'));await afterFrame(2);t.check(activeIndex(s)===0,'resize/hashchange/pageshow retain current section',0,activeIndex(s));}finally{if(descriptor)Object.defineProperty(window,'IntersectionObserver',descriptor);else delete window.IntersectionObserver;}});
+  addTest('20','Stage 2B.1 static preservation','Browser page cannot read repository files; run the hash/diff checks in the guide.',null,{manual:true});
+  addTest('21','Computed visibility and active aria-current','Hidden generated box computes to none; manual box is exposed and only the active link is current.',async function(t){var empty=mountScenario([]);window.buildTOC();await afterFrame(1);t.check(getComputedStyle(empty.box).display==='none','Hidden box computes to display:none','none',getComputedStyle(empty.box).display);var s=mountScenario([{id:'aria-a',text:'A'},{id:'aria-b',text:'B'}],{manualBox:true});window.buildTOC();await afterFrame(2);t.check(!s.box.hidden&&s.box.open&&getComputedStyle(s.box).display!=='none','Manual box is visibly rendered',true,!s.box.hidden&&s.box.open&&getComputedStyle(s.box).display!=='none');await scrollHeadingTo(s.headings[1],window.innerHeight*.22-8);var active=matchingTOCLinks().filter(function(link){return link.getAttribute('aria-current')==='location';});t.check(active.length===1,'Exactly one generated link has aria-current=location',1,active.length);});
+  addTest('22','Article-content preservation','Existing article nodes, text, manual links and attributes survive build/rebuild.',async function(t){var s=mountScenario([{id:'preserve-heading',text:'Heading'}],{bodyText:'Sentinel article text',manualArticle:true});var initial=Array.prototype.slice.call(s.body.childNodes);var manual=s.body.querySelector('.manual-article-link');var attributes=manual.getAttribute('href')+'|'+manual.getAttribute('aria-current')+'|'+manual.getAttribute('data-author');window.buildTOC();await afterFrame(1);window.buildTOC();await afterFrame(1);t.check(initial.length===s.body.childNodes.length,'Article child count is unchanged',initial.length,s.body.childNodes.length);t.check(initial.every(function(node){return node.parentNode===s.body;}),'Every original article child remains attached',true,initial.every(function(node){return node.parentNode===s.body;}));t.check(s.body.textContent.indexOf('Sentinel article text')!==-1,'Sentinel text remains',true,s.body.textContent.indexOf('Sentinel article text')!==-1);t.check(attributes===manual.getAttribute('href')+'|'+manual.getAttribute('aria-current')+'|'+manual.getAttribute('data-author'),'Manual link attributes remain unchanged',attributes,manual.getAttribute('href')+'|'+manual.getAttribute('aria-current')+'|'+manual.getAttribute('data-author'));});
+  addTest('23','Performance measurement: 100 / 500 / 1,000 headings','Records setup time, geometry reads, and link counts; no timing threshold is invented.',async function(t){for(var size of [100,500,1000]){var items=[];for(var i=0;i<size;i++)items.push({id:'perf-'+size+'-'+i,text:'Section '+(i+1),height:i%2?220:520});var s=mountScenario(items);var geometryReads=0,geometryMs=0;s.headings.forEach(function(heading){var original=heading.getBoundingClientRect.bind(heading);heading.getBoundingClientRect=function(){var started=performance.now();try{return original();}finally{geometryMs+=performance.now()-started;geometryReads++;}};});var started=performance.now();window.buildTOC();var setupMs=performance.now()-started;await afterFrame(1);var firstFrameReads=geometryReads;window.dispatchEvent(new Event('scroll'));await afterFrame(1);var scrollReads=geometryReads-firstFrameReads;var metrics={headings:size,setupMs:setupMs.toFixed(2),geometryReads:geometryReads,geometryMs:geometryMs.toFixed(2),firstFrameReads:firstFrameReads,scrollFrameReads:scrollReads,links:matchingTOCLinks().length};t.note('Measured run · '+size,metrics);t.check(matchingTOCLinks().length===size,'All '+size+' headings produced links',size,matchingTOCLinks().length);t.check(firstFrameReads>=size,'Initial active scan read heading geometry at least once',size+'+',firstFrameReads);t.check(scrollReads>=size,'Scroll frame scanned heading geometry',size+'+',scrollReads);}});
+  addTest('24','Blogger compatibility','Requires Blogger template compilation and staging; never run or pass this from a local HTML fixture.',null,{blocked:true});
+  addTest('S1','Supplemental: layout shift without scroll/resize','Moves the active heading below the 22% line without an event; expected active state should follow geometry.',async function(t){var s=mountScenario([{id:'shift-a',text:'A',height:520},{id:'shift-b',text:'B',height:520},{id:'shift-c',text:'C',height:520},{id:'shift-d',text:'D',height:520}]);window.buildTOC();await afterFrame(2);await scrollHeadingTo(s.headings[2],window.innerHeight*.22-12);var beforeIndex=activeIndex(s),target=s.headings[2];document.documentElement.style.overflowAnchor='none';var spacer=document.createElement('div');spacer.style.height='340px';spacer.setAttribute('data-layout-shift-probe','true');target.parentNode.insertBefore(spacer,target);await afterFrame(2);var expected=expectedGeometryIndex(s.headings),stale=activeIndex(s);t.note('Layout shift without event',{beforeActive:beforeIndex,expectedFromCurrentGeometry:expected,activeAfterShift:stale,targetTop:target.getBoundingClientRect().top,activationLine:window.innerHeight*.22});t.check(expected!==beforeIndex,'Probe actually changes which heading should be active','different index',expected);t.check(stale===expected,'Active state updates without scroll/resize/hashchange',expected,stale);window.dispatchEvent(new Event('scroll'));await afterFrame(2);t.check(activeIndex(s)===expected,'A later scroll trigger recomputes active link',expected,activeIndex(s));document.documentElement.style.overflowAnchor='';},{supplemental:true,known:true});
+  addTest('S2','Supplemental: delayed image / font-like reflow','Uses a local data-URI image and a delayed text-size change; this is not a remote-font test.',async function(t){var s=mountScenario([{id:'delayed-a',text:'A',height:520},{id:'delayed-b',text:'B',height:520},{id:'delayed-c',text:'C',height:520},{id:'delayed-d',text:'D',height:520}]);window.buildTOC();await afterFrame(2);await scrollHeadingTo(s.headings[2],window.innerHeight*.22-12);var target=s.headings[2];document.documentElement.style.overflowAnchor='none';var paragraph=document.createElement('p');paragraph.textContent='Font-like text block '.repeat(18);paragraph.style.fontSize='13px';paragraph.style.lineHeight='1.2';target.parentNode.insertBefore(paragraph,target);var image=document.createElement('img');image.alt='offline delayed layout probe';image.style.display='block';image.style.width='240px';image.style.height='0px';target.parentNode.insertBefore(image,target);var loaded=await new Promise(function(resolve){var timeout=window.setTimeout(function(){resolve(false);},1800);image.onload=function(){window.clearTimeout(timeout);resolve(true);};image.onerror=function(){window.clearTimeout(timeout);resolve(false);};window.setTimeout(function(){image.src='data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 width=%22240%22 height=%22240%22 viewBox=%220 0 240 240%22%3E%3Crect width=%22240%22 height=%22240%22 fill=%22%2399aaff%22/%3E%3C/svg%3E';},120);});if(!loaded)skipTest('Browser did not complete the local data-URI image load.');await afterFrame(1);var before=activeIndex(s);paragraph.style.fontSize='34px';image.style.height='260px';await afterFrame(2);var expected=expectedGeometryIndex(s.headings),actual=activeIndex(s);t.note('Delayed asset-like reflow',{activeBefore:before,expectedFromGeometry:expected,activeAfterReflow:actual,geometryReads:'one per heading when the next trigger runs'});t.check(expected!==before,'Delayed reflow changes expected active heading','different index',expected);t.check(actual===expected,'Active state updates after delayed image/text reflow without explicit event',expected,actual);},{supplemental:true,known:true});
+  addTest('S3','Supplemental: keyboard navigation (manual)','Use real Tab, Shift+Tab, and Enter; trusted keyboard events cannot be synthesized by this page.',null,{manual:true,supplemental:true});
+  addTest('S4','Supplemental: manual ownership precedence across node/ancestor/descendant','Explicit manual ownership wins marker conflicts; generated-only stale nodes are still removable.',async function(t){var s=mountScenario([{id:'ownership-target',text:'Target'}]);var stale=document.createElement('a');stale.href='#stale';stale.setAttribute('data-toc-generated','true');stale.textContent='Generated-only stale node';var direct=document.createElement('a');direct.href='#ownership-target';direct.setAttribute('data-manual-toc','true');direct.setAttribute('data-toc-generated','true');direct.setAttribute('data-author','keep-direct');direct.textContent='Direct manual node';var manualContainer=document.createElement('nav');manualContainer.className='manual-toc';var containerChild=document.createElement('a');containerChild.href='#ownership-target';containerChild.setAttribute('data-manual-toc','true');containerChild.setAttribute('data-toc-generated','true');containerChild.textContent='Manual descendant';manualContainer.appendChild(containerChild);var generatedAncestor=document.createElement('div');generatedAncestor.setAttribute('data-toc-generated','true');var nestedManual=document.createElement('a');nestedManual.href='#ownership-target';nestedManual.className='manual-toc';nestedManual.setAttribute('data-toc-generated','true');nestedManual.textContent='Manual descendant under generated ancestor';generatedAncestor.appendChild(nestedManual);s.list.append(stale,direct,manualContainer,generatedAncestor);window.buildTOC();await afterFrame(1);t.check(stale.parentNode===null,'Generated-only stale node is removed',null,stale.parentNode);t.check(direct.parentNode===s.list&&direct.getAttribute('data-author')==='keep-direct','Manual node survives its own generated marker conflict',true,direct.parentNode===s.list&&direct.getAttribute('data-author')==='keep-direct');t.check(containerChild.parentNode===manualContainer,'Explicitly manual descendant is retained',true,containerChild.parentNode===manualContainer);t.check(generatedAncestor.parentNode===s.list&&nestedManual.parentNode===generatedAncestor,'Generated ancestor remains around manual descendant',true,generatedAncestor.parentNode===s.list&&nestedManual.parentNode===generatedAncestor);t.check(matchingTOCLinks().length===3,'Ambiguous manual content suppresses generated duplicates',3,matchingTOCLinks().length);t.check(!s.box.hidden&&s.box.open,'Ambiguous manual TOC remains visible/open',true,!s.box.hidden&&s.box.open);},{supplemental:true});
+  addTest('S5','Supplemental: genuine legacy TOC with matching targets','A title plus unique eligible heading targets and corresponding labels remains a manual TOC.',async function(t){var s=mountScenario([{id:'legacy-title',text:'Contents'},{id:'legacy-chapter-one',text:'Chapter One'},{id:'legacy-chapter-two',text:'Chapter Two'}]);var legacy=document.createElement('ul');var first=document.createElement('a');first.href='#legacy-chapter-one';first.textContent='1. Chapter One';var second=document.createElement('a');second.href='#legacy-chapter-two';second.textContent='1.1 — Chapter Two';legacy.append(document.createElement('li'),document.createElement('li'));legacy.children[0].appendChild(first);legacy.children[1].appendChild(second);s.body.insertBefore(legacy,s.headings[1].parentElement);var originalIDs=s.headings.map(function(heading){return heading.id;});window.buildTOC();await afterFrame(1);t.check(s.box.hidden,'Genuine legacy TOC suppresses automatic box',true,s.box.hidden);t.check(matchingTOCLinks().length===0,'No generated duplicates are added',0,matchingTOCLinks().length);t.check(s.body.querySelectorAll('ul a[href^="#"]').length===2,'Legacy links remain in article content',2,s.body.querySelectorAll('ul a[href^="#"]').length);t.check(s.headings.every(function(heading,index){return heading.id===originalIDs[index];}),'Target heading IDs are preserved',originalIDs,s.headings.map(function(heading){return heading.id;}));},{supplemental:true});
+  addTest('S6','Supplemental: valid fragment targets with unrelated labels','Even resolvable article headings are not a legacy TOC when labels do not correspond.',async function(t){var s=mountScenario([{id:'mismatch-title',text:'Contents'},{id:'chapter-one',text:'Chapter One'},{id:'chapter-two',text:'Chapter Two'}]);var unrelated=document.createElement('ul');var first=document.createElement('a');first.href='#chapter-one';first.textContent='Unrelated label A';var second=document.createElement('a');second.href='#chapter-two';second.textContent='Unrelated label B';unrelated.append(first,second);s.body.insertBefore(unrelated,s.headings[1].parentElement);window.buildTOC();await afterFrame(1);t.check(matchingTOCLinks().length===3,'Mismatched labels do not suppress the generated TOC',3,matchingTOCLinks().length);t.check(!s.box.hidden,'Generated TOC remains visible',false,s.box.hidden);t.check(unrelated.parentNode===s.body&&unrelated.querySelectorAll('a').length===2,'Unrelated article list is preserved',true,unrelated.parentNode===s.body&&unrelated.querySelectorAll('a').length===2);},{supplemental:true});
+
+  function renderCases(){
+    caseList.replaceChildren();
+    ALL_CASES.forEach(function(def){
+      var card=document.createElement('article');card.className='case-card';card.setAttribute('data-case',def.id);
+      var main=document.createElement('div');main.className='case-main';
+      var copy=document.createElement('div');var id=document.createElement('div');id.className='case-id';id.textContent=def.id+(def.supplemental?' · SUPPLEMENTAL':'');var title=document.createElement('h3');title.className='case-title';title.textContent=def.title;var subtitle=document.createElement('p');subtitle.className='case-subtitle';subtitle.textContent=def.description;copy.append(id,title,subtitle);
+      var actions=document.createElement('div');actions.className='case-actions';var status=document.createElement('span');status.className=statusClass('NOT RUN')+' case-status';status.textContent='NOT RUN';var run=document.createElement('button');run.className='case-run';run.type='button';run.textContent=def.blocked?'Blogger only':def.manual?'Manual check':'Run';run.disabled=!!def.blocked;run.setAttribute('aria-label',(def.blocked?'Blogger validation blocked: ':def.manual?'Open manual check: ':'Run test: ')+def.title);run.addEventListener('click',function(){runOne(def);});actions.append(status,run);main.append(copy,actions);
+      var detail=document.createElement('div');detail.className='case-detail';detail.hidden=false;
+      if(def.manual)appendManualControls(def,detail);
+      if(def.blocked){var blocked=document.createElement('p');blocked.className='assertion info';blocked.textContent='NOT RUN: requires Blogger template compiler and a staging blog. This dashboard cannot mark it PASS.';detail.appendChild(blocked);}
+      card.append(main,detail);caseList.appendChild(card);
+    });
+  }
+
+  async function executeCase(def){
+    if(def.blocked){var blockedState=caseStates.get(def.id);blockedState.status='NOT RUN';blockedState.message='Requires real Blogger compiler/staging validation; deliberately not run here.';renderState(def);return;}
+    if(def.manual){var manualState=caseStates.get(def.id);manualState.status='SKIPPED';manualState.message='Manual input required; complete the displayed browser procedure to record a result.';renderState(def);return;}
+    browserRuns++;updateCounters();updateEnvironment();
+    var state=caseStates.get(def.id);state.status='RUNNING';state.assertions=[];state.notes=[];state.message='';state.duration=null;renderState(def);setPreviewStatus('RUNNING');
+    var context=makeContext(def),errorStart=capturedErrors.length,started=performance.now(),skipped=false;
+    try{await def.run(context);}catch(error){if(error&&error.skipTest){skipped=true;context.note('Skipped',error.message);}else{context.failures++;context.assertions.push({status:'FAIL',label:'Unexpected exception',expected:'No exception',actual:error&&error.stack||String(error)});}}
+    var testErrors=capturedErrors.slice(errorStart);if(testErrors.length){context.failures++;context.assertions.push({status:'FAIL',label:'No uncaught browser console errors',expected:'0 new errors',actual:testErrors.map(function(item){return item.kind+': '+item.message;}).join('\n')});}
+    state.assertions=context.assertions;state.notes=context.notes;state.duration=performance.now()-started;state.status=skipped?'SKIPPED':context.failures?'FAIL':'PASS';state.message=skipped?'Not run: '+(context.notes[context.notes.length-1]||{}).value:'';renderState(def);setPreviewStatus(state.status);updateEnvironment();
+    cleanupScenario();
+  }
+  async function runOne(def){if(isRunning)return;isRunning=true;setControls(true);$('#toolbar-status').textContent='Running '+def.id+'…';try{await executeCase(def);}finally{isRunning=false;setControls(false);$('#toolbar-status').textContent='Finished '+def.id+' · '+caseStates.get(def.id).status;updateCounters();}}
+  async function runAll(){if(isRunning)return;isRunning=true;setControls(true);$('#toolbar-status').textContent='Running automated browser cases…';var started=performance.now();try{for(var i=0;i<ALL_CASES.length;i++){var def=ALL_CASES[i];if(def.blocked){await executeCase(def);continue;}if(def.manual){await executeCase(def);continue;}await executeCase(def);}$('#toolbar-status').textContent='Run-all complete · '+(performance.now()-started).toFixed(1)+' ms · inspect FAIL / SKIPPED / NOT RUN rows.';}finally{isRunning=false;setControls(false);updateCounters();updateEnvironment();}}
+  function setControls(disabled){$('#run-all').disabled=disabled;$('#export-json').disabled=disabled;$('#copy-report').disabled=disabled;$('#reset-env').disabled=disabled;caseList.querySelectorAll('.case-run').forEach(function(button){if(button.textContent!=='Blogger only')button.disabled=disabled;});caseList.querySelectorAll('.manual-actions button').forEach(function(button){button.disabled=disabled;});}
+  function makeReport(){return{title:'WeRList99 — TOC Test Suite',createdAt:new Date().toISOString(),embeddedBuildTOCSHA256:$('#fingerprint').textContent,environment:currentEnvironment(),browserRuns:browserRuns,counts:statusCounts(),consoleErrors:capturedErrors.slice(),tests:ALL_CASES.map(function(def){var state=caseStates.get(def.id);return{id:def.id,title:def.title,supplemental:def.supplemental,status:state.status,durationMs:state.duration,details:state.message,assertions:state.assertions,notes:state.notes};})};}
+  function reportText(){return JSON.stringify(makeReport(),null,2);}
+  function exportReport(){var blob=new Blob([reportText()],{type:'application/json'});var url=URL.createObjectURL(blob);var link=document.createElement('a');link.href=url;link.download='toc-browser-results-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';document.body.appendChild(link);link.click();link.remove();window.setTimeout(function(){URL.revokeObjectURL(url);},1000);$('#toolbar-status').textContent='JSON report exported locally.';}
+  async function copyReport(){var text=reportText();try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);}else throw new Error('Clipboard API unavailable');$('#toolbar-status').textContent='Report copied to clipboard.';}catch(error){var area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();var ok=false;try{ok=document.execCommand('copy');}catch(ignore){}area.remove();$('#toolbar-status').textContent=ok?'Report copied using the local fallback.':'Copy unavailable; use Export JSON.';}}
+  function resetEnvironment(){if(isRunning)return;cleanupScenario();restoreLocationAndScroll();browserRuns=0;capturedErrors.length=0;ALL_CASES.forEach(function(def){caseStates.set(def.id,{status:'NOT RUN',assertions:[],notes:[],duration:null,message:def.blocked?'Requires actual Blogger validation.':def.manual?'Manual action required; not run automatically.':''});});renderCases();updateCounters();updateErrorPanel();updateEnvironment();$('#toolbar-status').textContent='Reset · all case results are NOT RUN.';setPreviewStatus('NOT RUN');}
+  $('#run-all').addEventListener('click',runAll);
+  $('#export-json').addEventListener('click',exportReport);
+  $('#copy-report').addEventListener('click',copyReport);
+  $('#reset-env').addEventListener('click',resetEnvironment);
+  renderCases();updateCounters();updateEnvironment();updateErrorPanel();setPreviewStatus('NOT RUN');
+})();
+</script>
+</body>
+</html>
