@@ -1,0 +1,54 @@
+{
+  "feed": {
+    "entry": [
+      {
+        "id": {"$t": "post-current"},
+        "title": {"$t": "Maîtrisez le Diagnostic Avancé des Pannes de Smartphones"},
+        "link": [{"rel": "alternate", "type": "text/html", "href": "https://formationmaintenancegsm-infophone.blogspot.com/2025/05/maitrisez-le-diagnostic-avance-des.html"}],
+        "category": [{"term": "MAINTENANCE GSM"}],
+        "summary": {"$t": "<p>Publication française sur le <strong>diagnostic avancé</strong>.</p>"},
+        "published": {"$t": "2025-05-13T10:00:00+01:00"}
+      },
+      {
+        "id": {"$t": "post-arabic-training"},
+        "title": {"$t": "دورات تكوينية في صيانة و اصلاح الهواتف النقالة باكادير"},
+        "link": [{"rel": "alternate", "type": "text/html", "href": "https://formationmaintenancegsm-infophone.blogspot.com/2024/12/blog-post.html"}],
+        "category": [{"term": "FORMATION REPARATION TELEPHONE PORTABLE"}, {"term": "MAINTENANCE GSM"}],
+        "summary": {"$t": "<p>دورات تكوينية في صيانة و اصلاح الهواتف النقالة باكادير</p>"},
+        "published": {"$t": "2024-12-21T10:00:00+01:00"}
+      },
+      {
+        "id": {"$t": "post-summer"},
+        "title": {"$t": "SESSION ETE 2024"},
+        "link": [{"rel": "alternate", "type": "text/html", "href": "https://formationmaintenancegsm-infophone.blogspot.com/2024/06/session-ete-2024.html"}],
+        "category": [{"term": "FORMATION REPARATION TELEPHONE PORTABLE"}],
+        "summary": {"$t": "<p>Session été 2024</p>"},
+        "published": {"$t": "2024-06-19T10:00:00+01:00"}
+      },
+      {
+        "id": {"$t": "post-free-sessions"},
+        "title": {"$t": "SEANCES GRATUIT TOUT AU LONG DE LA SEMAINE"},
+        "link": [{"rel": "alternate", "type": "text/html", "href": "https://formationmaintenancegsm-infophone.blogspot.com/2022/08/seances-gratuit-tout-au-long-de-la.html"}],
+        "category": [{"term": "FORMATION REPARATION TELEPHONE PORTABLE"}],
+        "summary": {"$t": "<p>Pour découvrir notre formation nous offrons des séances gratuites tout au long de la semaine.</p>"},
+        "published": {"$t": "2022-08-29T10:00:00+01:00"}
+      },
+      {
+        "id": {"$t": "synthetic-xss-text-fixture"},
+        "title": {"$t": "Diagnostic GSM <img src=x onerror=window.__xss=1>"},
+        "link": [{"rel": "alternate", "type": "text/html", "href": "https://formationmaintenancegsm-infophone.blogspot.com/2022/08/seances-gratuit-tout-au-long-de-la.html#dagnostic-fixture"}],
+        "category": [{"term": "MAINTENANCE GSM"}],
+        "summary": {"$t": "<img src=x onerror=window.__xss=1><script>window.__xss=1</script><p>Diagnostic &amp; GSM</p>"},
+        "published": {"$t": "2022-08-29T11:00:00+01:00"}
+      },
+      {
+        "id": {"$t": "synthetic-unsafe-url-fixture"},
+        "title": {"$t": "Diagnostic GSM"},
+        "link": [{"rel": "alternate", "type": "text/html", "href": "javascript:window.__xss=1"}],
+        "category": [{"term": "MAINTENANCE GSM"}],
+        "summary": {"$t": "Fixture URL rejection"},
+        "published": {"$t": "2022-08-29T12:00:00+01:00"}
+      }
+    ]
+  }
+}
